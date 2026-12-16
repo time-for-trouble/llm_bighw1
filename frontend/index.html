@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI-Audit · 多模态 UI 视觉 Bug 与无障碍巡检工作台</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --panel-2: #1e293b;
+      --border: #273449;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --high: #ef4444;
+      --medium: #f59e0b;
+      --low: #3b82f6;
+      --ok: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      background: rgba(17, 24, 39, 0.92);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+    .logo-badge {
+      background: linear-gradient(135deg, #6366f1, #06b6d4);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+    .header-meta { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+    .pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+    }
+    select, input {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    select:focus, input:focus { border-color: var(--primary); }
+    .config-bar {
+      display: none;
+      gap: 12px;
+      padding: 10px 24px;
+      background: #0f172a;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .config-bar.show { display: flex; }
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      padding: 20px 24px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+    @media (max-width: 1024px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .panel-title { font-size: 15px; font-weight: 700; }
+    .upload-zone {
+      border: 2px dashed #334155;
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: rgba(30, 41, 59, 0.35);
+    }
+    .upload-zone:hover, .upload-zone.dragover {
+      border-color: var(--primary);
+      background: rgba(99, 102, 241, 0.12);
+    }
+    .sample-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .sample-chip {
+      flex: 0 0 auto;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.15s;
+    }
+    .sample-chip:hover, .sample-chip.active {
+      border-color: var(--primary);
+      background: rgba(99, 102, 241, 0.18);
+    }
+    .canvas-stage {
+      position: relative;
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #auditCanvas {
+      max-width: 100%;
+      max-height: 620px;
+      display: block;
+      cursor: crosshair;
+    }
+    .empty-hint { color: var(--muted); font-size: 14px; text-align: center; padding: 40px; }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .stat-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .stat-label { font-size: 11px; color: var(--muted); }
+    .stat-value { font-size: 20px; font-weight: 800; margin-top: 2px; }
+    .summary-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .summary-box.clean {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+    .tabs { display: flex; gap: 8px; }
+    .tab-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .bug-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .bug-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--high);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.15s;
+    }
+    .bug-card:hover, .bug-card.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+      transform: translateY(-1px);
+    }
+    .bug-card.sev-medium { border-left-color: var(--medium); }
+    .bug-card.sev-low { border-left-color: var(--low); }
+    .bug-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .tag-high { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .tag-medium { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .tag-low { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+    .bug-elem { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .bug-reason { font-size: 12.5px; color: #cbd5e1; line-height: 1.5; margin-bottom: 8px; }
+    .code-wrap { position: relative; }
+    pre {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 12px;
+      color: #a5f3fc;
+      overflow-x: auto;
+      font-family: Consolas, "Fira Code", monospace;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--primary); border-color: var(--primary); }
+    .btn-run {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-run:hover { background: var(--primary-hover); }
+    .btn-run:disabled { opacity: 0.5; cursor: not-allowed; }
+    .spinner { display: none; color: #38bdf8; font-size: 13px; font-weight: 600; }
+    .spinner.show { display: inline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <span class="logo-badge">UI-AUDIT</span>
+      <span>多模态 UI 视觉 Bug & 无障碍自动巡检工作台</span>
+    </div>
+    <div class="header-meta">
+      <span class="pill" id="gpuPill">检测硬件中...</span>
+      <select id="modeSelect" title="推理引擎模式">
+        <option value="heuristic">MVP 演示 / OpenCV 预检</option>
+        <option value="qwen_vl">本地 Qwen2.5-VL-3B (+ LoRA)</option>
+        <option value="openai_api">OpenAI 兼容 VLM API</option>
+      </select>
+      <button class="btn-run" id="reRunBtn" disabled>重新巡检</button>
+    </div>
+  </header>
+
+  <div class="config-bar" id="qwenConfigBar">
+    <label>基座模型: <input id="localModelName" value="Qwen/Qwen2.5-VL-3B-Instruct" style="width: 240px;" /></label>
+    <label>LoRA 权重路径 (留空则测 Zero-shot): <input id="loraPathInput" placeholder="outputs/qwen25vl-ui-audit-lora" style="width: 260px;" /></label>
+  </div>
+
+  <div class="config-bar" id="apiConfigBar">
+    <label>API Base: <input id="apiBaseInput" value="https://dashscope.aliyuncs.com/compatible-mode/v1" style="width: 300px;" /></label>
+    <label>Model: <input id="apiModelInput" value="qwen-vl-max" style="width: 150px;" /></label>
+    <label>API Key: <input id="apiKeyInput" type="password" placeholder="sk-..." style="width: 200px;" /></label>
+  </div>
+
+  <main class="workspace">
+    <section class="panel">
+      <div class="panel-header">
+        <span class="panel-title">1. 上传截图或选择测试样本</span>
+        <span class="spinner" id="loadingHint">正在执行多模态视觉巡检...</span>
+      </div>
+
+      <div class="upload-zone" id="dropZone">
+        <strong>拖拽网页 / App 截图到此处，或点击选择本地 PNG / JPG</strong>
+        <div style="color: var(--muted); font-size: 12px; margin-top: 4px;">支持自动坐标映射与红框交互定位</div>
+        <input type="file" id="fileInput" accept="image/*" hidden />
+      </div>
+
+      <div>
+        <div style="font-size: 12px; color: var(--muted); margin-bottom: 6px;">快速体验合成测试集样本（点击立即巡检）：</div>
+        <div class="sample-strip" id="sampleStrip"></div>
+      </div>
+
+      <div class="canvas-stage" id="canvasStage">
+        <div class="empty-hint" id="emptyHint">请选择上方任意合成样本，或拖入一张网页/App 截图开始巡检</div>
+        <canvas id="auditCanvas" style="display: none;"></canvas>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <span class="panel-title">2. 巡检报告与 CSS 修复补丁</span>
+        <div class="tabs">
+          <button class="tab-btn active" id="tabCards">结构化报告</button>
+          <button class="tab-btn" id="tabJson">原始 JSON</button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">检出缺陷</div>
+          <div class="stat-value" id="statTotal">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">高危 Bug</div>
+          <div class="stat-value" id="statHigh" style="color: var(--high);">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">推理耗时</div>
+          <div class="stat-value" id="statLatency" style="font-size: 17px;">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">当前引擎</div>
+          <div class="stat-value" id="statEngine" style="font-size: 12px; font-weight: 600; color: #38bdf8;">就绪</div>
+        </div>
+      </div>
+
+      <div class="summary-box" id="summaryBox">等待输入界面截图...</div>
+
+      <div class="bug-list" id="bugList"></div>
+      <pre id="rawJsonView" style="display: none; max-height: 520px; overflow: auto;"></pre>
+    </section>
+  </main>
+
+  <script>
+    const BUG_LABELS = {
+      text_overlap: "文字重叠",
+      text_truncation: "按钮/文字截断",
+      low_contrast: "低对比度 (WCAG)",
+      layout_overflow: "容器越界溢出",
+      image_distortion: "图片拉伸变形",
+      misalignment: "布局元素错位",
+    };
+    const SEV_COLORS = { high: "#ef4444", medium: "#f59e0b", low: "#3b82f6" };
+
+    let currentImg = null;
+    let currentImageDataUrl = null;
+    let currentSampleId = null;
+    let currentResult = null;
+    let activeBugIdx = -1;
+
+    const canvas = document.getElementById("auditCanvas");
+    const ctx = canvas.getContext("2d");
+    const modeSelect = document.getElementById("modeSelect");
+    const reRunBtn = document.getElementById("reRunBtn");
+    const loadingHint = document.getElementById("loadingHint");
+
+    modeSelect.addEventListener("change", () => {
+      document.getElementById("qwenConfigBar").classList.toggle("show", modeSelect.value === "qwen_vl");
+      document.getElementById("apiConfigBar").classList.toggle("show", modeSelect.value === "openai_api");
+    });
+
+    document.getElementById("tabCards").addEventListener("click", () => {
+      document.getElementById("tabCards").classList.add("active");
+      document.getElementById("tabJson").classList.remove("active");
+      document.getElementById("bugList").style.display = "flex";
+      document.getElementById("rawJsonView").style.display = "none";
+    });
+    document.getElementById("tabJson").addEventListener("click", () => {
+      document.getElementById("tabJson").classList.add("active");
+      document.getElementById("tabCards").classList.remove("active");
+      document.getElementById("bugList").style.display = "none";
+      document.getElementById("rawJsonView").style.display = "block";
+    });
+
+    async function init() {
+      const h = await (await fetch("/api/health")).json();
+      const gpuText = h.gpu.cuda_available
+        ? `GPU: ${h.gpu.gpu_name} (${h.gpu.vram_total_gb} GB)`
+        : "CPU 模式";
+      document.getElementById("gpuPill").textContent = `${gpuText} · 样本库 ${h.sample_count} 张`;
+
+      const { samples } = await (await fetch("/api/samples")).json();
+      const strip = document.getElementById("sampleStrip");
+      strip.innerHTML = "";
+      samples.forEach((s, idx) => {
+        const chip = document.createElement("div");
+        chip.className = "sample-chip";
+        chip.dataset.id = s.id;
+        const badge = s.bug_count === 0 ? "✅ 无缺陷" : `🔴 ${s.bug_count} Bug`;
+        chip.innerHTML = `<strong>${s.id}</strong> · ${s.template}<br/><span style="color:#94a3b8">${badge}</span>`;
+        chip.addEventListener("click", () => selectSample(s.id, s.image_url));
+        strip.appendChild(chip);
+        if (idx === 0) {
+          setTimeout(() => selectSample(s.id, s.image_url), 80);
+        }
+      });
+    }
+
+    function selectSample(sampleId, imageUrl) {
+      currentImageDataUrl = null;
+      currentSampleId = sampleId;
+      document.querySelectorAll(".sample-chip").forEach((el) => {
+        el.classList.toggle("active", el.dataset.id === sampleId);
+      });
+      const img = new Image();
+      img.onload = () => {
+        currentImg = img;
+        drawCanvas([]);
+        runAudit();
+      };
+      img.src = imageUrl;
+    }
+
+    function handleFileUpload(file) {
+      if (!file) return;
+      currentSampleId = null;
+      document.querySelectorAll(".sample-chip").forEach((el) => el.classList.remove("active"));
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        currentImageDataUrl = e.target.result;
+        const img = new Image();
+        img.onload = () => {
+          currentImg = img;
+          drawCanvas([]);
+          runAudit();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    const dropZone = document.getElementById("dropZone");
+    const fileInput = document.getElementById("fileInput");
+    dropZone.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => handleFileUpload(e.target.files[0]));
+    dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.classList.add("dragover"); });
+    dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
+    dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZone.classList.remove("dragover");
+      handleFileUpload(e.dataTransfer.files[0]);
+    });
+    reRunBtn.addEventListener("click", () => runAudit());
+
+    function drawCanvas(bugs) {
+      if (!currentImg) return;
+      document.getElementById("emptyHint").style.display = "none";
+      canvas.style.display = "block";
+      canvas.width = currentImg.naturalWidth;
+      canvas.height = currentImg.naturalHeight;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(currentImg, 0, 0);
+
+      bugs.forEach((b, idx) => {
+        if (!Array.isArray(b.bbox_1000) || b.bbox_1000.length !== 4) return;
+        const [x1, y1, x2, y2] = b.bbox_1000;
+        const px1 = (x1 / 1000) * canvas.width;
+        const py1 = (y1 / 1000) * canvas.height;
+        const pw = ((x2 - x1) / 1000) * canvas.width;
+        const ph = ((y2 - y1) / 1000) * canvas.height;
+        const isActive = idx === activeBugIdx;
+        const color = SEV_COLORS[b.severity] || "#ef4444";
+
+        ctx.save();
+        ctx.fillStyle = isActive ? "rgba(239, 68, 68, 0.22)" : "rgba(239, 68, 68, 0.08)";
+        ctx.fillRect(px1, py1, pw, ph);
+        ctx.lineWidth = isActive ? 5 : 3;
+        ctx.strokeStyle = color;
+        ctx.strokeRect(px1, py1, pw, ph);
+
+        const label = `#${idx + 1} ${BUG_LABELS[b.bug_type] || b.bug_type}`;
+        ctx.font = "bold 14px Microsoft YaHei, sans-serif";
+        const tw = ctx.measureText(label).width + 14;
+        const ly = Math.max(0, py1 - 24);
+        ctx.fillStyle = color;
+        ctx.fillRect(px1, ly, tw, 22);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(label, px1 + 7, ly + 16);
+        ctx.restore();
+      });
+    }
+
+    async function runAudit() {
+      if (!currentImageDataUrl && !currentSampleId) return;
+      loadingHint.classList.add("show");
+      reRunBtn.disabled = true;
+
+      const payload = { mode: modeSelect.value };
+      if (currentImageDataUrl) payload.image_b64 = currentImageDataUrl;
+      else payload.sample_id = currentSampleId;
+
+      if (modeSelect.value === "qwen_vl") {
+        payload.model_name = document.getElementById("localModelName").value.trim();
+        payload.lora_path = document.getElementById("loraPathInput").value.trim();
+      } else if (modeSelect.value === "openai_api") {
+        payload.api_base = document.getElementById("apiBaseInput").value.trim();
+        payload.model_name = document.getElementById("apiModelInput").value.trim();
+        payload.api_key = document.getElementById("apiKeyInput").value.trim();
+      }
+
+      try {
+        const resp = await fetch("/api/audit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || "巡检失败");
+        currentResult = data;
+        activeBugIdx = data.bugs && data.bugs.length ? 0 : -1;
+        renderResults(data);
+      } catch (err) {
+        document.getElementById("summaryBox").textContent = `错误：${err.message}`;
+      } finally {
+        loadingHint.classList.remove("show");
+        reRunBtn.disabled = false;
+      }
+    }
+
+    function renderResults(data) {
+      const bugs = data.bugs || [];
+      document.getElementById("statTotal").textContent = bugs.length;
+      document.getElementById("statHigh").textContent = bugs.filter((b) => b.severity === "high").length;
+      document.getElementById("statLatency").textContent = `${data.latency_ms ?? "-"} ms`;
+      document.getElementById("statEngine").textContent = data.engine_label || modeSelect.value;
+
+      const summaryBox = document.getElementById("summaryBox");
+      summaryBox.textContent = data.summary || "";
+      summaryBox.classList.toggle("clean", bugs.length === 0);
+
+      document.getElementById("rawJsonView").textContent = JSON.stringify(data, null, 2);
+
+      const list = document.getElementById("bugList");
+      list.innerHTML = "";
+      if (bugs.length === 0) {
+        list.innerHTML = `<div class="empty-hint">🎉 未检测到明显 UI 视觉或无障碍缺陷！</div>`;
+      } else {
+        bugs.forEach((b, idx) => {
+          const card = document.createElement("div");
+          card.className = `bug-card sev-${b.severity} ${idx === activeBugIdx ? "active" : ""}`;
+          const cnType = BUG_LABELS[b.bug_type] || b.bug_type;
+          card.innerHTML = `
+            <div class="bug-top">
+              <span class="tag tag-${b.severity}">#${idx + 1} ${cnType} (${b.severity})</span>
+              <span style="font-size:11px; color:#94a3b8;">bbox: [${(b.bbox_1000 || []).join(", ")}]</span>
+            </div>
+            <div class="bug-elem">${b.element || "页面元素"}</div>
+            <div class="bug-reason">${b.reason || ""}</div>
+            <div class="code-wrap">
+              <button class="copy-btn" data-idx="${idx}">复制 CSS</button>
+              <pre>${escapeHtml(b.css_fix || "/* 无建议补丁 */")}</pre>
+            </div>
+          `;
+          card.addEventListener("mouseenter", () => { activeBugIdx = idx; drawCanvas(bugs); });
+          card.addEventListener("click", () => {
+            activeBugIdx = idx;
+            document.querySelectorAll(".bug-card").forEach((c, i) => c.classList.toggle("active", i === idx));
+            drawCanvas(bugs);
+          });
+          card.querySelector(".copy-btn").addEventListener("click", (e) => {
+            e.stopPropagation();
+            navigator.clipboard.writeText(b.css_fix || "");
+            e.target.textContent = "已复制 ✓";
+            setTimeout(() => (e.target.textContent = "复制 CSS"), 1200);
+          });
+          list.appendChild(card);
+        });
+      }
+      drawCanvas(bugs);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    init();
+  </script>
+</body>
+</html>

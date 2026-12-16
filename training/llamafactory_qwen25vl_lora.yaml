@@ -1,0 +1,51 @@
+### LLaMA-Factory 1-click QLoRA config for UI-Audit (Qwen2.5-VL-3B-Instruct)
+### Usage (Colab / AutoDL / Local Linux):
+###   1. Register `data/generated/train.jsonl` in LLaMA-Factory `dataset_info.json` as `ui_audit_train`
+###   2. Run: llamafactory-cli train training/llamafactory_qwen25vl_lora.yaml
+
+### model
+model_name_or_path: Qwen/Qwen2.5-VL-3B-Instruct
+image_max_pixels: 589824   # 768 * 768 — keeps visual tokens compact & VRAM low
+quantization_bit: 4
+quantization_method: bitsandbytes
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target: all
+freeze_vision_tower: true
+freeze_multi_modal_projector: false
+
+### dataset
+dataset: ui_audit_train
+template: qwen2_vl
+cutoff_len: 2048
+overwrite_cache: true
+preprocessing_num_workers: 4
+
+### output
+output_dir: outputs/qwen25vl-ui-audit-lora
+logging_steps: 10
+save_steps: 100
+plot_loss: true
+overwrite_output_dir: true
+
+### train
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+learning_rate: 2.0e-4
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.08
+bf16: true
+gradient_checkpointing: true
+
+### eval
+val_size: 0.1
+per_device_eval_batch_size: 2
+eval_strategy: steps
+eval_steps: 100

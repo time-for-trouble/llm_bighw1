@@ -1,0 +1,20 @@
+# Core runtime (already compatible with Python 3.10 + CUDA 11.8/12.x)
+fastapi>=0.110.0
+uvicorn>=0.29.0
+python-multipart>=0.0.9
+pillow>=10.0.0
+numpy>=1.24.0
+opencv-python>=4.8.0
+requests>=2.31.0
+
+# Optional: Playwright (if not installed, data_gen automatically uses local Chrome/Edge + Node.js CDP!)
+# playwright>=1.44.0
+
+# Model inference & QLoRA fine-tuning
+torch>=2.3.0
+transformers>=4.49.0
+peft>=0.14.0
+accelerate>=0.34.0
+qwen-vl-utils>=0.0.8
+# bitsandbytes>=0.44.0  # Recommended for 4-bit QLoRA & 4-bit local inference
+# datasets>=2.20.0

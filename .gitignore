@@ -1,0 +1,28 @@
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large bulk corpora, temporary render dirs, and trained model checkpoints
+# (Keep the small 12-sample MVP in data/generated/ so teammates can run the demo immediately!)
+data/raw_html/
+data/real_generated/
+data/benchmarks/
+data/**/_tmp_*/
+outputs/
+*.safetensors
+*.bin
+*.gguf
+*.pt
+*.rar
+*.zip
