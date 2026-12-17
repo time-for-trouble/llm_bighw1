@@ -1,0 +1,31 @@
+{
+  "version": "1.0",
+  "mode": "pilot",
+  "seed": 42,
+  "outputDir": "../data/v1",
+  "families": ["pf01", "pf02"],
+  "viewports": [
+    { "name": "mobile_390", "width": 390, "height": 844, "device": "mobile" },
+    { "name": "desktop_1280", "width": 1280, "height": 800, "device": "desktop" }
+  ],
+  "thresholds": {
+    "overlapMinWidthPx": 12,
+    "overlapMinHeightPx": 3,
+    "overlapMinAreaPx2": 48,
+    "overlapMinInkPixelsPerLayer": 12,
+    "clipMinOverflowPx": 2,
+    "clipMinGlyphExcessPx": 1,
+    "contrastNormalThreshold": 4.5,
+    "contrastLargeThreshold": 3.0,
+    "contrastSafeNormalMin": 4.6,
+    "contrastTargetMax": 3.6,
+    "distortionMinRatio": 1.25,
+    "distortionNormalMaxRatio": 1.06,
+    "alignNormalMaxDeltaPx": 2,
+    "alignInjectedMinDeltaPx": 24,
+    "minBboxWidthPx": 6,
+    "minBboxHeightPx": 6
+  },
+  "pilotPerClassPerFamily": 1,
+  "includeDevExtras": true
+}

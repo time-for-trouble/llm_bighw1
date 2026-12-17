@@ -1,0 +1,97 @@
+{
+  "id": "p0011",
+  "kind": "normal",
+  "rule": "left_group",
+  "viewport": {
+    "name": "mobile_390",
+    "width": 390,
+    "height": 844,
+    "device": "mobile"
+  },
+  "meta": {
+    "familyId": "pf01",
+    "familyName": "会员订阅确认页",
+    "domain": "membership_checkout",
+    "layoutShell": "split_checkout",
+    "themeId": "indigo_pro",
+    "lang": "zh",
+    "viewport": {
+      "name": "mobile_390",
+      "width": 390,
+      "height": 844,
+      "device": "mobile"
+    },
+    "fontSizePx": 15,
+    "hardNegMode": "light_compliant",
+    "rule": "left_group",
+    "noticeBg": "#eef2ff",
+    "normalFg": "#606778",
+    "normalContrastRatio": 5.0639,
+    "lowContrastFg": "#a2a8b7",
+    "lowContrastRatio": 2.129,
+    "normalImgBoxW": 220,
+    "normalImgBoxH": 134,
+    "normalImgFit": "fill",
+    "imgNaturalW": 360,
+    "imgNaturalH": 220,
+    "alignBtnNormalMarginLeft": "0px"
+  },
+  "normalEval": {
+    "text_overlap": {
+      "detected": false,
+      "reason": "no_line_intersection",
+      "area": 0,
+      "pairCount": 0
+    },
+    "text_clipping": {
+      "detected": false,
+      "reason": "overflow_not_clipped"
+    },
+    "low_contrast": {
+      "detected": false,
+      "reason": "contrast_meets_wcag",
+      "ratio": 5.0638834500827015,
+      "threshold": 4.5
+    },
+    "image_distortion": {
+      "detected": false,
+      "reason": "distortion_below_threshold",
+      "distortionFactor": 1.0033167495854063
+    },
+    "element_misalignment": {
+      "detected": false,
+      "reason": "offset_below_threshold",
+      "deltaPx": 0
+    }
+  },
+  "finalEval": {
+    "text_overlap": {
+      "detected": false,
+      "reason": "no_line_intersection",
+      "area": 0,
+      "pairCount": 0
+    },
+    "text_clipping": {
+      "detected": false,
+      "reason": "overflow_not_clipped"
+    },
+    "low_contrast": {
+      "detected": false,
+      "reason": "contrast_meets_wcag",
+      "ratio": 5.0638834500827015,
+      "threshold": 4.5
+    },
+    "image_distortion": {
+      "detected": false,
+      "reason": "distortion_below_threshold",
+      "distortionFactor": 1.0033167495854063
+    },
+    "element_misalignment": {
+      "detected": false,
+      "reason": "offset_below_threshold",
+      "deltaPx": 0
+    }
+  },
+  "bugDiffPixels": 0,
+  "recoveryDiffPixels": 0
+}

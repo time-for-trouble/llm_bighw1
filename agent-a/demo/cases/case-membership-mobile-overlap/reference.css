@@ -1,0 +1,2 @@
+body [data-slot="overlap-body"] { position: static; top: auto; }
+body [data-slot="clip-btn"] { width: auto; overflow: visible; white-space: nowrap; text-overflow: clip; }

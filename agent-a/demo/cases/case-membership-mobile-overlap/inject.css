@@ -1,0 +1,2 @@
+[data-slot="overlap-body"] { position: relative; top: -23px; }
+[data-slot="clip-btn"] { width: 90px; overflow: hidden; white-space: nowrap; text-overflow: clip; }

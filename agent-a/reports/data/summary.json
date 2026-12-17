@@ -1,0 +1,450 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-17T13:15:22.287Z",
+    "seed": 42,
+    "browserVersion": "159.0.8154.59",
+    "executableSource": "system_chromium",
+    "nearDuplicateHammingThreshold": 4
+  },
+  "distribution": {
+    "totalImages": 2100,
+    "splits": {
+      "train": {
+        "families": 15,
+        "total": 1500,
+        "normal": 450,
+        "single": 750,
+        "dual": 300,
+        "boxes": {
+          "text_overlap": 270,
+          "text_clipping": 270,
+          "low_contrast": 270,
+          "image_distortion": 270,
+          "element_misalignment": 270
+        }
+      },
+      "val": {
+        "families": 3,
+        "total": 300,
+        "normal": 90,
+        "single": 150,
+        "dual": 60,
+        "boxes": {
+          "text_overlap": 54,
+          "text_clipping": 54,
+          "low_contrast": 54,
+          "image_distortion": 54,
+          "element_misalignment": 54
+        }
+      },
+      "test": {
+        "families": 3,
+        "total": 300,
+        "normal": 90,
+        "single": 150,
+        "dual": 60,
+        "boxes": {
+          "text_overlap": 54,
+          "text_clipping": 54,
+          "low_contrast": 54,
+          "image_distortion": 54,
+          "element_misalignment": 54
+        }
+      }
+    },
+    "families": {
+      "f01": {
+        "split": "train",
+        "total": 100,
+        "normal": 30,
+        "single": 50,
+        "dual": 20,
+        "mobile": 50,
+        "desktop": 50,
+        "boxes": {
+          "text_overlap": 18,
+          "text_clipping": 18,
+          "low_contrast": 18,
+          "image_distortion": 18,
+          "element_misalignment": 18
+        }
+      },
+      "f02": {
+        "split": "train",
+        "total": 100,
+        "normal": 30,
+        "single": 50,
+        "dual": 20,
+        "mobile": 50,
+        "desktop": 50,
+        "boxes": {
+          "text_overlap": 18,
+          "text_clipping": 18,
+          "low_contrast": 18,
+          "image_distortion": 18,
+          "element_misalignment": 18
+        }
+      },
+      "f03": {
+        "split": "train",
+        "total": 100,
+        "normal": 30,
+        "single": 50,
+        "dual": 20,
+        "mobile": 50,
+        "desktop": 50,
+        "boxes": {
+          "text_overlap": 18,
+          "text_clipping": 18,
+          "low_contrast": 18,
+          "image_distortion": 18,
+          "element_misalignment": 18
+        }
+      },
+      "f04": {
+        "split": "train",
+        "total": 100,
+        "normal": 30,
+        "single": 50,
+        "dual": 20,
+        "mobile": 50,
+        "desktop": 50,
+        "boxes": {
+          "text_overlap": 18,
+          "text_clipping": 18,
+          "low_contrast": 18,
+          "image_distortion": 18,
+          "element_misalignment": 18
+        }
+      },
+      "f05": {
+        "split": "train",
+        "total": 100,
+        "normal": 30,
+        "single": 50,
+        "dual": 20,
+        "mobile": 50,
+        "desktop": 50,
+        "boxes": {
+          "text_overlap": 18,
+          "text_clipping": 18,
+          "low_contrast": 18,
+          "image_distortion": 18,
+          "element_misalignment": 18
+        }
+      },
+      "f06": {
+        "split": "train",
+        "total": 100,
+        "normal": 30,
+        "single": 50,
+        "dual": 20,
+        "mobile": 50,
+        "desktop": 50,
+        "boxes": {
+          "text_overlap": 18,
+          "text_clipping": 18,
+          "low_contrast": 18,
+          "image_distortion": 18,
+          "element_misalignment": 18
+        }
+      },
+      "f07": {
+        "split": "train",
+        "total": 100,
+        "normal": 30,
+        "single": 50,
+        "dual": 20,
+        "mobile": 50,
+        "desktop": 50,
+        "boxes": {
+          "text_overlap": 18,
+          "text_clipping": 18,
+          "low_contrast": 18,
+          "image_distortion": 18,
+          "element_misalignment": 18
+        }
+      },
+      "f08": {
+        "split": "train",
+        "total": 100,
+        "normal": 30,
+        "single": 50,
+        "dual": 20,
+        "mobile": 50,
+        "desktop": 50,
+        "boxes": {
+          "text_overlap": 18,
+          "text_clipping": 18,
+          "low_contrast": 18,
+          "image_distortion": 18,
+          "element_misalignment": 18
+        }
+      },
+      "f09": {
+        "split": "train",
+        "total": 100,
+        "normal": 30,
+        "single": 50,
+        "dual": 20,
+        "mobile": 50,
+        "desktop": 50,
+        "boxes": {
+          "text_overlap": 18,
+          "text_clipping": 18,
+          "low_contrast": 18,
+          "image_distortion": 18,
+          "element_misalignment": 18
+        }
+      },
+      "f10": {
+        "split": "train",
+        "total": 100,
+        "normal": 30,
+        "single": 50,
+        "dual": 20,
+        "mobile": 50,
+        "desktop": 50,
+        "boxes": {
+          "text_overlap": 18,
+          "text_clipping": 18,
+          "low_contrast": 18,
+          "image_distortion": 18,
+          "element_misalignment": 18
+        }
+      },
+      "f11": {
+        "split": "train",
+        "total": 100,
+        "normal": 30,
+        "single": 50,
+        "dual": 20,
+        "mobile": 50,
+        "desktop": 50,
+        "boxes": {
+          "text_overlap": 18,
+          "text_clipping": 18,
+          "low_contrast": 18,
+          "image_distortion": 18,
+          "element_misalignment": 18
+        }
+      },
+      "f12": {
+        "split": "train",
+        "total": 100,
+        "normal": 30,
+        "single": 50,
+        "dual": 20,
+        "mobile": 50,
+        "desktop": 50,
+        "boxes": {
+          "text_overlap": 18,
+          "text_clipping": 18,
+          "low_contrast": 18,
+          "image_distortion": 18,
+          "element_misalignment": 18
+        }
+      },
+      "f13": {
+        "split": "train",
+        "total": 100,
+        "normal": 30,
+        "single": 50,
+        "dual": 20,
+        "mobile": 50,
+        "desktop": 50,
+        "boxes": {
+          "text_overlap": 18,
+          "text_clipping": 18,
+          "low_contrast": 18,
+          "image_distortion": 18,
+          "element_misalignment": 18
+        }
+      },
+      "f14": {
+        "split": "train",
+        "total": 100,
+        "normal": 30,
+        "single": 50,
+        "dual": 20,
+        "mobile": 50,
+        "desktop": 50,
+        "boxes": {
+          "text_overlap": 18,
+          "text_clipping": 18,
+          "low_contrast": 18,
+          "image_distortion": 18,
+          "element_misalignment": 18
+        }
+      },
+      "f15": {
+        "split": "train",
+        "total": 100,
+        "normal": 30,
+        "single": 50,
+        "dual": 20,
+        "mobile": 50,
+        "desktop": 50,
+        "boxes": {
+          "text_overlap": 18,
+          "text_clipping": 18,
+          "low_contrast": 18,
+          "image_distortion": 18,
+          "element_misalignment": 18
+        }
+      },
+      "f16": {
+        "split": "val",
+        "total": 100,
+        "normal": 30,
+        "single": 50,
+        "dual": 20,
+        "mobile": 50,
+        "desktop": 50,
+        "boxes": {
+          "text_overlap": 18,
+          "text_clipping": 18,
+          "low_contrast": 18,
+          "image_distortion": 18,
+          "element_misalignment": 18
+        }
+      },
+      "f17": {
+        "split": "val",
+        "total": 100,
+        "normal": 30,
+        "single": 50,
+        "dual": 20,
+        "mobile": 50,
+        "desktop": 50,
+        "boxes": {
+          "text_overlap": 18,
+          "text_clipping": 18,
+          "low_contrast": 18,
+          "image_distortion": 18,
+          "element_misalignment": 18
+        }
+      },
+      "f18": {
+        "split": "val",
+        "total": 100,
+        "normal": 30,
+        "single": 50,
+        "dual": 20,
+        "mobile": 50,
+        "desktop": 50,
+        "boxes": {
+          "text_overlap": 18,
+          "text_clipping": 18,
+          "low_contrast": 18,
+          "image_distortion": 18,
+          "element_misalignment": 18
+        }
+      },
+      "f19": {
+        "split": "test",
+        "total": 100,
+        "normal": 30,
+        "single": 50,
+        "dual": 20,
+        "mobile": 50,
+        "desktop": 50,
+        "boxes": {
+          "text_overlap": 18,
+          "text_clipping": 18,
+          "low_contrast": 18,
+          "image_distortion": 18,
+          "element_misalignment": 18
+        }
+      },
+      "f20": {
+        "split": "test",
+        "total": 100,
+        "normal": 30,
+        "single": 50,
+        "dual": 20,
+        "mobile": 50,
+        "desktop": 50,
+        "boxes": {
+          "text_overlap": 18,
+          "text_clipping": 18,
+          "low_contrast": 18,
+          "image_distortion": 18,
+          "element_misalignment": 18
+        }
+      },
+      "f21": {
+        "split": "test",
+        "total": 100,
+        "normal": 30,
+        "single": 50,
+        "dual": 20,
+        "mobile": 50,
+        "desktop": 50,
+        "boxes": {
+          "text_overlap": 18,
+          "text_clipping": 18,
+          "low_contrast": 18,
+          "image_distortion": 18,
+          "element_misalignment": 18
+        }
+      }
+    },
+    "byRule": {
+      "none": {
+        "total": 1092,
+        "normal": 462,
+        "single": 504,
+        "dual": 126,
+        "byType": {
+          "text_overlap": 189,
+          "text_clipping": 189,
+          "low_contrast": 189,
+          "image_distortion": 189,
+          "element_misalignment": 0
+        }
+      },
+      "left_group": {
+        "total": 1008,
+        "normal": 168,
+        "single": 546,
+        "dual": 294,
+        "byType": {
+          "text_overlap": 189,
+          "text_clipping": 189,
+          "low_contrast": 189,
+          "image_distortion": 189,
+          "element_misalignment": 378
+        }
+      }
+    },
+    "byViewport": {
+      "390x844": 525,
+      "1280x800": 525,
+      "430x932": 525,
+      "1440x900": 525
+    },
+    "byDevice": {
+      "mobile": 1050,
+      "desktop": 1050
+    },
+    "byLang": {
+      "zh": 1253,
+      "en": 847
+    },
+    "totalBoxesByType": {
+      "text_overlap": 378,
+      "text_clipping": 378,
+      "low_contrast": 378,
+      "image_distortion": 378,
+      "element_misalignment": 378
+    }
+  },
+  "dedupSummary": {
+    "exactDuplicates": 0,
+    "familyLeakage": 0,
+    "crossSplitNearDuplicates": 0,
+    "nearDuplicateHammingThreshold": 4
+  },
+  "rejectionCount": 9
+}

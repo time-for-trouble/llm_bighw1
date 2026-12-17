@@ -1,0 +1,69 @@
+{
+  "id": "p0003",
+  "kind": "single",
+  "defectTypes": [
+    "low_contrast"
+  ],
+  "rule": "none",
+  "viewport": {
+    "name": "mobile_390",
+    "width": 390,
+    "height": 844,
+    "device": "mobile"
+  },
+  "meta": {
+    "familyId": "pf01",
+    "familyName": "会员订阅确认页",
+    "domain": "membership_checkout",
+    "layoutShell": "split_checkout",
+    "themeId": "warm_sand",
+    "lang": "zh",
+    "viewport": {
+      "name": "mobile_390",
+      "width": 390,
+      "height": 844,
+      "device": "mobile"
+    },
+    "fontSizePx": 15,
+    "hardNegMode": "none",
+    "rule": "none",
+    "noticeBg": "#fffbeb",
+    "normalFg": "#3f4551",
+    "normalContrastRatio": 9.2832,
+    "lowContrastFg": "#adada9",
+    "lowContrastRatio": 2.1711,
+    "normalImgBoxW": 220,
+    "normalImgBoxH": 134,
+    "normalImgFit": "fill",
+    "imgNaturalW": 360,
+    "imgNaturalH": 220,
+    "alignBtnNormalMarginLeft": "0px"
+  },
+  "patchParams": {
+    "low_contrast": {
+      "normalFg": "#3f4551",
+      "lowContrastFg": "#adada9"
+    }
+  },
+  "finalEval": {
+    "low_contrast": {
+      "detected": true,
+      "bbox": [
+        27,
+        450,
+        357,
+        493
+      ],
+      "metrics": {
+        "wcagContrastRatio": 2.1711,
+        "wcagThreshold": 4.5,
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "fgColor": "rgb(173, 173, 169)",
+        "bgColor": "rgb(255, 251, 235)"
+      }
+    }
+  },
+  "bugDiffPixels": 2978,
+  "recoveryDiffPixels": 0
+}

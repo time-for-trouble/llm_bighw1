@@ -1,0 +1,29 @@
+[
+  {
+    "id": "case-checkout-mobile",
+    "title": "窄屏电商结算页（文字截断 + 低对比度）",
+    "image": "case-checkout-mobile/input.png",
+    "rule": "none",
+    "normal": "case-checkout-mobile/normal.png",
+    "fixed": "case-checkout-mobile/fixed.png",
+    "reference_css": "body [data-slot=\"clip-btn\"] { width: auto; overflow: visible; white-space: nowrap; text-overflow: clip; }\nbody [data-slot=\"contrast-text\"] { color: #3c4353; }"
+  },
+  {
+    "id": "case-notice-desktop-align",
+    "title": "桌面公告页左对齐规则（图片拉伸 + 元素错位）",
+    "image": "case-notice-desktop-align/input.png",
+    "rule": "left_group",
+    "normal": "case-notice-desktop-align/normal.png",
+    "fixed": "case-notice-desktop-align/fixed.png",
+    "reference_css": "body [data-slot=\"distort-img\"] { width: 285px; height: 165px; object-fit: fill; }\nbody [data-slot=\"align-btn\"] { margin-left: 0px; }"
+  },
+  {
+    "id": "case-membership-mobile-overlap",
+    "title": "窄屏会员确认页（文字重叠 + 按钮文字截断）",
+    "image": "case-membership-mobile-overlap/input.png",
+    "rule": "none",
+    "normal": "case-membership-mobile-overlap/normal.png",
+    "fixed": "case-membership-mobile-overlap/fixed.png",
+    "reference_css": "body [data-slot=\"overlap-body\"] { position: static; top: auto; }\nbody [data-slot=\"clip-btn\"] { width: auto; overflow: visible; white-space: nowrap; text-overflow: clip; }"
+  }
+]

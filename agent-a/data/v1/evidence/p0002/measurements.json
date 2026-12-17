@@ -1,0 +1,69 @@
+{
+  "id": "p0002",
+  "kind": "single",
+  "defectTypes": [
+    "text_clipping"
+  ],
+  "rule": "left_group",
+  "viewport": {
+    "name": "desktop_1280",
+    "width": 1280,
+    "height": 800,
+    "device": "desktop"
+  },
+  "meta": {
+    "familyId": "pf01",
+    "familyName": "会员订阅确认页",
+    "domain": "membership_checkout",
+    "layoutShell": "split_checkout",
+    "themeId": "indigo_pro",
+    "lang": "en",
+    "viewport": {
+      "name": "desktop_1280",
+      "width": 1280,
+      "height": 800,
+      "device": "desktop"
+    },
+    "fontSizePx": 15,
+    "hardNegMode": "none",
+    "rule": "left_group",
+    "noticeBg": "#eef2ff",
+    "normalFg": "#384051",
+    "normalContrastRatio": 9.2957,
+    "lowContrastFg": "#a2a8b7",
+    "lowContrastRatio": 2.129,
+    "normalImgBoxW": 270,
+    "normalImgBoxH": 165,
+    "normalImgFit": "fill",
+    "imgNaturalW": 360,
+    "imgNaturalH": 220,
+    "alignBtnNormalMarginLeft": "0px"
+  },
+  "patchParams": {
+    "text_clipping": {
+      "naturalWidth": 245,
+      "clippedWidth": 160
+    }
+  },
+  "finalEval": {
+    "text_clipping": {
+      "detected": true,
+      "bbox": [
+        95,
+        401,
+        255,
+        442
+      ],
+      "metrics": {
+        "scrollWidth": 243,
+        "clientWidth": 158,
+        "scrollOverflow": 85,
+        "glyphExcessPx": 85.42,
+        "overflowX": "hidden",
+        "textOverflow": "clip"
+      }
+    }
+  },
+  "bugDiffPixels": 3565,
+  "recoveryDiffPixels": 0
+}

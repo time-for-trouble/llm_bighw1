@@ -1,0 +1,42 @@
+{
+  "version": "1.0",
+  "mode": "v1",
+  "seed": 42,
+  "outputDir": "../data/v1",
+  "splits": {
+    "train": ["f01", "f02", "f03", "f04", "f05", "f06", "f07", "f08", "f09", "f10", "f11", "f12", "f13", "f14", "f15"],
+    "val": ["f16", "f17", "f18"],
+    "test": ["f19", "f20", "f21"]
+  },
+  "perFamilyPlan": {
+    "normal": 30,
+    "singlePerClass": 10,
+    "dualPerPair": 2
+  },
+  "viewports": [
+    { "name": "mobile_390", "width": 390, "height": 844, "device": "mobile" },
+    { "name": "mobile_430", "width": 430, "height": 932, "device": "mobile" },
+    { "name": "desktop_1280", "width": 1280, "height": 800, "device": "desktop" },
+    { "name": "desktop_1440", "width": 1440, "height": 900, "device": "desktop" }
+  ],
+  "thresholds": {
+    "overlapMinWidthPx": 12,
+    "overlapMinHeightPx": 3,
+    "overlapMinAreaPx2": 48,
+    "overlapMinInkPixelsPerLayer": 12,
+    "clipMinOverflowPx": 2,
+    "clipMinGlyphExcessPx": 1,
+    "contrastNormalThreshold": 4.5,
+    "contrastLargeThreshold": 3.0,
+    "contrastSafeNormalMin": 4.6,
+    "contrastTargetMax": 3.6,
+    "distortionMinRatio": 1.25,
+    "distortionNormalMaxRatio": 1.06,
+    "alignNormalMaxDeltaPx": 2,
+    "alignInjectedMinDeltaPx": 24,
+    "minBboxWidthPx": 6,
+    "minBboxHeightPx": 6
+  },
+  "nearDuplicateHammingThreshold": 4,
+  "concurrency": 6
+}

@@ -1,0 +1,69 @@
+{
+  "id": "p0007",
+  "kind": "single",
+  "defectTypes": [
+    "text_clipping"
+  ],
+  "rule": "left_group",
+  "viewport": {
+    "name": "mobile_390",
+    "width": 390,
+    "height": 844,
+    "device": "mobile"
+  },
+  "meta": {
+    "familyId": "pf02",
+    "familyName": "企业通知公告中心",
+    "domain": "enterprise_notice",
+    "layoutShell": "sidebar_shell",
+    "themeId": "slate_light",
+    "lang": "zh",
+    "viewport": {
+      "name": "mobile_390",
+      "width": 390,
+      "height": 844,
+      "device": "mobile"
+    },
+    "fontSizePx": 15,
+    "hardNegMode": "none",
+    "rule": "left_group",
+    "noticeBg": "#f8fafc",
+    "normalFg": "#3c4353",
+    "normalContrastRatio": 9.468,
+    "lowContrastFg": "#a9adb5",
+    "lowContrastRatio": 2.1509,
+    "normalImgBoxW": 220,
+    "normalImgBoxH": 127,
+    "normalImgFit": "fill",
+    "imgNaturalW": 380,
+    "imgNaturalH": 220,
+    "alignBtnNormalMarginLeft": "0px"
+  },
+  "patchParams": {
+    "text_clipping": {
+      "naturalWidth": 180,
+      "clippedWidth": 127
+    }
+  },
+  "finalEval": {
+    "text_clipping": {
+      "detected": true,
+      "bbox": [
+        27,
+        282,
+        154,
+        320
+      ],
+      "metrics": {
+        "scrollWidth": 178,
+        "clientWidth": 125,
+        "scrollOverflow": 53,
+        "glyphExcessPx": 53,
+        "overflowX": "hidden",
+        "textOverflow": "clip"
+      }
+    }
+  },
+  "bugDiffPixels": 1962,
+  "recoveryDiffPixels": 0
+}

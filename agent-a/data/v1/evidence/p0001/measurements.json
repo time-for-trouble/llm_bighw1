@@ -1,0 +1,69 @@
+{
+  "id": "p0001",
+  "kind": "single",
+  "defectTypes": [
+    "text_overlap"
+  ],
+  "rule": "none",
+  "viewport": {
+    "name": "mobile_390",
+    "width": 390,
+    "height": 844,
+    "device": "mobile"
+  },
+  "meta": {
+    "familyId": "pf01",
+    "familyName": "会员订阅确认页",
+    "domain": "membership_checkout",
+    "layoutShell": "split_checkout",
+    "themeId": "slate_light",
+    "lang": "zh",
+    "viewport": {
+      "name": "mobile_390",
+      "width": 390,
+      "height": 844,
+      "device": "mobile"
+    },
+    "fontSizePx": 15,
+    "hardNegMode": "none",
+    "rule": "none",
+    "noticeBg": "#f8fafc",
+    "normalFg": "#3c4353",
+    "normalContrastRatio": 9.468,
+    "lowContrastFg": "#a9adb5",
+    "lowContrastRatio": 2.1509,
+    "normalImgBoxW": 220,
+    "normalImgBoxH": 134,
+    "normalImgFit": "fill",
+    "imgNaturalW": 360,
+    "imgNaturalH": 220,
+    "alignBtnNormalMarginLeft": "0px"
+  },
+  "patchParams": {
+    "text_overlap": {
+      "shiftPx": 26,
+      "overlapDepth": 15
+    }
+  },
+  "finalEval": {
+    "text_overlap": {
+      "detected": true,
+      "bbox": [
+        27,
+        304,
+        214,
+        320
+      ],
+      "metrics": {
+        "intersectionWidth": 187,
+        "intersectionHeight": 15.06,
+        "intersectionArea": 2816.69,
+        "intersectingLinePairs": 1,
+        "inkPixelsA": 1690,
+        "inkPixelsB": 1029
+      }
+    }
+  },
+  "bugDiffPixels": 6252,
+  "recoveryDiffPixels": 0
+}

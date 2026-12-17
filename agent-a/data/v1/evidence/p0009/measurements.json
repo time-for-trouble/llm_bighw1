@@ -1,0 +1,72 @@
+{
+  "id": "p0009",
+  "kind": "single",
+  "defectTypes": [
+    "image_distortion"
+  ],
+  "rule": "none",
+  "viewport": {
+    "name": "mobile_390",
+    "width": 390,
+    "height": 844,
+    "device": "mobile"
+  },
+  "meta": {
+    "familyId": "pf02",
+    "familyName": "企业通知公告中心",
+    "domain": "enterprise_notice",
+    "layoutShell": "sidebar_shell",
+    "themeId": "mint_clinic",
+    "lang": "zh",
+    "viewport": {
+      "name": "mobile_390",
+      "width": 390,
+      "height": 844,
+      "device": "mobile"
+    },
+    "fontSizePx": 15,
+    "hardNegMode": "none",
+    "rule": "none",
+    "noticeBg": "#ecfdf5",
+    "normalFg": "#3a4452",
+    "normalContrastRatio": 9.3654,
+    "lowContrastFg": "#a1afb0",
+    "lowContrastRatio": 2.1495,
+    "normalImgBoxW": 220,
+    "normalImgBoxH": 127,
+    "normalImgFit": "fill",
+    "imgNaturalW": 380,
+    "imgNaturalH": 220,
+    "alignBtnNormalMarginLeft": "0px"
+  },
+  "patchParams": {
+    "image_distortion": {
+      "mode": "horizontal_squeeze",
+      "distortedW": 144,
+      "distortedH": 127
+    }
+  },
+  "finalEval": {
+    "image_distortion": {
+      "detected": true,
+      "bbox": [
+        123,
+        356,
+        267,
+        484
+      ],
+      "metrics": {
+        "naturalWidth": 380,
+        "naturalHeight": 220,
+        "contentWidth": 144,
+        "contentHeight": 127,
+        "intrinsicRatio": 1.7273,
+        "renderedRatio": 1.1339,
+        "distortionFactor": 1.5234,
+        "objectFit": "fill"
+      }
+    }
+  },
+  "bugDiffPixels": 17045,
+  "recoveryDiffPixels": 0
+}

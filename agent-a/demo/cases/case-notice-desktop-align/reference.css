@@ -1,0 +1,2 @@
+body [data-slot="distort-img"] { width: 285px; height: 165px; object-fit: fill; }
+body [data-slot="align-btn"] { margin-left: 0px; }

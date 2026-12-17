@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>UI-Audit Pilot Contact Sheet（先导样例四列核对表）</title>
+<style>
+  body { font-family: 'Microsoft YaHei UI', 'Segoe UI', sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 24px; }
+  h1 { margin: 0 0 6px; font-size: 22px; }
+  .sub { color: #475569; margin: 0 0 20px; font-size: 14px; }
+  .sample-row { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; margin-bottom: 18px; }
+  .sample-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; margin-bottom: 8px; }
+  .def-box { font-size: 13px; margin-bottom: 10px; background: #f8fafc; padding: 8px 10px; border-radius: 6px; border: 1px solid #e2e8f0; }
+  .def-line { margin: 3px 0; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+  .badge.ok { background: #dcfce7; color: #166534; }
+  .badge.warn { background: #fee2e2; color: #991b1b; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  figure { margin: 0; border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px; background: #f1f5f9; }
+  figcaption { font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+  img { width: 100%; height: auto; display: block; border: 1px solid #cbd5e1; background: #fff; }
+</style>
+</head>
+<body>
+  <h1>UI-Audit Pilot Contact Sheet（先导样例四列核对表）</h1>
+  <p class="sub">共 10 条标准先导样本（每类 2 张） + 2 条联调加样（正常图 + 双缺陷图）。供 A/B/C 三方核对像素坐标与参考修复效果。</p>
+  
+      <section class="sample-row">
+        <div class="sample-meta">
+          <strong>p0001</strong>
+          <span>family: <code>pf01</code></span>
+          <span>viewport: <code>390×844</code></span>
+          <span>rule: <code>none</code></span>
+        </div>
+        <div class="def-box"><div class="def-line"><span class="badge warn">#1 text_overlap</span> <code>[27, 304, 214, 320]</code> — 标题下沿与正文首行文字相互叠压，可读性受到影响。</div></div>
+        <div class="grid-4">
+          <figure><figcaption>1. Normal (基准图)</figcaption><img src="../../data/v1/evidence/p0001/normal.png" loading="lazy" /></figure>
+          <figure><figcaption>2. Input / Fault (无框输入)</figcaption><img src="../../data/v1/images/p0001.png" loading="lazy" /></figure>
+          <figure><figcaption>3. Annotated (可视化红框)</figcaption><img src="../../data/v1/evidence/p0001/annotated.png" loading="lazy" /></figure>
+          <figure><figcaption>4. Fixed (参考 CSS 回放)</figcaption><img src="../../data/v1/evidence/p0001/fixed.png" loading="lazy" /></figure>
+        </div>
+      </section>
+
+      <section class="sample-row">
+        <div class="sample-meta">
+          <strong>p0002</strong>
+          <span>family: <code>pf01</code></span>
+          <span>viewport: <code>1280×800</code></span>
+          <span>rule: <code>left_group</code></span>
+        </div>
+        <div class="def-box"><div class="def-line"><span class="badge warn">#1 text_clipping</span> <code>[95, 401, 255, 442]</code> — 按钮文字在右侧边缘被直接截断，可能影响用户理解操作含义。</div></div>
+        <div class="grid-4">
+          <figure><figcaption>1. Normal (基准图)</figcaption><img src="../../data/v1/evidence/p0002/normal.png" loading="lazy" /></figure>
+          <figure><figcaption>2. Input / Fault (无框输入)</figcaption><img src="../../data/v1/images/p0002.png" loading="lazy" /></figure>
+          <figure><figcaption>3. Annotated (可视化红框)</figcaption><img src="../../data/v1/evidence/p0002/annotated.png" loading="lazy" /></figure>
+          <figure><figcaption>4. Fixed (参考 CSS 回放)</figcaption><img src="../../data/v1/evidence/p0002/fixed.png" loading="lazy" /></figure>
+        </div>
+      </section>
+
+      <section class="sample-row">
+        <div class="sample-meta">
+          <strong>p0003</strong>
+          <span>family: <code>pf01</code></span>
+          <span>viewport: <code>390×844</code></span>
+          <span>rule: <code>none</code></span>
+        </div>
+        <div class="def-box"><div class="def-line"><span class="badge warn">#1 low_contrast</span> <code>[27, 450, 357, 493]</code> — 该段正文与背景颜色相近，视觉辨识度偏低。</div></div>
+        <div class="grid-4">
+          <figure><figcaption>1. Normal (基准图)</figcaption><img src="../../data/v1/evidence/p0003/normal.png" loading="lazy" /></figure>
+          <figure><figcaption>2. Input / Fault (无框输入)</figcaption><img src="../../data/v1/images/p0003.png" loading="lazy" /></figure>
+          <figure><figcaption>3. Annotated (可视化红框)</figcaption><img src="../../data/v1/evidence/p0003/annotated.png" loading="lazy" /></figure>
+          <figure><figcaption>4. Fixed (参考 CSS 回放)</figcaption><img src="../../data/v1/evidence/p0003/fixed.png" loading="lazy" /></figure>
+        </div>
+      </section>
+
+      <section class="sample-row">
+        <div class="sample-meta">
+          <strong>p0004</strong>
+          <span>family: <code>pf01</code></span>
+          <span>viewport: <code>1280×800</code></span>
+          <span>rule: <code>none</code></span>
+        </div>
+        <div class="def-box"><div class="def-line"><span class="badge warn">#1 image_distortion</span> <code>[316, 123, 478, 289]</code> — 图片呈现明显的非等比拉伸变形，主体图形比例失真。</div></div>
+        <div class="grid-4">
+          <figure><figcaption>1. Normal (基准图)</figcaption><img src="../../data/v1/evidence/p0004/normal.png" loading="lazy" /></figure>
+          <figure><figcaption>2. Input / Fault (无框输入)</figcaption><img src="../../data/v1/images/p0004.png" loading="lazy" /></figure>
+          <figure><figcaption>3. Annotated (可视化红框)</figcaption><img src="../../data/v1/evidence/p0004/annotated.png" loading="lazy" /></figure>
+          <figure><figcaption>4. Fixed (参考 CSS 回放)</figcaption><img src="../../data/v1/evidence/p0004/fixed.png" loading="lazy" /></figure>
+        </div>
+      </section>
+
+      <section class="sample-row">
+        <div class="sample-meta">
+          <strong>p0005</strong>
+          <span>family: <code>pf01</code></span>
+          <span>viewport: <code>390×844</code></span>
+          <span>rule: <code>left_group</code></span>
+        </div>
+        <div class="def-box"><div class="def-line"><span class="badge warn">#1 element_misalignment</span> <code>[57, 630, 153, 667]</code> — 操作按钮未与同组标题及正文左对齐，视觉起始线出现偏移。</div></div>
+        <div class="grid-4">
+          <figure><figcaption>1. Normal (基准图)</figcaption><img src="../../data/v1/evidence/p0005/normal.png" loading="lazy" /></figure>
+          <figure><figcaption>2. Input / Fault (无框输入)</figcaption><img src="../../data/v1/images/p0005.png" loading="lazy" /></figure>
+          <figure><figcaption>3. Annotated (可视化红框)</figcaption><img src="../../data/v1/evidence/p0005/annotated.png" loading="lazy" /></figure>
+          <figure><figcaption>4. Fixed (参考 CSS 回放)</figcaption><img src="../../data/v1/evidence/p0005/fixed.png" loading="lazy" /></figure>
+        </div>
+      </section>
+
+      <section class="sample-row">
+        <div class="sample-meta">
+          <strong>p0006</strong>
+          <span>family: <code>pf02</code></span>
+          <span>viewport: <code>1280×800</code></span>
+          <span>rule: <code>none</code></span>
+        </div>
+        <div class="def-box"><div class="def-line"><span class="badge warn">#1 text_overlap</span> <code>[309, 176, 678, 191]</code> — 两段相邻文字发生行间遮挡，导致局部内容难以完整阅读。</div></div>
+        <div class="grid-4">
+          <figure><figcaption>1. Normal (基准图)</figcaption><img src="../../data/v1/evidence/p0006/normal.png" loading="lazy" /></figure>
+          <figure><figcaption>2. Input / Fault (无框输入)</figcaption><img src="../../data/v1/images/p0006.png" loading="lazy" /></figure>
+          <figure><figcaption>3. Annotated (可视化红框)</figcaption><img src="../../data/v1/evidence/p0006/annotated.png" loading="lazy" /></figure>
+          <figure><figcaption>4. Fixed (参考 CSS 回放)</figcaption><img src="../../data/v1/evidence/p0006/fixed.png" loading="lazy" /></figure>
+        </div>
+      </section>
+
+      <section class="sample-row">
+        <div class="sample-meta">
+          <strong>p0007</strong>
+          <span>family: <code>pf02</code></span>
+          <span>viewport: <code>390×844</code></span>
+          <span>rule: <code>left_group</code></span>
+        </div>
+        <div class="def-box"><div class="def-line"><span class="badge warn">#1 text_clipping</span> <code>[27, 282, 154, 320]</code> — 按钮右侧的文字被截断，可能是按钮固定宽度不足且禁止换行。</div></div>
+        <div class="grid-4">
+          <figure><figcaption>1. Normal (基准图)</figcaption><img src="../../data/v1/evidence/p0007/normal.png" loading="lazy" /></figure>
+          <figure><figcaption>2. Input / Fault (无框输入)</figcaption><img src="../../data/v1/images/p0007.png" loading="lazy" /></figure>
+          <figure><figcaption>3. Annotated (可视化红框)</figcaption><img src="../../data/v1/evidence/p0007/annotated.png" loading="lazy" /></figure>
+          <figure><figcaption>4. Fixed (参考 CSS 回放)</figcaption><img src="../../data/v1/evidence/p0007/fixed.png" loading="lazy" /></figure>
+        </div>
+      </section>
+
+      <section class="sample-row">
+        <div class="sample-meta">
+          <strong>p0008</strong>
+          <span>family: <code>pf02</code></span>
+          <span>viewport: <code>1280×800</code></span>
+          <span>rule: <code>none</code></span>
+        </div>
+        <div class="def-box"><div class="def-line"><span class="badge warn">#1 low_contrast</span> <code>[309, 289, 727, 331]</code> — 说明文字颜色与背景过于接近，在当前界面中可能难以辨认。</div></div>
+        <div class="grid-4">
+          <figure><figcaption>1. Normal (基准图)</figcaption><img src="../../data/v1/evidence/p0008/normal.png" loading="lazy" /></figure>
+          <figure><figcaption>2. Input / Fault (无框输入)</figcaption><img src="../../data/v1/images/p0008.png" loading="lazy" /></figure>
+          <figure><figcaption>3. Annotated (可视化红框)</figcaption><img src="../../data/v1/evidence/p0008/annotated.png" loading="lazy" /></figure>
+          <figure><figcaption>4. Fixed (参考 CSS 回放)</figcaption><img src="../../data/v1/evidence/p0008/fixed.png" loading="lazy" /></figure>
+        </div>
+      </section>
+
+      <section class="sample-row">
+        <div class="sample-meta">
+          <strong>p0009</strong>
+          <span>family: <code>pf02</code></span>
+          <span>viewport: <code>390×844</code></span>
+          <span>rule: <code>none</code></span>
+        </div>
+        <div class="def-box"><div class="def-line"><span class="badge warn">#1 image_distortion</span> <code>[123, 356, 267, 484]</code> — 画面中的配图被非等比缩放，几何元素明显变形。</div></div>
+        <div class="grid-4">
+          <figure><figcaption>1. Normal (基准图)</figcaption><img src="../../data/v1/evidence/p0009/normal.png" loading="lazy" /></figure>
+          <figure><figcaption>2. Input / Fault (无框输入)</figcaption><img src="../../data/v1/images/p0009.png" loading="lazy" /></figure>
+          <figure><figcaption>3. Annotated (可视化红框)</figcaption><img src="../../data/v1/evidence/p0009/annotated.png" loading="lazy" /></figure>
+          <figure><figcaption>4. Fixed (参考 CSS 回放)</figcaption><img src="../../data/v1/evidence/p0009/fixed.png" loading="lazy" /></figure>
+        </div>
+      </section>
+
+      <section class="sample-row">
+        <div class="sample-meta">
+          <strong>p0010</strong>
+          <span>family: <code>pf02</code></span>
+          <span>viewport: <code>1280×800</code></span>
+          <span>rule: <code>left_group</code></span>
+        </div>
+        <div class="def-box"><div class="def-line"><span class="badge warn">#1 element_misalignment</span> <code>[852, 468, 958, 509]</code> — 操作按钮未与同组标题及正文左对齐，视觉起始线出现偏移。</div></div>
+        <div class="grid-4">
+          <figure><figcaption>1. Normal (基准图)</figcaption><img src="../../data/v1/evidence/p0010/normal.png" loading="lazy" /></figure>
+          <figure><figcaption>2. Input / Fault (无框输入)</figcaption><img src="../../data/v1/images/p0010.png" loading="lazy" /></figure>
+          <figure><figcaption>3. Annotated (可视化红框)</figcaption><img src="../../data/v1/evidence/p0010/annotated.png" loading="lazy" /></figure>
+          <figure><figcaption>4. Fixed (参考 CSS 回放)</figcaption><img src="../../data/v1/evidence/p0010/fixed.png" loading="lazy" /></figure>
+        </div>
+      </section>
+
+      <section class="sample-row">
+        <div class="sample-meta">
+          <strong>p0011</strong>
+          <span>family: <code>pf01</code></span>
+          <span>viewport: <code>390×844</code></span>
+          <span>rule: <code>left_group</code></span>
+        </div>
+        <div class="def-box"><span class="badge ok">normal (0 defects)</span></div>
+        <div class="grid-4">
+          <figure><figcaption>1. Normal (基准图)</figcaption><img src="../../data/v1/evidence/p0011/normal.png" loading="lazy" /></figure>
+          <figure><figcaption>2. Input / Fault (无框输入)</figcaption><img src="../../data/v1/images/p0011.png" loading="lazy" /></figure>
+          <figure><figcaption>3. Annotated (可视化红框)</figcaption><img src="../../data/v1/evidence/p0011/annotated.png" loading="lazy" /></figure>
+          <figure><figcaption>4. Fixed (参考 CSS 回放)</figcaption><img src="../../data/v1/evidence/p0011/fixed.png" loading="lazy" /></figure>
+        </div>
+      </section>
+
+      <section class="sample-row">
+        <div class="sample-meta">
+          <strong>p0012</strong>
+          <span>family: <code>pf02</code></span>
+          <span>viewport: <code>1280×800</code></span>
+          <span>rule: <code>none</code></span>
+        </div>
+        <div class="def-box"><div class="def-line"><span class="badge warn">#1 low_contrast</span> <code>[309, 387, 744, 407]</code> — 说明文字颜色与背景过于接近，在当前界面中可能难以辨认。</div><div class="def-line"><span class="badge warn">#2 text_clipping</span> <code>[309, 450, 407, 491]</code> — 按钮右侧的文字被截断，可能是按钮固定宽度不足且禁止换行。</div></div>
+        <div class="grid-4">
+          <figure><figcaption>1. Normal (基准图)</figcaption><img src="../../data/v1/evidence/p0012/normal.png" loading="lazy" /></figure>
+          <figure><figcaption>2. Input / Fault (无框输入)</figcaption><img src="../../data/v1/images/p0012.png" loading="lazy" /></figure>
+          <figure><figcaption>3. Annotated (可视化红框)</figcaption><img src="../../data/v1/evidence/p0012/annotated.png" loading="lazy" /></figure>
+          <figure><figcaption>4. Fixed (参考 CSS 回放)</figcaption><img src="../../data/v1/evidence/p0012/fixed.png" loading="lazy" /></figure>
+        </div>
+      </section>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Dependencies & temp directories
+node_modules/
+.tmp/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Bulk generated v1 images & evidence (2,100 samples, ~480 MB)
+# Reproduce locally via: cd agent-a/generator && npm ci && npm run generate -- --seed 42 --config config/v1.json --force
+# (Keep the 12 pilot/dev images p0001..p0012 and all JSONL/splits manifests tracked in git.)
+agent-a/data/v1/images/d*.png
+agent-a/data/v1/evidence/d*/
+agent-a/data/v1_run_*/

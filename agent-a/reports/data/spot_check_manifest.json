@@ -1,0 +1,6318 @@
+{
+  "note": "Automated checks passed; human inspection is honestly marked PENDING_HUMAN_REVIEW until completed by team members.",
+  "stratifiedSampleCount": 210,
+  "testFullReviewCount": 300,
+  "stratifiedSamples": [
+    {
+      "id": "d0001",
+      "split": "train",
+      "family": "f01",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0002",
+      "split": "train",
+      "family": "f01",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0014",
+      "split": "train",
+      "family": "f01",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0011",
+      "split": "train",
+      "family": "f01",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0003",
+      "split": "train",
+      "family": "f01",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0006",
+      "split": "train",
+      "family": "f01",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0013",
+      "split": "train",
+      "family": "f01",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0015",
+      "split": "train",
+      "family": "f01",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0010",
+      "split": "train",
+      "family": "f01",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0020",
+      "split": "train",
+      "family": "f01",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0101",
+      "split": "train",
+      "family": "f02",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0104",
+      "split": "train",
+      "family": "f02",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0120",
+      "split": "train",
+      "family": "f02",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0105",
+      "split": "train",
+      "family": "f02",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0106",
+      "split": "train",
+      "family": "f02",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0119",
+      "split": "train",
+      "family": "f02",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0102",
+      "split": "train",
+      "family": "f02",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0107",
+      "split": "train",
+      "family": "f02",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0110",
+      "split": "train",
+      "family": "f02",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion",
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0112",
+      "split": "train",
+      "family": "f02",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0213",
+      "split": "train",
+      "family": "f03",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0204",
+      "split": "train",
+      "family": "f03",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0202",
+      "split": "train",
+      "family": "f03",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0208",
+      "split": "train",
+      "family": "f03",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0203",
+      "split": "train",
+      "family": "f03",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0201",
+      "split": "train",
+      "family": "f03",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0212",
+      "split": "train",
+      "family": "f03",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0205",
+      "split": "train",
+      "family": "f03",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0210",
+      "split": "train",
+      "family": "f03",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0207",
+      "split": "train",
+      "family": "f03",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0301",
+      "split": "train",
+      "family": "f04",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0314",
+      "split": "train",
+      "family": "f04",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0305",
+      "split": "train",
+      "family": "f04",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0308",
+      "split": "train",
+      "family": "f04",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0307",
+      "split": "train",
+      "family": "f04",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0302",
+      "split": "train",
+      "family": "f04",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0303",
+      "split": "train",
+      "family": "f04",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0311",
+      "split": "train",
+      "family": "f04",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0312",
+      "split": "train",
+      "family": "f04",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion",
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0318",
+      "split": "train",
+      "family": "f04",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion",
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0413",
+      "split": "train",
+      "family": "f05",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0402",
+      "split": "train",
+      "family": "f05",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0407",
+      "split": "train",
+      "family": "f05",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0401",
+      "split": "train",
+      "family": "f05",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0410",
+      "split": "train",
+      "family": "f05",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0404",
+      "split": "train",
+      "family": "f05",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0435",
+      "split": "train",
+      "family": "f05",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0403",
+      "split": "train",
+      "family": "f05",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap",
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0406",
+      "split": "train",
+      "family": "f05",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast",
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0411",
+      "split": "train",
+      "family": "f05",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0511",
+      "split": "train",
+      "family": "f06",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0504",
+      "split": "train",
+      "family": "f06",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0501",
+      "split": "train",
+      "family": "f06",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0507",
+      "split": "train",
+      "family": "f06",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0505",
+      "split": "train",
+      "family": "f06",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0508",
+      "split": "train",
+      "family": "f06",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0522",
+      "split": "train",
+      "family": "f06",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0503",
+      "split": "train",
+      "family": "f06",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping",
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0502",
+      "split": "train",
+      "family": "f06",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap",
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0509",
+      "split": "train",
+      "family": "f06",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0601",
+      "split": "train",
+      "family": "f07",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0602",
+      "split": "train",
+      "family": "f07",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0610",
+      "split": "train",
+      "family": "f07",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0605",
+      "split": "train",
+      "family": "f07",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0608",
+      "split": "train",
+      "family": "f07",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0623",
+      "split": "train",
+      "family": "f07",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0611",
+      "split": "train",
+      "family": "f07",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0607",
+      "split": "train",
+      "family": "f07",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0604",
+      "split": "train",
+      "family": "f07",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion",
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0606",
+      "split": "train",
+      "family": "f07",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0707",
+      "split": "train",
+      "family": "f08",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0702",
+      "split": "train",
+      "family": "f08",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0711",
+      "split": "train",
+      "family": "f08",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0710",
+      "split": "train",
+      "family": "f08",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0703",
+      "split": "train",
+      "family": "f08",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0708",
+      "split": "train",
+      "family": "f08",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0724",
+      "split": "train",
+      "family": "f08",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0701",
+      "split": "train",
+      "family": "f08",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion",
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0722",
+      "split": "train",
+      "family": "f08",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0705",
+      "split": "train",
+      "family": "f08",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0801",
+      "split": "train",
+      "family": "f09",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0810",
+      "split": "train",
+      "family": "f09",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0805",
+      "split": "train",
+      "family": "f09",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0819",
+      "split": "train",
+      "family": "f09",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0808",
+      "split": "train",
+      "family": "f09",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0806",
+      "split": "train",
+      "family": "f09",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0826",
+      "split": "train",
+      "family": "f09",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0803",
+      "split": "train",
+      "family": "f09",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0802",
+      "split": "train",
+      "family": "f09",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment",
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0804",
+      "split": "train",
+      "family": "f09",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0903",
+      "split": "train",
+      "family": "f10",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0902",
+      "split": "train",
+      "family": "f10",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0911",
+      "split": "train",
+      "family": "f10",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0906",
+      "split": "train",
+      "family": "f10",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0923",
+      "split": "train",
+      "family": "f10",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0901",
+      "split": "train",
+      "family": "f10",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0913",
+      "split": "train",
+      "family": "f10",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0905",
+      "split": "train",
+      "family": "f10",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0904",
+      "split": "train",
+      "family": "f10",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap",
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d0907",
+      "split": "train",
+      "family": "f10",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1003",
+      "split": "train",
+      "family": "f11",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1004",
+      "split": "train",
+      "family": "f11",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1007",
+      "split": "train",
+      "family": "f11",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1015",
+      "split": "train",
+      "family": "f11",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1011",
+      "split": "train",
+      "family": "f11",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1008",
+      "split": "train",
+      "family": "f11",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1022",
+      "split": "train",
+      "family": "f11",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1001",
+      "split": "train",
+      "family": "f11",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion",
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1002",
+      "split": "train",
+      "family": "f11",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1009",
+      "split": "train",
+      "family": "f11",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1105",
+      "split": "train",
+      "family": "f12",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1114",
+      "split": "train",
+      "family": "f12",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1101",
+      "split": "train",
+      "family": "f12",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1102",
+      "split": "train",
+      "family": "f12",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1121",
+      "split": "train",
+      "family": "f12",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1104",
+      "split": "train",
+      "family": "f12",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1106",
+      "split": "train",
+      "family": "f12",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1107",
+      "split": "train",
+      "family": "f12",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1110",
+      "split": "train",
+      "family": "f12",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1109",
+      "split": "train",
+      "family": "f12",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1213",
+      "split": "train",
+      "family": "f13",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1202",
+      "split": "train",
+      "family": "f13",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1209",
+      "split": "train",
+      "family": "f13",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1206",
+      "split": "train",
+      "family": "f13",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1205",
+      "split": "train",
+      "family": "f13",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1203",
+      "split": "train",
+      "family": "f13",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1229",
+      "split": "train",
+      "family": "f13",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1201",
+      "split": "train",
+      "family": "f13",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1216",
+      "split": "train",
+      "family": "f13",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1207",
+      "split": "train",
+      "family": "f13",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1305",
+      "split": "train",
+      "family": "f14",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1306",
+      "split": "train",
+      "family": "f14",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1313",
+      "split": "train",
+      "family": "f14",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1308",
+      "split": "train",
+      "family": "f14",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1303",
+      "split": "train",
+      "family": "f14",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1307",
+      "split": "train",
+      "family": "f14",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1301",
+      "split": "train",
+      "family": "f14",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1311",
+      "split": "train",
+      "family": "f14",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1320",
+      "split": "train",
+      "family": "f14",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1315",
+      "split": "train",
+      "family": "f14",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1405",
+      "split": "train",
+      "family": "f15",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1408",
+      "split": "train",
+      "family": "f15",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1401",
+      "split": "train",
+      "family": "f15",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1419",
+      "split": "train",
+      "family": "f15",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1403",
+      "split": "train",
+      "family": "f15",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1406",
+      "split": "train",
+      "family": "f15",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1407",
+      "split": "train",
+      "family": "f15",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1429",
+      "split": "train",
+      "family": "f15",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1402",
+      "split": "train",
+      "family": "f15",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1414",
+      "split": "train",
+      "family": "f15",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1515",
+      "split": "val",
+      "family": "f16",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1504",
+      "split": "val",
+      "family": "f16",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1505",
+      "split": "val",
+      "family": "f16",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1516",
+      "split": "val",
+      "family": "f16",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1511",
+      "split": "val",
+      "family": "f16",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1502",
+      "split": "val",
+      "family": "f16",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1513",
+      "split": "val",
+      "family": "f16",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1501",
+      "split": "val",
+      "family": "f16",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast",
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1508",
+      "split": "val",
+      "family": "f16",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1503",
+      "split": "val",
+      "family": "f16",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1615",
+      "split": "val",
+      "family": "f17",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1610",
+      "split": "val",
+      "family": "f17",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1602",
+      "split": "val",
+      "family": "f17",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1621",
+      "split": "val",
+      "family": "f17",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1601",
+      "split": "val",
+      "family": "f17",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1604",
+      "split": "val",
+      "family": "f17",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1620",
+      "split": "val",
+      "family": "f17",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1603",
+      "split": "val",
+      "family": "f17",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1612",
+      "split": "val",
+      "family": "f17",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion",
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1611",
+      "split": "val",
+      "family": "f17",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1713",
+      "split": "val",
+      "family": "f18",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1702",
+      "split": "val",
+      "family": "f18",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1714",
+      "split": "val",
+      "family": "f18",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1709",
+      "split": "val",
+      "family": "f18",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1707",
+      "split": "val",
+      "family": "f18",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1703",
+      "split": "val",
+      "family": "f18",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1704",
+      "split": "val",
+      "family": "f18",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1701",
+      "split": "val",
+      "family": "f18",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1716",
+      "split": "val",
+      "family": "f18",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1719",
+      "split": "val",
+      "family": "f18",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1801",
+      "split": "test",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1810",
+      "split": "test",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1811",
+      "split": "test",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1820",
+      "split": "test",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1808",
+      "split": "test",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1803",
+      "split": "test",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1804",
+      "split": "test",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1833",
+      "split": "test",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1802",
+      "split": "test",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment",
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1806",
+      "split": "test",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1903",
+      "split": "test",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1906",
+      "split": "test",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1904",
+      "split": "test",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1902",
+      "split": "test",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1913",
+      "split": "test",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1901",
+      "split": "test",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1908",
+      "split": "test",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1907",
+      "split": "test",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1936",
+      "split": "test",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion",
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d1909",
+      "split": "test",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d2013",
+      "split": "test",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d2010",
+      "split": "test",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d2002",
+      "split": "test",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d2006",
+      "split": "test",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d2036",
+      "split": "test",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d2009",
+      "split": "test",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d2001",
+      "split": "test",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d2005",
+      "split": "test",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d2022",
+      "split": "test",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    },
+    {
+      "id": "d2011",
+      "split": "test",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW",
+      "reviewer1": null,
+      "reviewer2": null,
+      "notes": ""
+    }
+  ],
+  "testReviewQueue": [
+    {
+      "id": "d1801",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1802",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment",
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1803",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1804",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1805",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1806",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1807",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1808",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1809",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1810",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1811",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1812",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap",
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1813",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1814",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1815",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1816",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping",
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1817",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1818",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment",
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1819",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1820",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1821",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1822",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1823",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1824",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1825",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1826",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1827",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1828",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1829",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1830",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1831",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1832",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1833",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1834",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1835",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1836",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1837",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1838",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1839",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1840",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap",
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1841",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1842",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1843",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1844",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1845",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1846",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap",
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1847",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1848",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1849",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1850",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1851",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1852",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1853",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1854",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1855",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1856",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1857",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1858",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1859",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1860",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1861",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1862",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1863",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1864",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1865",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1866",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1867",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1868",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1869",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1870",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1871",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1872",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap",
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1873",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1874",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1875",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1876",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1877",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1878",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1879",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1880",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1881",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1882",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1883",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1884",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast",
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1885",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1886",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1887",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1888",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1889",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1890",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1891",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1892",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping",
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1893",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1894",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1895",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1896",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1897",
+      "family": "f19",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1898",
+      "family": "f19",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast",
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1899",
+      "family": "f19",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1900",
+      "family": "f19",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1901",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1902",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1903",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1904",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1905",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1906",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1907",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1908",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1909",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1910",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1911",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1912",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1913",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1914",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1915",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1916",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1917",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping",
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1918",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1919",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1920",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1921",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1922",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1923",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1924",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1925",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1926",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1927",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1928",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1929",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1930",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1931",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1932",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1933",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1934",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1935",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1936",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion",
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1937",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1938",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1939",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1940",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1941",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1942",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1943",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1944",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1945",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment",
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1946",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1947",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1948",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1949",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1950",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1951",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1952",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1953",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1954",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1955",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1956",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1957",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1958",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1959",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1960",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1961",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1962",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1963",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1964",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap",
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1965",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1966",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1967",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion",
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1968",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1969",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1970",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1971",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1972",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1973",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1974",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1975",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1976",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1977",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1978",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1979",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1980",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1981",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1982",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1983",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1984",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1985",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1986",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1987",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1988",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1989",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1990",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1991",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1992",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1993",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1994",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1995",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1996",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1997",
+      "family": "f20",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1998",
+      "family": "f20",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d1999",
+      "family": "f20",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2000",
+      "family": "f20",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2001",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2002",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2003",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2004",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2005",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2006",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2007",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2008",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2009",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2010",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2011",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2012",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2013",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2014",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2015",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2016",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2017",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast",
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2018",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2019",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2020",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2021",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2022",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2023",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2024",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2025",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2026",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2027",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2028",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion",
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2029",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2030",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2031",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2032",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2033",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap",
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2034",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2035",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2036",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2037",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2038",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2039",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2040",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2041",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2042",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2043",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2044",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2045",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2046",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2047",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2048",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2049",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast",
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2050",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2051",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2052",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2053",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2054",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2055",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2056",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2057",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2058",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2059",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2060",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2061",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2062",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2063",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2064",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2065",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2066",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2067",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2068",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion",
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2069",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2070",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2071",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2072",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2073",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2074",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2075",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2076",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap",
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2077",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2078",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2079",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2080",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "text_overlap",
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2081",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2082",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2083",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "low_contrast",
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2084",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2085",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2086",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "image_distortion",
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2087",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2088",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "image_distortion"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2089",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2090",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2091",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_clipping",
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2092",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2093",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2094",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2095",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "left_group",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2096",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "none",
+      "defectTypes": [
+        "text_clipping"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2097",
+      "family": "f21",
+      "viewport": "390x844",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2098",
+      "family": "f21",
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "defectTypes": [
+        "text_overlap"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2099",
+      "family": "f21",
+      "viewport": "430x932",
+      "rule": "none",
+      "defectTypes": [],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "d2100",
+      "family": "f21",
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "defectTypes": [
+        "element_misalignment"
+      ],
+      "automatedCheck": "PASSED",
+      "humanReviewStatus": "PENDING_HUMAN_REVIEW"
+    }
+  ]
+}

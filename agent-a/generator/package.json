@@ -1,0 +1,21 @@
+{
+  "name": "ui-audit-generator",
+  "version": "1.0.0",
+  "description": "UI-Audit Agent A synthetic visual defect data generator, verifier, and replay pipeline",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "pilot": "node scripts/generate.cjs --mode pilot --seed 42 --config config/pilot.json --force",
+    "generate": "node scripts/generate.cjs",
+    "verify": "node scripts/verify.cjs",
+    "demo": "node scripts/build-demo.cjs"
+  },
+  "dependencies": {
+    "playwright": "^1.51.1",
+    "pngjs": "^7.0.0"
+  }
+}

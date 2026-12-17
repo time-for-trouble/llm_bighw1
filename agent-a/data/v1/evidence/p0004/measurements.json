@@ -1,0 +1,72 @@
+{
+  "id": "p0004",
+  "kind": "single",
+  "defectTypes": [
+    "image_distortion"
+  ],
+  "rule": "none",
+  "viewport": {
+    "name": "desktop_1280",
+    "width": 1280,
+    "height": 800,
+    "device": "desktop"
+  },
+  "meta": {
+    "familyId": "pf01",
+    "familyName": "会员订阅确认页",
+    "domain": "membership_checkout",
+    "layoutShell": "split_checkout",
+    "themeId": "slate_light",
+    "lang": "en",
+    "viewport": {
+      "name": "desktop_1280",
+      "width": 1280,
+      "height": 800,
+      "device": "desktop"
+    },
+    "fontSizePx": 15,
+    "hardNegMode": "none",
+    "rule": "none",
+    "noticeBg": "#f8fafc",
+    "normalFg": "#3c4353",
+    "normalContrastRatio": 9.468,
+    "lowContrastFg": "#a9adb5",
+    "lowContrastRatio": 2.1509,
+    "normalImgBoxW": 270,
+    "normalImgBoxH": 165,
+    "normalImgFit": "fill",
+    "imgNaturalW": 360,
+    "imgNaturalH": 220,
+    "alignBtnNormalMarginLeft": "0px"
+  },
+  "patchParams": {
+    "image_distortion": {
+      "mode": "horizontal_squeeze",
+      "distortedW": 161,
+      "distortedH": 165
+    }
+  },
+  "finalEval": {
+    "image_distortion": {
+      "detected": true,
+      "bbox": [
+        316,
+        123,
+        478,
+        289
+      ],
+      "metrics": {
+        "naturalWidth": 360,
+        "naturalHeight": 220,
+        "contentWidth": 161,
+        "contentHeight": 165,
+        "intrinsicRatio": 1.6364,
+        "renderedRatio": 0.9758,
+        "distortionFactor": 1.677,
+        "objectFit": "fill"
+      }
+    }
+  },
+  "bugDiffPixels": 24246,
+  "recoveryDiffPixels": 0
+}

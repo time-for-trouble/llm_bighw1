@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UI-Audit External Native App Row Schema (v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "family", "image", "width", "height", "rule", "target"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^app[0-9]{4}$" },
+    "family": { "type": "string", "minLength": 1 },
+    "image": { "type": "string", "pattern": "^external_app_images/[a-zA-Z0-9_-]+\\.png$" },
+    "width": { "type": "integer", "minimum": 1 },
+    "height": { "type": "integer", "minimum": 1 },
+    "rule": { "type": "string", "enum": ["none", "left_group"] },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["defects"],
+      "properties": {
+        "defects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "bbox", "explanation", "repair_advice", "css_hint"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "text_overlap",
+                  "text_clipping",
+                  "low_contrast",
+                  "image_distortion",
+                  "element_misalignment"
+                ]
+              },
+              "bbox": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": { "type": "integer", "minimum": 0 }
+              },
+              "explanation": { "type": "string", "minLength": 4 },
+              "repair_advice": { "type": "string", "minLength": 4 },
+              "css_hint": { "type": "null" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

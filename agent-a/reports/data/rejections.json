@@ -1,0 +1,99 @@
+{
+  "totalRejections": 9,
+  "records": [
+    {
+      "id": "d0076",
+      "split": "train",
+      "family": "f01",
+      "attempt": 0,
+      "defectTypes": [],
+      "viewport": "1440x900",
+      "rule": "left_group",
+      "reason": "exact_sha256_duplicate_retried"
+    },
+    {
+      "id": "d0300",
+      "split": "train",
+      "family": "f03",
+      "attempt": 0,
+      "defectTypes": [],
+      "viewport": "1440x900",
+      "rule": "none",
+      "reason": "exact_sha256_duplicate_retried"
+    },
+    {
+      "id": "d0798",
+      "split": "train",
+      "family": "f08",
+      "attempt": 0,
+      "defectTypes": [],
+      "viewport": "1280x800",
+      "rule": "none",
+      "reason": "exact_sha256_duplicate_retried"
+    },
+    {
+      "id": "d0876",
+      "split": "train",
+      "family": "f09",
+      "attempt": 0,
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "viewport": "1440x900",
+      "rule": "none",
+      "reason": "exact_sha256_duplicate_retried"
+    },
+    {
+      "id": "d0951",
+      "split": "train",
+      "family": "f10",
+      "attempt": 0,
+      "defectTypes": [],
+      "viewport": "430x932",
+      "rule": "left_group",
+      "reason": "exact_sha256_duplicate_retried"
+    },
+    {
+      "id": "d0971",
+      "split": "train",
+      "family": "f10",
+      "attempt": 0,
+      "defectTypes": [
+        "low_contrast"
+      ],
+      "viewport": "430x932",
+      "rule": "none",
+      "reason": "exact_sha256_duplicate_retried"
+    },
+    {
+      "id": "d1261",
+      "split": "train",
+      "family": "f13",
+      "attempt": 0,
+      "defectTypes": [],
+      "viewport": "390x844",
+      "rule": "left_group",
+      "reason": "exact_sha256_duplicate_retried"
+    },
+    {
+      "id": "d1481",
+      "split": "train",
+      "family": "f15",
+      "attempt": 0,
+      "defectTypes": [],
+      "viewport": "390x844",
+      "rule": "none",
+      "reason": "exact_sha256_duplicate_retried"
+    },
+    {
+      "id": "d1798",
+      "split": "val",
+      "family": "f18",
+      "attempt": 0,
+      "defectTypes": [],
+      "viewport": "1280x800",
+      "rule": "left_group",
+      "reason": "exact_sha256_duplicate_retried"
+    }
+  ]
+}
