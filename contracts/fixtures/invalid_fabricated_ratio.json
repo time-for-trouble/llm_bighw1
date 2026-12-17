@@ -1,0 +1,11 @@
+{
+  "defects": [
+    {
+      "type": "low_contrast",
+      "bbox": [100, 350, 490, 382],
+      "explanation": "文字与背景对比度仅为 2.1:1，明显低于标准阈值。",
+      "repair_advice": "加深文字颜色后核对实际对比度。",
+      "css_hint": null
+    }
+  ]
+}

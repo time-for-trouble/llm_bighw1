@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ui-audit.local/contracts/result.schema.json",
+  "title": "UI-Audit Inference Result (v1.0)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["defects"],
+  "properties": {
+    "defects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "bbox", "explanation", "repair_advice", "css_hint"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "text_overlap",
+              "text_clipping",
+              "low_contrast",
+              "image_distortion",
+              "element_misalignment"
+            ]
+          },
+          "bbox": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "explanation": {
+            "type": "string",
+            "minLength": 4
+          },
+          "repair_advice": {
+            "type": "string",
+            "minLength": 4
+          },
+          "css_hint": {
+            "type": ["string", "null"],
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

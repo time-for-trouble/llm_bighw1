@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ui-audit.local/contracts/demo_cases.schema.json",
+  "title": "UI-Audit Built-in Demo Cases Index (v1.0)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "title", "image", "rule", "normal", "fixed", "reference_css"],
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "image": {
+        "type": "string",
+        "minLength": 1
+      },
+      "rule": {
+        "type": "string",
+        "enum": ["none", "left_group"]
+      },
+      "normal": {
+        "type": "string",
+        "minLength": 1
+      },
+      "fixed": {
+        "type": "string",
+        "minLength": 1
+      },
+      "reference_css": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

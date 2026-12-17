@@ -1,0 +1,100 @@
+"""Configuration management for UI-Audit HTTP service."""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+from contracts.validator import CONTRACT_VERSION
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+def resolve_default_cases_dir(repo_root: Path = REPO_ROOT) -> Path | None:
+    """Locate demo/cases/index.json at repo root or under agent-a/."""
+    candidates = [
+        repo_root / "demo" / "cases",
+        repo_root / "agent-a" / "demo" / "cases",
+    ]
+    for candidate in candidates:
+        if (candidate / "index.json").is_file():
+            return candidate
+    return None
+
+
+def resolve_default_replay_dir(repo_root: Path = REPO_ROOT) -> Path | None:
+    """Locate optional offline candidate replay directory from Agent A."""
+    candidates = [
+        repo_root / "demo" / "replays",
+        repo_root / "agent-a" / "demo" / "replays",
+    ]
+    for candidate in candidates:
+        if candidate.is_dir():
+            return candidate
+    return None
+
+
+def _parse_int_env(name: str, default: int, minimum: int = 0) -> int:
+    raw = os.environ.get(name)
+    if raw is None or not raw.strip():
+        return default
+    try:
+        value = int(raw.strip())
+    except ValueError:
+        return default
+    return max(minimum, value)
+
+
+def _parse_float_env(name: str, default: float, minimum: float = 0.1) -> float:
+    raw = os.environ.get(name)
+    if raw is None or not raw.strip():
+        return default
+    try:
+        value = float(raw.strip())
+    except ValueError:
+        return default
+    return max(minimum, value)
+
+
+@dataclass(frozen=True)
+class AppConfig:
+    """Runtime configuration for the UI-Audit application."""
+
+    engine_mode: str = "mock"
+    adapter_dir: str | None = None
+    max_upload_bytes: int = 10 * 1024 * 1024
+    max_pixels: int = 12_000_000
+    inference_timeout_s: float = 90.0
+    cases_dir: Path | None = None
+    replay_dir: Path | None = None
+    model_module: str = "model.runtime"
+    mock_delay_ms: int = 0
+    version: str = CONTRACT_VERSION
+
+    @classmethod
+    def from_env(cls) -> AppConfig:
+        """Load configuration from environment variables with safe defaults."""
+        engine_mode = os.environ.get("UI_AUDIT_ENGINE", "mock").strip().lower()
+        adapter_raw = os.environ.get("UI_AUDIT_ADAPTER", "").strip()
+        adapter_dir = adapter_raw if adapter_raw else None
+
+        cases_raw = os.environ.get("UI_AUDIT_CASES_DIR", "").strip()
+        cases_dir = Path(cases_raw) if cases_raw else resolve_default_cases_dir()
+
+        replay_raw = os.environ.get("UI_AUDIT_REPLAY_DIR", "").strip()
+        replay_dir = Path(replay_raw) if replay_raw else resolve_default_replay_dir()
+
+        model_module = os.environ.get("UI_AUDIT_MODEL_MODULE", "model.runtime").strip() or "model.runtime"
+
+        return cls(
+            engine_mode=engine_mode,
+            adapter_dir=adapter_dir,
+            max_upload_bytes=_parse_int_env("UI_AUDIT_MAX_UPLOAD_BYTES", 10 * 1024 * 1024, minimum=1024),
+            max_pixels=_parse_int_env("UI_AUDIT_MAX_PIXELS", 12_000_000, minimum=1000),
+            inference_timeout_s=_parse_float_env("UI_AUDIT_TIMEOUT_SECONDS", 90.0, minimum=0.05),
+            cases_dir=cases_dir,
+            replay_dir=replay_dir,
+            model_module=model_module,
+            mock_delay_ms=_parse_int_env("UI_AUDIT_MOCK_DELAY_MS", 0, minimum=0),
+        )

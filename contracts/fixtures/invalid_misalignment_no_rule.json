@@ -1,0 +1,11 @@
+{
+  "defects": [
+    {
+      "type": "element_misalignment",
+      "bbox": [132, 320, 312, 368],
+      "explanation": "主按钮左边缘明显向右偏移，未与同组标题及正文左对齐。",
+      "repair_advice": "清除按钮左侧外边距或位移，使其与正文同轴对齐。",
+      "css_hint": "margin-left: 0;"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "defects": [
+    {
+      "type": "text_clipping",
+      "bbox": [80, 180, 260, 224],
+      "explanation": "操作按钮内文案在右侧被裁剪，部分字符不可见。",
+      "repair_advice": "移除固定宽度或改用自动换行以完整显示按钮文字。",
+      "css_hint": "width: auto; white-space: normal;"
+    },
+    {
+      "type": "element_misalignment",
+      "bbox": [132, 320, 312, 368],
+      "explanation": "主按钮左边缘明显向右偏移，未与同组标题及正文左对齐。",
+      "repair_advice": "清除按钮左侧外边距或位移，使其与正文同轴对齐。",
+      "css_hint": "margin-left: 0;"
+    }
+  ]
+}

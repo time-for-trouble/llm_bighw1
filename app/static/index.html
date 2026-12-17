@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI-Audit · 视觉缺陷巡检助手</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-title">UI-Audit</div>
+      <div class="brand-sub">视觉缺陷初筛工作台</div>
+      <span id="engineBadge" class="badge badge-neutral" aria-live="polite">检测引擎状态中…</span>
+    </div>
+
+    <div class="controls-group">
+      <div class="segmented" role="group" aria-label="目标平台">
+        <button id="platformWebBtn" type="button" class="seg-btn is-active" data-platform="web" aria-pressed="true">网页 Web</button>
+        <button id="platformAppBtn" type="button" class="seg-btn" data-platform="app" aria-pressed="false">原生 App</button>
+      </div>
+
+      <label class="rule-toggle" for="ruleLeftGroup">
+        <input id="ruleLeftGroup" type="checkbox" />
+        <span>主按钮应与标题、正文左对齐（left_group）</span>
+      </label>
+    </div>
+  </header>
+
+  <div id="mockBanner" class="mock-banner" hidden role="status">
+    <strong>模拟数据模式（MOCK）</strong>：当前展示为开发联调模拟检测框与建议，不代表真实模型实测精度，导出结果均带有模拟标记。
+  </div>
+
+  <main class="workbench">
+    <section class="workspace-pane" aria-label="截图画布工作区">
+      <div id="stageToolbar" class="stage-toolbar">
+        <div class="toolbar-left">
+          <input id="fileInput" type="file" accept="image/png,image/jpeg" hidden />
+          <button id="chooseFileBtn" type="button" class="btn btn-secondary">选择截图</button>
+          <span id="imageMetaText" class="meta-text">未加载截图</span>
+        </div>
+
+        <div class="toolbar-right">
+          <button id="zoomOutBtn" type="button" class="btn btn-icon" title="缩小" aria-label="缩小视图" disabled>−</button>
+          <span id="zoomReadout" class="zoom-readout">100%</span>
+          <button id="zoomInBtn" type="button" class="btn btn-icon" title="放大" aria-label="放大视图" disabled>+</button>
+          <button id="resetViewBtn" type="button" class="btn btn-ghost" disabled>还原全图</button>
+          <button id="toggleOverlayBtn" type="button" class="btn btn-ghost" aria-pressed="true" disabled>隐藏标注</button>
+          <button id="exportJsonBtn" type="button" class="btn btn-ghost" disabled>导出 JSON</button>
+          <button id="exportPngBtn" type="button" class="btn btn-ghost" disabled>导出标框 PNG</button>
+        </div>
+      </div>
+
+      <div id="stageViewport" class="stage-viewport" tabindex="0" aria-label="截图预览与拖拽区域">
+        <div id="emptyState" class="empty-state">
+          <div class="empty-card">
+            <h2>拖入或上传 UI 截图开始巡检</h2>
+            <p>支持静态 PNG / JPEG（最大 10 MiB、1,200 万像素）。自动统一 EXIF 方向并将透明底合成为白底，默认仅在本地处理，不落盘留存。</p>
+            <div class="empty-actions">
+              <button id="emptyUploadBtn" type="button" class="btn btn-primary">上传本地截图</button>
+            </div>
+            <div class="empty-cases-block">
+              <div class="empty-cases-title">或试用内置受控网页样例（已通过零像素差参考修复验证）：</div>
+              <div id="emptyCasesList" class="empty-cases-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="imageStage" class="image-stage" hidden>
+          <div id="stageTransform" class="stage-transform">
+            <div id="overlayFrame" class="image-overlay-frame">
+              <img id="previewImg" alt="待检 UI 截图" decoding="async" />
+              <svg id="bboxOverlay" class="bbox-overlay" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-label="缺陷边界框图层"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="inspector-pane" aria-label="缺陷检查清单与修复参考">
+      <section class="cases-strip" aria-label="内置样例快速切换">
+        <div class="strip-header">
+          <span class="strip-title">内置网页样例</span>
+          <span class="strip-hint">点击后走真实巡检请求</span>
+        </div>
+        <div id="caseStripList" class="case-strip-list"></div>
+      </section>
+
+      <section id="statusCard" class="status-card is-idle" aria-live="polite">
+        <div class="status-top">
+          <div class="status-heading">
+            <span id="statusDot" class="status-dot" aria-hidden="true"></span>
+            <h2 id="statusTitle">未开始</h2>
+          </div>
+          <div class="status-actions">
+            <button id="runAuditBtn" type="button" class="btn btn-primary" disabled>开始巡检</button>
+            <button id="cancelAuditBtn" type="button" class="btn btn-danger" hidden>取消</button>
+            <button id="retryAuditBtn" type="button" class="btn btn-secondary" hidden>重试</button>
+          </div>
+        </div>
+        <p id="statusDetail" class="status-detail">请上传 PNG/JPEG 截图，或点击上方内置样例。</p>
+      </section>
+
+      <div id="appBoundaryNote" class="boundary-note" hidden>
+        当前为 <strong>原生 App 模式</strong>：仅提供视觉截图初筛与布局建议，不生成候选 CSS 声明。
+      </div>
+
+      <section class="results-section" aria-label="缺陷疑点列表">
+        <div id="defectList" class="defect-list"></div>
+      </section>
+
+      <section id="referenceSection" class="reference-section" hidden aria-label="内置样例参考修复对照">
+        <div class="reference-trigger-row">
+          <button id="toggleReferenceBtn" type="button" class="btn btn-secondary" aria-expanded="false">查看参考修复</button>
+          <span class="reference-subhint">独立于模型预测的受控网页对照</span>
+        </div>
+
+        <div id="referenceDrawer" class="reference-drawer" hidden>
+          <div class="reference-badge">由数据生成器应用已知补丁后复测（非模型修复结果）</div>
+          <div id="referenceMissedWarn" class="missed-warning" hidden>
+            漏检提示：当前推理未发现目标缺陷，以下仅展示数据生成器存档的已知参考修复。
+          </div>
+          <p id="referenceNote" class="reference-note"></p>
+
+          <div class="reference-grid">
+            <figure class="ref-figure">
+              <figcaption>故障输入图</figcaption>
+              <img id="refFaultImg" alt="参考样例故障输入图" />
+            </figure>
+            <figure class="ref-figure">
+              <figcaption>正常基准图</figcaption>
+              <img id="refNormalImg" alt="参考样例正常基准图" />
+            </figure>
+            <figure class="ref-figure">
+              <figcaption>参考补丁修复图</figcaption>
+              <img id="refFixedImg" alt="参考样例应用参考补丁后的修复图" />
+            </figure>
+          </div>
+
+          <div class="ref-css-block">
+            <div class="ref-css-label">A 存档参考 CSS 补丁（仅作数据生成对照）</div>
+            <pre class="ref-css-pre"><code id="referenceCssCode"></code></pre>
+          </div>
+
+          <div id="modelReplaySlot" class="model-replay-slot">
+            <div id="modelReplayLabel" class="model-replay-label">模型候选离线回放：未验证</div>
+            <div id="modelReplayDetail" class="model-replay-detail"></div>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

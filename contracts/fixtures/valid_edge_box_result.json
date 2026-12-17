@@ -1,0 +1,18 @@
+{
+  "defects": [
+    {
+      "type": "text_overlap",
+      "bbox": [0, 0, 120, 48],
+      "explanation": "左上角贴边标题与副标题存在行间重叠，影响阅读。",
+      "repair_advice": "增加段落垂直间距并检查负外边距设置。",
+      "css_hint": "margin-top: 8px;"
+    },
+    {
+      "type": "image_distortion",
+      "bbox": [520, 432, 640, 480],
+      "explanation": "右下角贴边配图被非等比拉伸，图形比例明显失真。",
+      "repair_advice": "保持图片原始纵横比或使用等比裁剪填充。",
+      "css_hint": "object-fit: cover; height: auto;"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "defects": [
+    {
+      "type": "text_clipping",
+      "bbox": [true, 240, 300, 292],
+      "explanation": "按钮右侧的文字被截断，可能是可用宽度不足。",
+      "repair_advice": "按内容扩展按钮，检查窄屏换行。",
+      "css_hint": "width: auto; white-space: normal;"
+    }
+  ]
+}

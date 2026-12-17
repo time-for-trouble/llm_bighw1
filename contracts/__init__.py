@@ -1,0 +1,41 @@
+"""Shared Contract v1 schemas and standalone validator for UI-Audit."""
+
+from contracts.validator import (
+    ALLOWED_ENGINES,
+    ALLOWED_PLATFORMS,
+    ALLOWED_RULES,
+    DEFECT_TYPES,
+    ContractValidationError,
+    compare_defect_key,
+    filename_leaks_defect_type,
+    is_strict_int,
+    load_schema,
+    parse_strict_json,
+    sort_defects,
+    validate_bbox,
+    validate_css_hint,
+    validate_demo_cases,
+    validate_jsonl_row,
+    validate_response,
+    validate_result,
+)
+
+__all__ = [
+    "ALLOWED_ENGINES",
+    "ALLOWED_PLATFORMS",
+    "ALLOWED_RULES",
+    "DEFECT_TYPES",
+    "ContractValidationError",
+    "compare_defect_key",
+    "filename_leaks_defect_type",
+    "is_strict_int",
+    "load_schema",
+    "parse_strict_json",
+    "sort_defects",
+    "validate_bbox",
+    "validate_css_hint",
+    "validate_demo_cases",
+    "validate_jsonl_row",
+    "validate_response",
+    "validate_result",
+]
