@@ -50,7 +50,34 @@ UI_AUDIT_ENGINE=mock python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 打开浏览器访问 `http://127.0.0.1:8000/`。
 
-### 3. 真实模型模式（待 Agent B 交付 `model/runtime.py` 与权重后）
+### 3. 真实模型模式
+
+当前最小 Demo 通过 OpenRouter 接入两个视觉模型。基线用较小的
+`google/gemma-3-4b-it`，目标组用 `deepseek/deepseek-v4-flash-vision-exp` 临时替代未来的
+QLoRA 模型。两个模型都通过同一个 `model/runtime.py` 和 Contract v1 输出，便于后续只替换
+目标模型配置，不改变 C 的应用和评测接口。
+
+这一步是 Demo 的工程联调对照，不把两个不同底座的差异写成 QLoRA 的因果收益。正式报告中，
+应再用同一 Qwen2.5-VL-3B 底座和同一测试集完成 base 对 qlora 的严格对照。
+
+```bash
+cp .env.example .env
+# 编辑 .env，填写 OPENROUTER_API_KEY
+# OpenRouter 目标模式不需要本地适配器目录，保留 UI_AUDIT_PROVIDER=openrouter
+
+# 基线模型
+UI_AUDIT_ENGINE=base python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+# 目标模型（另开一次进程进行对照）
+UI_AUDIT_ENGINE=qlora python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Windows PowerShell 使用 `$env:UI_AUDIT_ENGINE="base"` 或 `$env:UI_AUDIT_ENGINE="qlora"`。
+API Key 只由后端读取，不从浏览器提交。后续微调完成后，把
+`OPENROUTER_QLORA_MODEL` 改成可访问的微调模型服务，或替换 `model/runtime.py` 的 qlora
+分支即可。
+
+原定的本地模型入口仍保留，待 Agent B 交付本地权重后使用：
 
 - **Qwen2.5-VL-3B 原始底座**：
   ```bash

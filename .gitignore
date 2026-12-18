@@ -7,6 +7,9 @@ node_modules/
 Thumbs.db
 .vscode/
 .idea/
+.env
+.env.*
+!.env.example
 
 # Bulk generated v1 images & evidence (2,100 samples, ~480 MB)
 # Reproduce locally via: cd agent-a/generator && npm ci && npm run generate -- --seed 42 --config config/v1.json --force

@@ -11,6 +11,21 @@ from contracts.validator import CONTRACT_VERSION
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
+def _load_local_env(repo_root: Path = REPO_ROOT) -> None:
+    """Load simple KEY=VALUE entries from the project .env before reading config."""
+    env_path = repo_root / ".env"
+    if not env_path.is_file():
+        return
+    for line in env_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key, value = key.strip(), value.strip().strip("\"'")
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
 def resolve_default_cases_dir(repo_root: Path = REPO_ROOT) -> Path | None:
     """Locate demo/cases/index.json at repo root or under agent-a/."""
     candidates = [
@@ -75,6 +90,7 @@ class AppConfig:
     @classmethod
     def from_env(cls) -> AppConfig:
         """Load configuration from environment variables with safe defaults."""
+        _load_local_env()
         engine_mode = os.environ.get("UI_AUDIT_ENGINE", "mock").strip().lower()
         adapter_raw = os.environ.get("UI_AUDIT_ADAPTER", "").strip()
         adapter_dir = adapter_raw if adapter_raw else None
