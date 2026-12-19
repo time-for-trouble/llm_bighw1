@@ -38,34 +38,36 @@ def _launch_browser(pw):
 
 
 @pytest.fixture(scope="module")
-def live_server_url():
+def live_server_url(tmp_path_factory: pytest.TempPathFactory):
     port = _free_port()
     env = os.environ.copy()
     env["UI_AUDIT_ENGINE"] = "mock"
     env["PYTHONUNBUFFERED"] = "1"
-    proc = subprocess.Popen(
-        [
-            sys.executable,
-            "-m",
-            "uvicorn",
-            "app.main:app",
-            "--host",
-            "127.0.0.1",
-            "--port",
-            str(port),
-        ],
-        cwd=str(REPO_ROOT),
-        env=env,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-    )
+    log_path = tmp_path_factory.mktemp("ui-audit-e2e") / "server.log"
+    with log_path.open("wb") as server_log:
+        proc = subprocess.Popen(
+            [
+                sys.executable,
+                "-m",
+                "uvicorn",
+                "app.main:app",
+                "--host",
+                "127.0.0.1",
+                "--port",
+                str(port),
+            ],
+            cwd=str(REPO_ROOT),
+            env=env,
+            stdout=server_log,
+            stderr=subprocess.STDOUT,
+        )
     base_url = f"http://127.0.0.1:{port}"
     try:
         deadline = time.monotonic() + 15.0
         ready = False
         while time.monotonic() < deadline:
             if proc.poll() is not None:
-                out = proc.stdout.read().decode("utf-8", errors="replace") if proc.stdout else ""
+                out = log_path.read_text(encoding="utf-8", errors="replace")
                 raise RuntimeError(f"uvicorn exited prematurely: {out}")
             try:
                 with urllib.request.urlopen(f"{base_url}/api/v1/health", timeout=1.0) as resp:
@@ -91,6 +93,14 @@ def _upload_and_audit(page: Page, image_path: Path) -> None:
         "(fname) => document.getElementById('imageMetaText').textContent.includes(fname) && !document.getElementById('runAuditBtn').disabled",
         arg=image_path.name,
     )
+    assert page.locator("#emptyState").is_hidden()
+    assert page.locator("#imageStage").is_visible()
+    viewport = page.locator("#stageViewport").bounding_box()
+    preview = page.locator("#previewImg").bounding_box()
+    assert viewport is not None and preview is not None
+    assert preview["x"] >= viewport["x"] - 1 and preview["y"] >= viewport["y"] - 1
+    assert preview["x"] + preview["width"] <= viewport["x"] + viewport["width"] + 1
+    assert preview["y"] + preview["height"] <= viewport["y"] + viewport["height"] + 1
     page.locator("#runAuditBtn").click()
     page.wait_for_function(
         "() => { const cls = document.getElementById('statusCard').className; return cls.includes('is-defects') || cls.includes('is-empty') || cls.includes('is-error'); }"
@@ -264,6 +274,8 @@ def test_full_ui_workflows_exports_reference_replay_and_error_recovery(
             page.wait_for_function(
                 "() => document.getElementById('statusCard').className.includes('is-defects') && !document.getElementById('referenceSection').hidden"
             )
+            assert page.locator("#emptyState").is_hidden()
+            assert page.locator("#imageStage").is_visible()
             assert page.locator("#referenceDrawer").is_hidden()
 
             page.locator("#toggleReferenceBtn").click()

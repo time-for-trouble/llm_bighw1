@@ -79,7 +79,10 @@ def test_openrouter_target_ready_without_local_adapter(monkeypatch):
     assert health["engine"] == "qlora"
 
 
-def test_release_excludes_environment_files(tmp_path):
+def test_release_excludes_environment_and_temporary_files(tmp_path):
     for name in (".env", ".env.local", ".env.example"):
         (tmp_path / name).write_text("OPENROUTER_API_KEY=", encoding="utf-8")
+    temporary = tmp_path / ".tmp"
+    temporary.mkdir()
+    (temporary / "test-screenshot.png").write_bytes(b"temporary")
     assert [path.name for path in collect_files(tmp_path)] == [".env.example"]

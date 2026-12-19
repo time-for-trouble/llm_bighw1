@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import re
+import sys
 import tempfile
 import zipfile
 from pathlib import Path
@@ -22,6 +23,7 @@ EXCLUDED_DIRS = {
     ".pytest_cache",
     ".mypy_cache",
     ".ruff_cache",
+    ".tmp",
     "dist",
     "runs",
     "checkpoints",
