@@ -8,6 +8,7 @@ enough to move the demo to a trained endpoint later.
 from __future__ import annotations
 
 import base64
+import json
 import os
 from io import BytesIO
 from pathlib import Path
@@ -16,10 +17,17 @@ from typing import Any
 import requests
 from PIL import Image
 
-from contracts.validator import ContractValidationError, parse_strict_json, validate_result
+from contracts.validator import (
+    CONTRACTS_DIR,
+    ContractValidationError,
+    parse_strict_json,
+    sort_defects,
+    validate_result,
+)
 
 DEFAULT_BASE_MODEL = "google/gemma-3-4b-it"
 DEFAULT_QLORA_MODEL = "deepseek/deepseek-v4-flash-vision-exp"
+COORDINATE_SCALE = 1000
 
 
 class InvalidOutputError(RuntimeError):
@@ -71,13 +79,43 @@ def _prompt(width: int, height: int, rule: str) -> str:
         else "同组主按钮必须与标题和正文左对齐，同时检查 element_misalignment。"
     )
     return f"""你是 UI-Audit 截图检查员。请检查一张宽 {width}、高 {height} 像素的 RGB UI 截图。
-检查 text_overlap、text_clipping、low_contrast、image_distortion。{rule_text}
+检查文字互相遮挡（text_overlap）、文字边缘被截掉（text_clipping）、文字与背景接近难以辨认（low_contrast）、图片比例明显失真（image_distortion）。{rule_text}
 只返回一个 JSON 对象，且唯一顶层字段是 defects。没有问题返回 {{"defects":[]}}。
 每个 defect 必须且只能包含 type、bbox、explanation、repair_advice、css_hint 五个字段。
 type 只能是 text_overlap、text_clipping、low_contrast、image_distortion、element_misalignment。
-bbox 是原图像素坐标 [x1,y1,x2,y2]，左上角为原点，右下边界不包含，必须是整数且在图片范围内。
-解释和建议使用简短中文句子。css_hint 只写不带选择器的 CSS 声明，无法判断时写 null。
+bbox 使用归一化的 [x1,y1,x2,y2]，所有数为 0 到 1000 的整数。左上角为 [0,0]，右下角为 [1000,1000]。
+x 是横向位置占整图宽度的千分比，y 是纵向位置占整图高度的千分比；x1<x2 且 y1<y2。
+解释和建议使用简短中文句子。css_hint 只能写完整且不带选择器的单行 CSS 声明（例如 width: auto;），无法判断时必须写 null，不能只写属性名。
 不要输出 Markdown 代码围栏、额外说明、精确色比、真实选择器或“已验证修复”结论。"""
+
+
+def _response_schema(rule: str) -> dict[str, Any]:
+    schema = json.loads((CONTRACTS_DIR / "result.schema.json").read_text(encoding="utf-8"))
+    for key in ("$schema", "$id", "title"):
+        schema.pop(key, None)
+    properties = schema["properties"]["defects"]["items"]["properties"]
+    if rule == "none":
+        properties["type"]["enum"].remove("element_misalignment")
+    properties["bbox"]["items"]["maximum"] = COORDINATE_SCALE
+    properties["bbox"]["description"] = "Four integers in order x1,y1,x2,y2, normalized to 0..1000, not pixel coordinates."
+    properties["css_hint"]["description"] = "Complete selector-free CSS declarations or null. A bare property name is invalid."
+    return schema
+
+
+def _to_original_result(raw_text: str, width: int, height: int, rule: str) -> dict[str, Any]:
+    normalized = validate_result(
+        parse_strict_json(raw_text), width=COORDINATE_SCALE, height=COORDINATE_SCALE, rule=rule
+    )
+    for defect in normalized["defects"]:
+        x1, y1, x2, y2 = defect["bbox"]
+        defect["bbox"] = [
+            x1 * width // COORDINATE_SCALE,
+            y1 * height // COORDINATE_SCALE,
+            (x2 * width + COORDINATE_SCALE - 1) // COORDINATE_SCALE,
+            (y2 * height + COORDINATE_SCALE - 1) // COORDINATE_SCALE,
+        ]
+    normalized["defects"] = sort_defects(normalized["defects"])
+    return validate_result(normalized, width=width, height=height, rule=rule, require_sorted=True)
 
 
 class OpenRouterAuditEngine:
@@ -100,7 +138,11 @@ class OpenRouterAuditEngine:
             "model": self.model_name,
             "temperature": 0,
             "max_tokens": 1200,
-            "response_format": {"type": "json_object"},
+            "response_format": {
+                "type": "json_schema",
+                "json_schema": {"name": "ui_audit", "strict": True, "schema": _response_schema(rule)},
+            },
+            "provider": {"require_parameters": True},
             "messages": [
                 {"role": "system", "content": _prompt(rgb.width, rgb.height, rule)},
                 {
@@ -135,13 +177,13 @@ class OpenRouterAuditEngine:
             raise InvalidOutputError("OpenRouter 返回了无法读取的响应。") from exc
 
         try:
-            result = parse_strict_json(raw_text)
-            return validate_result(result, width=rgb.width, height=rgb.height, rule=rule)
+            return _to_original_result(raw_text, rgb.width, rgb.height, rule)
         except ContractValidationError as exc:
             raise InvalidOutputError("模型结果未通过 Contract v1 校验。") from exc
 
 
 def load_engine(mode: str, adapter_dir: str | None = None) -> OpenRouterAuditEngine:
     """Load the configured OpenRouter engine for C's EngineManager."""
-    del adapter_dir
+    if adapter_dir:
+        raise ModelUnavailableError("当前运行时仅支持 OpenRouter。使用本地适配器需要部署本地模型运行时。")
     return OpenRouterAuditEngine(mode)

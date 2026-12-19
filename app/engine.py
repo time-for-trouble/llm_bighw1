@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import importlib
-import os
 import sys
 import threading
 import time
@@ -91,13 +90,13 @@ class EngineManager:
         # Real engine modes ('base' or 'qlora') NEVER fall back to mock or base.
         if mode == "qlora":
             adapter = self._config.adapter_dir
-            openrouter_target = os.environ.get("UI_AUDIT_PROVIDER", "").strip().lower() == "openrouter"
+            openrouter_target = self._config.model_provider == "openrouter"
             if not adapter and not openrouter_target:
                 self._ready = False
                 self._model_loaded = False
                 self._reason = "未设置微调适配器参数（UI_AUDIT_ADAPTER），无法启动 qlora 模式。"
                 return
-            if adapter and not openrouter_target:
+            if adapter:
                 adapter_path = Path(adapter)
                 invalid_adapter = not adapter_path.exists() or (
                     adapter_path.is_dir() and not any(adapter_path.iterdir())

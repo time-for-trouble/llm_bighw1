@@ -77,6 +77,10 @@ API Key 只由后端读取，不从浏览器提交。后续微调完成后，把
 `OPENROUTER_QLORA_MODEL` 改成可访问的微调模型服务，或替换 `model/runtime.py` 的 qlora
 分支即可。
 
+OpenRouter 临时模型使用相同的 JSON Schema 和 0–1000 归一化坐标提示。运行时校验后转换为
+Contract v1 所需的原图像素坐标。模型输出非法时，服务返回 `502 INVALID_OUTPUT`。
+发布包仅保留 `.env.example`，排除真实 `.env` 及其他 `.env.*` 配置文件。
+
 原定的本地模型入口仍保留，待 Agent B 交付本地权重后使用：
 
 - **Qwen2.5-VL-3B 原始底座**：

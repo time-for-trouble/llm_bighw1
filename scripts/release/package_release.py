@@ -62,6 +62,8 @@ def _is_excluded(rel: Path) -> bool:
     parts = rel.parts
     if any(part in EXCLUDED_DIRS for part in parts):
         return True
+    if rel.name == ".env" or (rel.name.startswith(".env.") and rel.name != ".env.example"):
+        return True
     if rel.name == ".DS_Store" or rel.suffix in EXCLUDED_SUFFIXES:
         return True
     # Exclude bulk generated v1 dataset images/evidence (~480 MB) while keeping pilot p0001..p0012
