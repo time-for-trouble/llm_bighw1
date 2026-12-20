@@ -1,0 +1,109 @@
+{
+  "started_utc": "2026-12-20T11:29:48.136462+00:00",
+  "backend": "local",
+  "dataset": {
+    "test": {
+      "count": 300,
+      "families": [
+        "f19",
+        "f20",
+        "f21"
+      ],
+      "normal": 90,
+      "defects": 270,
+      "manifest_sha256": "230f2cdca534de47c2671e18d29fdac4da290381e827dcf529593ae178b68c4a",
+      "manifest_lf_sha256": "230f2cdca534de47c2671e18d29fdac4da290381e827dcf529593ae178b68c4a",
+      "images_sha256": "f2f1bae15a539ad920591b0b90cc77cb4c7fbbc527d8c9d7616ebe5b26e1cb00"
+    }
+  },
+  "first_attempt_only": true,
+  "temperature": null,
+  "output_limit": "from model configuration",
+  "run_kind": "same_base_adapter_comparison",
+  "execution": "sequential_modes",
+  "models": {
+    "base": {
+      "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "inference_signature": {
+        "base_model": "Qwen/Qwen2.5-VL-3B-Instruct",
+        "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+        "prompt_sha256": "8bcedfbdfdb5dbd99c8a8b9ccfcf74934bd6ebd5f26fd4040784d596f83a9de0",
+        "chat_template_sha256": "4df95d05455c2a6f762616492bba63d0f9bef904ef47daabad35f5715d6d2e4e",
+        "min_pixels": 200704,
+        "max_pixels": 1003520,
+        "max_sequence_length": 4096,
+        "max_new_tokens": 512,
+        "quantization": {
+          "bits": 4,
+          "type": "nf4",
+          "double_quant": true,
+          "skip_modules": [
+            "model.visual",
+            "lm_head"
+          ]
+        },
+        "attention": "sdpa",
+        "processor_use_fast": false,
+        "decoding": "greedy"
+      },
+      "compute_dtype": "bfloat16",
+      "packages": {
+        "torch": "2.16.0",
+        "torchvision": "0.29.2",
+        "transformers": "4.57.1",
+        "peft": "0.17.1",
+        "accelerate": "1.16.0",
+        "bitsandbytes": "0.51.0",
+        "Pillow": "12.3.0",
+        "scipy": "1.17.1"
+      },
+      "gpu": "NVIDIA L20",
+      "cuda_version": "13.2",
+      "gpu_memory_bytes": 47665709056
+    },
+    "qlora": {
+      "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "inference_signature": {
+        "base_model": "Qwen/Qwen2.5-VL-3B-Instruct",
+        "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+        "prompt_sha256": "8bcedfbdfdb5dbd99c8a8b9ccfcf74934bd6ebd5f26fd4040784d596f83a9de0",
+        "chat_template_sha256": "4df95d05455c2a6f762616492bba63d0f9bef904ef47daabad35f5715d6d2e4e",
+        "min_pixels": 200704,
+        "max_pixels": 1003520,
+        "max_sequence_length": 4096,
+        "max_new_tokens": 512,
+        "quantization": {
+          "bits": 4,
+          "type": "nf4",
+          "double_quant": true,
+          "skip_modules": [
+            "model.visual",
+            "lm_head"
+          ]
+        },
+        "attention": "sdpa",
+        "processor_use_fast": false,
+        "decoding": "greedy"
+      },
+      "compute_dtype": "bfloat16",
+      "packages": {
+        "torch": "2.16.0",
+        "torchvision": "0.29.2",
+        "transformers": "4.57.1",
+        "peft": "0.17.1",
+        "accelerate": "1.16.0",
+        "bitsandbytes": "0.51.0",
+        "Pillow": "12.3.0",
+        "scipy": "1.17.1"
+      },
+      "gpu": "NVIDIA L20",
+      "cuda_version": "13.2",
+      "gpu_memory_bytes": 47665709056,
+      "adapter_sha256": "e5e35fff1e454fe42429aff3a41d3e5bb8d2b9c8e021361ae314b052c0eed5e5",
+      "adapter_training_kind": "formal"
+    }
+  },
+  "config_sha256": "8ff7fc80ad41e0bbcd4638ba7175640879cd3b35cba53cee65c2198754c1e30e",
+  "frozen": true,
+  "finished_utc": "2026-12-20T14:28:08.081376+00:00"
+}

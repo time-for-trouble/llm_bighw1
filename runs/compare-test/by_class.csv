@@ -1,0 +1,11 @@
+mode,type,tp,fp,fn,precision,recall,f1
+base,text_overlap,0,0,54,,0.0,0.0
+base,text_clipping,0,0,54,,0.0,0.0
+base,low_contrast,0,0,54,,0.0,0.0
+base,image_distortion,0,0,54,,0.0,0.0
+base,element_misalignment,0,0,54,,0.0,0.0
+qlora,text_overlap,0,14,54,0.0,0.0,0.0
+qlora,text_clipping,0,7,54,0.0,0.0,0.0
+qlora,low_contrast,0,1,54,0.0,0.0,0.0
+qlora,image_distortion,0,3,54,0.0,0.0,0.0
+qlora,element_misalignment,46,98,8,0.3194444444444444,0.8518518518518519,0.46464646464646464

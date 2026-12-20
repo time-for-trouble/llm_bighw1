@@ -1,0 +1,12 @@
+{
+  "health": {
+    "ready": true,
+    "engine": "qlora",
+    "version": "1.0",
+    "model_loaded": true,
+    "reason": null
+  },
+  "align_web_raw": "{\"version\":\"1.0\",\"width\":1280,\"height\":800,\"platform\":\"web\",\"rule\":\"left_group\",\"engine\":\"qlora\",\"elapsed_ms\":14562,\"result\":{\"defects\":[{\"type\":\"element_misalignment\",\"bbox\":[846,372,950,410],\"explanation\":\"同组主按钮相对标题与说明文字水平错位，不符合给定对齐规则。\",\"repair_advice\":\"统一该内容组内标题、正文与按钮的左侧起始位置。\",\"css_hint\":\"margin-left: 0; transform: none;\"}]}}\nHTTP_STATUS:200\n",
+  "normal_web_raw": "{\"version\":\"1.0\",\"width\":390,\"height\":844,\"platform\":\"web\",\"rule\":\"none\",\"engine\":\"qlora\",\"elapsed_ms\":1085,\"result\":{\"defects\":[]}}\nHTTP_STATUS:200\n",
+  "align_app_raw": "{\"version\":\"1.0\",\"width\":1280,\"height\":800,\"platform\":\"app\",\"rule\":\"left_group\",\"engine\":\"qlora\",\"elapsed_ms\":11373,\"result\":{\"defects\":[{\"type\":\"element_misalignment\",\"bbox\":[846,372,950,410],\"explanation\":\"同组主按钮相对标题与说明文字水平错位，不符合给定对齐规则。\",\"repair_advice\":\"统一该内容组内标题、正文与按钮的左侧起始位置。\",\"css_hint\":null}]}}\nHTTP_STATUS:200\n"
+}

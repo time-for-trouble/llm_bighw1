@@ -1,0 +1,484 @@
+{
+  "iou_threshold": 0.5,
+  "overall": {
+    "tp": 46,
+    "fp": 123,
+    "fn": 224,
+    "precision": 0.27218934911242604,
+    "recall": 0.17037037037037037,
+    "f1": 0.20956719817767655,
+    "images": 300,
+    "valid": 300,
+    "valid_rate": 1.0,
+    "failures": {},
+    "normal": {
+      "images": 90,
+      "false_positive": 32,
+      "correct_empty": 58,
+      "failure": 0,
+      "false_positive_rate": 0.35555555555555557
+    },
+    "multi_defect": {
+      "images": 60,
+      "perfect": 0
+    },
+    "matched_mean_iou": 0.87985427139979,
+    "latency_ms": {
+      "count": 300,
+      "first": 10762,
+      "p50": 10587,
+      "p95": 11787
+    },
+    "peak_gpu_memory_bytes": 6175366144,
+    "type_presence": {
+      "tp": 56,
+      "fp": 113,
+      "fn": 214,
+      "precision": 0.33136094674556216,
+      "recall": 0.2074074074074074,
+      "f1": 0.255125284738041
+    }
+  },
+  "by_class": {
+    "text_overlap": {
+      "tp": 0,
+      "fp": 14,
+      "fn": 54,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "text_clipping": {
+      "tp": 0,
+      "fp": 7,
+      "fn": 54,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "low_contrast": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 54,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "image_distortion": {
+      "tp": 0,
+      "fp": 3,
+      "fn": 54,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "element_misalignment": {
+      "tp": 46,
+      "fp": 98,
+      "fn": 8,
+      "precision": 0.3194444444444444,
+      "recall": 0.8518518518518519,
+      "f1": 0.46464646464646464
+    }
+  },
+  "by_group": {
+    "family": {
+      "f19": {
+        "tp": 12,
+        "fp": 46,
+        "fn": 78,
+        "precision": 0.20689655172413793,
+        "recall": 0.13333333333333333,
+        "f1": 0.16216216216216217,
+        "images": 100,
+        "valid": 100,
+        "valid_rate": 1.0,
+        "failures": {},
+        "normal": {
+          "images": 30,
+          "false_positive": 11,
+          "correct_empty": 19,
+          "failure": 0,
+          "false_positive_rate": 0.36666666666666664
+        },
+        "multi_defect": {
+          "images": 20,
+          "perfect": 0
+        },
+        "matched_mean_iou": 0.8957173595048251,
+        "latency_ms": {
+          "count": 100,
+          "first": 10762,
+          "p50": 10600,
+          "p95": 19222
+        },
+        "peak_gpu_memory_bytes": 6175366144,
+        "type_presence": {
+          "tp": 19,
+          "fp": 39,
+          "fn": 71,
+          "precision": 0.3275862068965517,
+          "recall": 0.2111111111111111,
+          "f1": 0.25675675675675674
+        }
+      },
+      "f20": {
+        "tp": 17,
+        "fp": 31,
+        "fn": 73,
+        "precision": 0.3541666666666667,
+        "recall": 0.18888888888888888,
+        "f1": 0.2463768115942029,
+        "images": 100,
+        "valid": 100,
+        "valid_rate": 1.0,
+        "failures": {},
+        "normal": {
+          "images": 30,
+          "false_positive": 8,
+          "correct_empty": 22,
+          "failure": 0,
+          "false_positive_rate": 0.26666666666666666
+        },
+        "multi_defect": {
+          "images": 20,
+          "perfect": 0
+        },
+        "matched_mean_iou": 0.8678236949705005,
+        "latency_ms": {
+          "count": 100,
+          "first": 1038,
+          "p50": 1372,
+          "p95": 11104
+        },
+        "peak_gpu_memory_bytes": 6174841856,
+        "type_presence": {
+          "tp": 18,
+          "fp": 30,
+          "fn": 72,
+          "precision": 0.375,
+          "recall": 0.2,
+          "f1": 0.2608695652173913
+        }
+      },
+      "f21": {
+        "tp": 17,
+        "fp": 46,
+        "fn": 73,
+        "precision": 0.2698412698412698,
+        "recall": 0.18888888888888888,
+        "f1": 0.2222222222222222,
+        "images": 100,
+        "valid": 100,
+        "valid_rate": 1.0,
+        "failures": {},
+        "normal": {
+          "images": 30,
+          "false_positive": 13,
+          "correct_empty": 17,
+          "failure": 0,
+          "false_positive_rate": 0.43333333333333335
+        },
+        "multi_defect": {
+          "images": 20,
+          "perfect": 0
+        },
+        "matched_mean_iou": 0.8806873738725842,
+        "latency_ms": {
+          "count": 100,
+          "first": 11832,
+          "p50": 10935,
+          "p95": 11893
+        },
+        "peak_gpu_memory_bytes": 6174841856,
+        "type_presence": {
+          "tp": 19,
+          "fp": 44,
+          "fn": 71,
+          "precision": 0.30158730158730157,
+          "recall": 0.2111111111111111,
+          "f1": 0.24836601307189543
+        }
+      }
+    },
+    "viewport": {
+      "portrait": {
+        "tp": 27,
+        "fp": 61,
+        "fn": 105,
+        "precision": 0.3068181818181818,
+        "recall": 0.20454545454545456,
+        "f1": 0.24545454545454545,
+        "images": 150,
+        "valid": 150,
+        "valid_rate": 1.0,
+        "failures": {},
+        "normal": {
+          "images": 47,
+          "false_positive": 15,
+          "correct_empty": 32,
+          "failure": 0,
+          "false_positive_rate": 0.3191489361702128
+        },
+        "multi_defect": {
+          "images": 29,
+          "perfect": 0
+        },
+        "matched_mean_iou": 0.8559107048025218,
+        "latency_ms": {
+          "count": 150,
+          "first": 10762,
+          "p50": 10530,
+          "p95": 20051
+        },
+        "peak_gpu_memory_bytes": 6097314304,
+        "type_presence": {
+          "tp": 31,
+          "fp": 57,
+          "fn": 101,
+          "precision": 0.3522727272727273,
+          "recall": 0.23484848484848486,
+          "f1": 0.2818181818181818
+        }
+      },
+      "landscape": {
+        "tp": 19,
+        "fp": 62,
+        "fn": 119,
+        "precision": 0.2345679012345679,
+        "recall": 0.13768115942028986,
+        "f1": 0.1735159817351598,
+        "images": 150,
+        "valid": 150,
+        "valid_rate": 1.0,
+        "failures": {},
+        "normal": {
+          "images": 43,
+          "false_positive": 17,
+          "correct_empty": 26,
+          "failure": 0,
+          "false_positive_rate": 0.3953488372093023
+        },
+        "multi_defect": {
+          "images": 31,
+          "perfect": 0
+        },
+        "matched_mean_iou": 0.9138793397222238,
+        "latency_ms": {
+          "count": 150,
+          "first": 11261,
+          "p50": 10914,
+          "p95": 11232
+        },
+        "peak_gpu_memory_bytes": 6175366144,
+        "type_presence": {
+          "tp": 25,
+          "fp": 56,
+          "fn": 113,
+          "precision": 0.30864197530864196,
+          "recall": 0.18115942028985507,
+          "f1": 0.228310502283105
+        }
+      }
+    },
+    "cardinality": {
+      "normal": {
+        "tp": 0,
+        "fp": 37,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "images": 90,
+        "valid": 90,
+        "valid_rate": 1.0,
+        "failures": {},
+        "normal": {
+          "images": 90,
+          "false_positive": 32,
+          "correct_empty": 58,
+          "failure": 0,
+          "false_positive_rate": 0.35555555555555557
+        },
+        "multi_defect": {
+          "images": 0,
+          "perfect": 0
+        },
+        "matched_mean_iou": null,
+        "latency_ms": {
+          "count": 90,
+          "first": 10762,
+          "p50": 1351,
+          "p95": 19222
+        },
+        "peak_gpu_memory_bytes": 6174841856,
+        "type_presence": {
+          "tp": 0,
+          "fp": 37,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0
+        }
+      },
+      "multi": {
+        "tp": 20,
+        "fp": 24,
+        "fn": 100,
+        "precision": 0.45454545454545453,
+        "recall": 0.16666666666666666,
+        "f1": 0.24390243902439024,
+        "images": 60,
+        "valid": 60,
+        "valid_rate": 1.0,
+        "failures": {},
+        "normal": {
+          "images": 0,
+          "false_positive": 0,
+          "correct_empty": 0,
+          "failure": 0,
+          "false_positive_rate": null
+        },
+        "multi_defect": {
+          "images": 60,
+          "perfect": 0
+        },
+        "matched_mean_iou": 0.8780031903489608,
+        "latency_ms": {
+          "count": 60,
+          "first": 11261,
+          "p50": 10703,
+          "p95": 11812
+        },
+        "peak_gpu_memory_bytes": 6175366144,
+        "type_presence": {
+          "tp": 24,
+          "fp": 20,
+          "fn": 96,
+          "precision": 0.5454545454545454,
+          "recall": 0.2,
+          "f1": 0.2926829268292683
+        }
+      },
+      "single": {
+        "tp": 26,
+        "fp": 62,
+        "fn": 124,
+        "precision": 0.29545454545454547,
+        "recall": 0.17333333333333334,
+        "f1": 0.2184873949579832,
+        "images": 150,
+        "valid": 150,
+        "valid_rate": 1.0,
+        "failures": {},
+        "normal": {
+          "images": 0,
+          "false_positive": 0,
+          "correct_empty": 0,
+          "failure": 0,
+          "false_positive_rate": null
+        },
+        "multi_defect": {
+          "images": 0,
+          "perfect": 0
+        },
+        "matched_mean_iou": 0.8812781799004279,
+        "latency_ms": {
+          "count": 150,
+          "first": 1078,
+          "p50": 10647,
+          "p95": 11757
+        },
+        "peak_gpu_memory_bytes": 6174841856,
+        "type_presence": {
+          "tp": 32,
+          "fp": 56,
+          "fn": 118,
+          "precision": 0.36363636363636365,
+          "recall": 0.21333333333333335,
+          "f1": 0.2689075630252101
+        }
+      }
+    },
+    "rule": {
+      "left_group": {
+        "tp": 46,
+        "fp": 100,
+        "fn": 116,
+        "precision": 0.3150684931506849,
+        "recall": 0.2839506172839506,
+        "f1": 0.2987012987012987,
+        "images": 144,
+        "valid": 144,
+        "valid_rate": 1.0,
+        "failures": {},
+        "normal": {
+          "images": 24,
+          "false_positive": 24,
+          "correct_empty": 0,
+          "failure": 0,
+          "false_positive_rate": 1.0
+        },
+        "multi_defect": {
+          "images": 42,
+          "perfect": 0
+        },
+        "matched_mean_iou": 0.87985427139979,
+        "latency_ms": {
+          "count": 144,
+          "first": 10762,
+          "p50": 10995,
+          "p95": 11787
+        },
+        "peak_gpu_memory_bytes": 6175366144,
+        "type_presence": {
+          "tp": 55,
+          "fp": 91,
+          "fn": 107,
+          "precision": 0.3767123287671233,
+          "recall": 0.3395061728395062,
+          "f1": 0.35714285714285715
+        }
+      },
+      "none": {
+        "tp": 0,
+        "fp": 23,
+        "fn": 108,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "images": 156,
+        "valid": 156,
+        "valid_rate": 1.0,
+        "failures": {},
+        "normal": {
+          "images": 66,
+          "false_positive": 8,
+          "correct_empty": 58,
+          "failure": 0,
+          "false_positive_rate": 0.12121212121212122
+        },
+        "multi_defect": {
+          "images": 18,
+          "perfect": 0
+        },
+        "matched_mean_iou": null,
+        "latency_ms": {
+          "count": 156,
+          "first": 1078,
+          "p50": 1341,
+          "p95": 19222
+        },
+        "peak_gpu_memory_bytes": 6174627840,
+        "type_presence": {
+          "tp": 1,
+          "fp": 22,
+          "fn": 107,
+          "precision": 0.043478260869565216,
+          "recall": 0.009259259259259259,
+          "f1": 0.015267175572519083
+        }
+      }
+    }
+  }
+}
