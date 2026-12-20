@@ -1,0 +1,56 @@
+{
+  "manifest_only": false,
+  "dataset": {
+    "train": {
+      "count": 1500,
+      "families": [
+        "f01",
+        "f02",
+        "f03",
+        "f04",
+        "f05",
+        "f06",
+        "f07",
+        "f08",
+        "f09",
+        "f10",
+        "f11",
+        "f12",
+        "f13",
+        "f14",
+        "f15"
+      ],
+      "normal": 450,
+      "defects": 1350,
+      "manifest_sha256": "77d7609372cc3d326675f1f347ce9bd79371b19c33c44b163d23951efe2392d1",
+      "manifest_lf_sha256": "77d7609372cc3d326675f1f347ce9bd79371b19c33c44b163d23951efe2392d1",
+      "images_sha256": "aea10c153e06a36c0aeb69a65abab6d9eeffd9916be09a440bb1452405ab1319"
+    },
+    "val": {
+      "count": 300,
+      "families": [
+        "f16",
+        "f17",
+        "f18"
+      ],
+      "normal": 90,
+      "defects": 270,
+      "manifest_sha256": "6caef1178892d3db5ee4b21574e776b9a5303f1e45857eb9285aa27c3fccc0dd",
+      "manifest_lf_sha256": "6caef1178892d3db5ee4b21574e776b9a5303f1e45857eb9285aa27c3fccc0dd",
+      "images_sha256": "713b06f15dd520218a1a7b79c209ca405a4e0479934c94619c3a3d23fdf9d0db"
+    },
+    "test": {
+      "count": 300,
+      "families": [
+        "f19",
+        "f20",
+        "f21"
+      ],
+      "normal": 90,
+      "defects": 270,
+      "manifest_sha256": "230f2cdca534de47c2671e18d29fdac4da290381e827dcf529593ae178b68c4a",
+      "manifest_lf_sha256": "230f2cdca534de47c2671e18d29fdac4da290381e827dcf529593ae178b68c4a",
+      "images_sha256": "f2f1bae15a539ad920591b0b90cc77cb4c7fbbc527d8c9d7616ebe5b26e1cb00"
+    }
+  }
+}

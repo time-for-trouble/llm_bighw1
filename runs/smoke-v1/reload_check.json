@@ -1,0 +1,206 @@
+[
+  {
+    "id": "p0011",
+    "before": {
+      "id": "p0011",
+      "split": "dev_extra",
+      "status": "valid",
+      "failure_reason": null,
+      "result": {
+        "defects": [
+          {
+            "type": "element_misalignment",
+            "bbox": [
+              27,
+              611,
+              124,
+              646
+            ],
+            "explanation": "操作按钮未与同组标题及正文左对齐，视觉起始线出现偏移。",
+            "repair_advice": "将主按钮的左侧外边距和位移归零，并与同组内容左边缘对齐。",
+            "css_hint": "margin-left: 0; align-self: flex-start;"
+          }
+        ]
+      },
+      "elapsed_ms": 11824,
+      "raw_text": "{\"defects\":[{\"type\":\"element_misalignment\",\"bbox\":[27,608,125,643],\"explanation\":\"操作按钮未与同组标题及正文左对齐，视觉起始线出现偏移。\",\"repair_advice\":\"将主按钮的左侧外边距和位移归零，并与同组内容左边缘对齐。\",\"css_hint\":\"margin-left: 0; align-self: flex-start;\"}]}",
+      "processed_size": [
+        392,
+        840
+      ],
+      "prompt_tokens": 707,
+      "peak_gpu_memory_bytes": 6143519744,
+      "generated_tokens": 100,
+      "finish_reason": "stop"
+    },
+    "reloaded": {
+      "id": "p0011",
+      "split": "dev_extra",
+      "status": "valid",
+      "failure_reason": null,
+      "result": {
+        "defects": [
+          {
+            "type": "element_misalignment",
+            "bbox": [
+              27,
+              611,
+              124,
+              646
+            ],
+            "explanation": "操作按钮未与同组标题及正文左对齐，视觉起始线出现偏移。",
+            "repair_advice": "将主按钮的左侧外边距和位移归零，并与同组内容左边缘对齐。",
+            "css_hint": "margin-left: 0; align-self: flex-start;"
+          }
+        ]
+      },
+      "elapsed_ms": 11953,
+      "raw_text": "{\"defects\":[{\"type\":\"element_misalignment\",\"bbox\":[27,608,125,643],\"explanation\":\"操作按钮未与同组标题及正文左对齐，视觉起始线出现偏移。\",\"repair_advice\":\"将主按钮的左侧外边距和位移归零，并与同组内容左边缘对齐。\",\"css_hint\":\"margin-left: 0; align-self: flex-start;\"}]}",
+      "processed_size": [
+        392,
+        840
+      ],
+      "prompt_tokens": 707,
+      "peak_gpu_memory_bytes": 6084832256,
+      "generated_tokens": 100,
+      "finish_reason": "stop"
+    },
+    "same_status_and_result": true
+  },
+  {
+    "id": "p0001",
+    "before": {
+      "id": "p0001",
+      "split": "pilot",
+      "status": "valid",
+      "failure_reason": null,
+      "result": {
+        "defects": [
+          {
+            "type": "low_contrast",
+            "bbox": [
+              27,
+              549,
+              240,
+              569
+            ],
+            "explanation": "黑色文字在浅灰色背景上辨识度偏低，阅读不便。",
+            "repair_advice": "加深前景颜色或降低背景亮度，并核对可读性。",
+            "css_hint": null
+          }
+        ]
+      },
+      "elapsed_ms": 8742,
+      "raw_text": "{\"defects\":[{\"type\":\"low_contrast\",\"bbox\":[27,546,241,566],\"explanation\":\"黑色文字在浅灰色背景上辨识度偏低，阅读不便。\",\"repair_advice\":\"加深前景颜色或降低背景亮度，并核对可读性。\",\"css_hint\":null}]}",
+      "processed_size": [
+        392,
+        840
+      ],
+      "prompt_tokens": 696,
+      "peak_gpu_memory_bytes": 6140716032,
+      "generated_tokens": 73,
+      "finish_reason": "stop"
+    },
+    "reloaded": {
+      "id": "p0001",
+      "split": "pilot",
+      "status": "valid",
+      "failure_reason": null,
+      "result": {
+        "defects": [
+          {
+            "type": "low_contrast",
+            "bbox": [
+              27,
+              549,
+              240,
+              569
+            ],
+            "explanation": "黑色文字在浅灰色背景上辨识度偏低，阅读不便。",
+            "repair_advice": "加深前景颜色或降低背景亮度，并核对可读性。",
+            "css_hint": null
+          }
+        ]
+      },
+      "elapsed_ms": 8898,
+      "raw_text": "{\"defects\":[{\"type\":\"low_contrast\",\"bbox\":[27,546,241,566],\"explanation\":\"黑色文字在浅灰色背景上辨识度偏低，阅读不便。\",\"repair_advice\":\"加深前景颜色或降低背景亮度，并核对可读性。\",\"css_hint\":null}]}",
+      "processed_size": [
+        392,
+        840
+      ],
+      "prompt_tokens": 696,
+      "peak_gpu_memory_bytes": 6082028544,
+      "generated_tokens": 73,
+      "finish_reason": "stop"
+    },
+    "same_status_and_result": true
+  },
+  {
+    "id": "p0012",
+    "before": {
+      "id": "p0012",
+      "split": "dev_extra",
+      "status": "valid",
+      "failure_reason": null,
+      "result": {
+        "defects": [
+          {
+            "type": "text_clipping",
+            "bbox": [
+              310,
+              380,
+              744,
+              417
+            ],
+            "explanation": "右侧内容被截断，可能影响重要信息的完整阅读。",
+            "repair_advice": "移除固定宽度限制并居中对齐，使正文正常换行。",
+            "css_hint": "width: auto; margin: auto;"
+          }
+        ]
+      },
+      "elapsed_ms": 10134,
+      "raw_text": "{\"defects\":[{\"type\":\"text_clipping\",\"bbox\":[305,372,732,409],\"explanation\":\"右侧内容被截断，可能影响重要信息的完整阅读。\",\"repair_advice\":\"移除固定宽度限制并居中对齐，使正文正常换行。\",\"css_hint\":\"width: auto; margin: auto;\"}]}",
+      "processed_size": [
+        1260,
+        784
+      ],
+      "prompt_tokens": 1538,
+      "peak_gpu_memory_bytes": 6233315328,
+      "generated_tokens": 83,
+      "finish_reason": "stop"
+    },
+    "reloaded": {
+      "id": "p0012",
+      "split": "dev_extra",
+      "status": "valid",
+      "failure_reason": null,
+      "result": {
+        "defects": [
+          {
+            "type": "text_clipping",
+            "bbox": [
+              310,
+              380,
+              744,
+              417
+            ],
+            "explanation": "右侧内容被截断，可能影响重要信息的完整阅读。",
+            "repair_advice": "移除固定宽度限制并居中对齐，使正文正常换行。",
+            "css_hint": "width: auto; margin: auto;"
+          }
+        ]
+      },
+      "elapsed_ms": 10126,
+      "raw_text": "{\"defects\":[{\"type\":\"text_clipping\",\"bbox\":[305,372,732,409],\"explanation\":\"右侧内容被截断，可能影响重要信息的完整阅读。\",\"repair_advice\":\"移除固定宽度限制并居中对齐，使正文正常换行。\",\"css_hint\":\"width: auto; margin: auto;\"}]}",
+      "processed_size": [
+        1260,
+        784
+      ],
+      "prompt_tokens": 1538,
+      "peak_gpu_memory_bytes": 6175152128,
+      "generated_tokens": 83,
+      "finish_reason": "stop"
+    },
+    "same_status_and_result": true
+  }
+]
