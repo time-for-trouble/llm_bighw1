@@ -1,0 +1,469 @@
+{
+  "iou_threshold": 0.5,
+  "overall": {
+    "tp": 0,
+    "fp": 4,
+    "fn": 12,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "images": 12,
+    "valid": 8,
+    "valid_rate": 0.6666666666666666,
+    "failures": {
+      "invalid_structure": 2,
+      "http_429": 2
+    },
+    "normal": {
+      "images": 1,
+      "false_positive": 0,
+      "correct_empty": 0,
+      "failure": 1,
+      "false_positive_rate": 0.0
+    },
+    "multi_defect": {
+      "images": 1,
+      "perfect": 0
+    },
+    "matched_mean_iou": null,
+    "latency_ms": {
+      "count": 12,
+      "first": 15653,
+      "p50": 3902,
+      "p95": 15653
+    },
+    "peak_gpu_memory_bytes": null,
+    "type_presence": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 8,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5
+    }
+  },
+  "by_class": {
+    "text_overlap": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "text_clipping": {
+      "tp": 0,
+      "fp": 3,
+      "fn": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "low_contrast": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "image_distortion": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "element_misalignment": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "by_group": {
+    "family": {
+      "pf01": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "images": 6,
+        "valid": 4,
+        "valid_rate": 0.6666666666666666,
+        "failures": {
+          "invalid_structure": 1,
+          "http_429": 1
+        },
+        "normal": {
+          "images": 1,
+          "false_positive": 0,
+          "correct_empty": 0,
+          "failure": 1,
+          "false_positive_rate": 0.0
+        },
+        "multi_defect": {
+          "images": 0,
+          "perfect": 0
+        },
+        "matched_mean_iou": null,
+        "latency_ms": {
+          "count": 6,
+          "first": 15653,
+          "p50": 2668,
+          "p95": 15653
+        },
+        "peak_gpu_memory_bytes": null,
+        "type_presence": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.3333333333333333
+        }
+      },
+      "pf02": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 7,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "images": 6,
+        "valid": 4,
+        "valid_rate": 0.6666666666666666,
+        "failures": {
+          "http_429": 1,
+          "invalid_structure": 1
+        },
+        "normal": {
+          "images": 0,
+          "false_positive": 0,
+          "correct_empty": 0,
+          "failure": 0,
+          "false_positive_rate": null
+        },
+        "multi_defect": {
+          "images": 1,
+          "perfect": 0
+        },
+        "matched_mean_iou": null,
+        "latency_ms": {
+          "count": 6,
+          "first": 1191,
+          "p50": 3902,
+          "p95": 15104
+        },
+        "peak_gpu_memory_bytes": null,
+        "type_presence": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.42857142857142855,
+          "f1": 0.6
+        }
+      }
+    },
+    "viewport": {
+      "portrait": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "images": 6,
+        "valid": 3,
+        "valid_rate": 0.5,
+        "failures": {
+          "invalid_structure": 2,
+          "http_429": 1
+        },
+        "normal": {
+          "images": 1,
+          "false_positive": 0,
+          "correct_empty": 0,
+          "failure": 1,
+          "false_positive_rate": 0.0
+        },
+        "multi_defect": {
+          "images": 0,
+          "perfect": 0
+        },
+        "matched_mean_iou": null,
+        "latency_ms": {
+          "count": 6,
+          "first": 15653,
+          "p50": 3902,
+          "p95": 15653
+        },
+        "peak_gpu_memory_bytes": null,
+        "type_presence": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.3333333333333333
+        }
+      },
+      "landscape": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 7,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "images": 6,
+        "valid": 5,
+        "valid_rate": 0.8333333333333334,
+        "failures": {
+          "http_429": 1
+        },
+        "normal": {
+          "images": 0,
+          "false_positive": 0,
+          "correct_empty": 0,
+          "failure": 0,
+          "false_positive_rate": null
+        },
+        "multi_defect": {
+          "images": 1,
+          "perfect": 0
+        },
+        "matched_mean_iou": null,
+        "latency_ms": {
+          "count": 6,
+          "first": 9245,
+          "p50": 3698,
+          "p95": 11394
+        },
+        "peak_gpu_memory_bytes": null,
+        "type_presence": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.42857142857142855,
+          "f1": 0.6
+        }
+      }
+    },
+    "cardinality": {
+      "single": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 10,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "images": 10,
+        "valid": 7,
+        "valid_rate": 0.7,
+        "failures": {
+          "invalid_structure": 2,
+          "http_429": 1
+        },
+        "normal": {
+          "images": 0,
+          "false_positive": 0,
+          "correct_empty": 0,
+          "failure": 0,
+          "false_positive_rate": null
+        },
+        "multi_defect": {
+          "images": 0,
+          "perfect": 0
+        },
+        "matched_mean_iou": null,
+        "latency_ms": {
+          "count": 10,
+          "first": 15653,
+          "p50": 4085,
+          "p95": 15653
+        },
+        "peak_gpu_memory_bytes": null,
+        "type_presence": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 8,
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.3333333333333333
+        }
+      },
+      "normal": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "images": 1,
+        "valid": 0,
+        "valid_rate": 0.0,
+        "failures": {
+          "http_429": 1
+        },
+        "normal": {
+          "images": 1,
+          "false_positive": 0,
+          "correct_empty": 0,
+          "failure": 1,
+          "false_positive_rate": 0.0
+        },
+        "multi_defect": {
+          "images": 0,
+          "perfect": 0
+        },
+        "matched_mean_iou": null,
+        "latency_ms": {
+          "count": 1,
+          "first": 1113,
+          "p50": 1113,
+          "p95": 1113
+        },
+        "peak_gpu_memory_bytes": null,
+        "type_presence": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      },
+      "multi": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "images": 1,
+        "valid": 1,
+        "valid_rate": 1.0,
+        "failures": {},
+        "normal": {
+          "images": 0,
+          "false_positive": 0,
+          "correct_empty": 0,
+          "failure": 0,
+          "false_positive_rate": null
+        },
+        "multi_defect": {
+          "images": 1,
+          "perfect": 0
+        },
+        "matched_mean_iou": null,
+        "latency_ms": {
+          "count": 1,
+          "first": 3698,
+          "p50": 3698,
+          "p95": 3698
+        },
+        "peak_gpu_memory_bytes": null,
+        "type_presence": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    "rule": {
+      "none": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "images": 7,
+        "valid": 4,
+        "valid_rate": 0.5714285714285714,
+        "failures": {
+          "invalid_structure": 2,
+          "http_429": 1
+        },
+        "normal": {
+          "images": 0,
+          "false_positive": 0,
+          "correct_empty": 0,
+          "failure": 0,
+          "false_positive_rate": null
+        },
+        "multi_defect": {
+          "images": 1,
+          "perfect": 0
+        },
+        "matched_mean_iou": null,
+        "latency_ms": {
+          "count": 7,
+          "first": 15653,
+          "p50": 3698,
+          "p95": 15653
+        },
+        "peak_gpu_memory_bytes": null,
+        "type_presence": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 6,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        }
+      },
+      "left_group": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "images": 5,
+        "valid": 4,
+        "valid_rate": 0.8,
+        "failures": {
+          "http_429": 1
+        },
+        "normal": {
+          "images": 1,
+          "false_positive": 0,
+          "correct_empty": 0,
+          "failure": 1,
+          "false_positive_rate": 0.0
+        },
+        "multi_defect": {
+          "images": 0,
+          "perfect": 0
+        },
+        "matched_mean_iou": null,
+        "latency_ms": {
+          "count": 5,
+          "first": 9245,
+          "p50": 4085,
+          "p95": 14855
+        },
+        "peak_gpu_memory_bytes": null,
+        "type_presence": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        }
+      }
+    }
+  }
+}

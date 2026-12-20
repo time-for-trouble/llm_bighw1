@@ -1,0 +1,44 @@
+{
+  "started_utc": "2026-12-19T11:49:10.627265+00:00",
+  "backend": "openrouter",
+  "dataset": {
+    "pilot": {
+      "count": 10,
+      "families": [
+        "pf01",
+        "pf02"
+      ],
+      "normal": 0,
+      "defects": 10,
+      "manifest_sha256": "7870ab7b19d2841670c7c3b61fe10767f168694c5e399e0cb9862afa135ffd87",
+      "images_sha256": "44603b4af9fcbe2e82125453526f5332cb3d91a1f53bb6888689778c4a78e0e5",
+      "manifest_lf_sha256": "be720220c5f31422be2d8272672cae60cb9400e499140d6efad98e72986413b8"
+    },
+    "dev_extra": {
+      "count": 2,
+      "families": [
+        "pf01",
+        "pf02"
+      ],
+      "normal": 1,
+      "defects": 2,
+      "manifest_sha256": "968540d262133579723b7d9646976aa78dc766a84a1c54ee7e496ff6c7917b52",
+      "images_sha256": "5429fa2f1cc688fafa6185c52468d70c293c6e43330937327a03e4116ff1e3ef",
+      "manifest_lf_sha256": "50e38f1f33f2eeee26710e3be96630dfff0e2e95b7a232bd5fb9d548233cc50e"
+    }
+  },
+  "first_attempt_only": true,
+  "temperature": 0,
+  "output_limit": 1200,
+  "run_kind": "temporary_api_model_comparison",
+  "execution": "two_independent_mode_workers",
+  "models": {
+    "base": {
+      "model": "google/gemma-3-4b-it"
+    },
+    "qlora": {
+      "model": "deepseek/deepseek-v4-flash-vision-exp"
+    }
+  },
+  "finished_utc": "2026-12-19T11:50:35.869770+00:00"
+}

@@ -1,0 +1,6 @@
+# Lightweight offline preprocessing, OpenRouter comparison and report charts.
+Pillow>=10.4,<13
+requests>=2.31,<3
+PyYAML>=6,<7
+scipy>=1.13,<2
+matplotlib>=3.8,<4

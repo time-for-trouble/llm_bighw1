@@ -25,3 +25,9 @@ __pycache__/
 .pytest_cache/
 dist/
 .coverage
+
+# Locally produced training/validation runs and private model weights
+runs/
+checkpoints/
+*.safetensors
+*.pt

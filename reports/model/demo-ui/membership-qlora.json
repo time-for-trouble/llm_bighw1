@@ -1,0 +1,25 @@
+{
+  "version": "1.0",
+  "width": 390,
+  "height": 844,
+  "platform": "web",
+  "rule": "none",
+  "engine": "qlora",
+  "elapsed_ms": 4257,
+  "result": {
+    "defects": [
+      {
+        "type": "text_overlap",
+        "bbox": [
+          11,
+          105,
+          379,
+          161
+        ],
+        "explanation": "“升级团队版后的席位变更规则”与下方说明文字发生重叠，导致文字难以阅读。",
+        "repair_advice": "调整该区域的布局或行高，使两行文字不再重叠。",
+        "css_hint": "line-height: 1.6;"
+      }
+    ]
+  }
+}

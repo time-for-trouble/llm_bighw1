@@ -1,0 +1,61 @@
+{
+  "version": "1.0",
+  "width": 390,
+  "height": 844,
+  "platform": "web",
+  "rule": "none",
+  "engine": "base",
+  "elapsed_ms": 4688,
+  "result": {
+    "defects": [
+      {
+        "type": "image_distortion",
+        "bbox": [
+          136,
+          422,
+          254,
+          591
+        ],
+        "explanation": "图片比例失真，导致图像变形。",
+        "repair_advice": "调整图片大小或比例，使其更清晰。",
+        "css_hint": "width: 100%;"
+      },
+      {
+        "type": "low_contrast",
+        "bbox": [
+          159,
+          540,
+          176,
+          574
+        ],
+        "explanation": "文字与背景颜色对比度较低，难以辨认。",
+        "repair_advice": "调整文字颜色或背景颜色，提高对比度。",
+        "css_hint": "color: black;"
+      },
+      {
+        "type": "text_clipping",
+        "bbox": [
+          159,
+          540,
+          176,
+          574
+        ],
+        "explanation": "文字‘l’和‘o’的边缘被截图截断。",
+        "repair_advice": "调整文字大小或位置，确保完整显示。",
+        "css_hint": "width: auto;"
+      },
+      {
+        "type": "text_overlap",
+        "bbox": [
+          159,
+          540,
+          176,
+          574
+        ],
+        "explanation": "文字‘l’和‘o’部分重叠。",
+        "repair_advice": "调整文字位置，避免重叠。",
+        "css_hint": "letter-spacing: normal;"
+      }
+    ]
+  }
+}

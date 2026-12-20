@@ -1,0 +1,275 @@
+{
+  "manifest_only": false,
+  "dataset": {
+    "pilot": {
+      "count": 10,
+      "families": [
+        "pf01",
+        "pf02"
+      ],
+      "normal": 0,
+      "defects": 10,
+      "manifest_sha256": "7870ab7b19d2841670c7c3b61fe10767f168694c5e399e0cb9862afa135ffd87",
+      "manifest_lf_sha256": "be720220c5f31422be2d8272672cae60cb9400e499140d6efad98e72986413b8",
+      "images_sha256": "44603b4af9fcbe2e82125453526f5332cb3d91a1f53bb6888689778c4a78e0e5"
+    },
+    "dev_extra": {
+      "count": 2,
+      "families": [
+        "pf01",
+        "pf02"
+      ],
+      "normal": 1,
+      "defects": 2,
+      "manifest_sha256": "968540d262133579723b7d9646976aa78dc766a84a1c54ee7e496ff6c7917b52",
+      "manifest_lf_sha256": "50e38f1f33f2eeee26710e3be96630dfff0e2e95b7a232bd5fb9d548233cc50e",
+      "images_sha256": "5429fa2f1cc688fafa6185c52468d70c293c6e43330937327a03e4116ff1e3ef"
+    }
+  },
+  "prompt_sha256": "8bcedfbdfdb5dbd99c8a8b9ccfcf74934bd6ebd5f26fd4040784d596f83a9de0",
+  "processor": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "use_fast": false,
+    "min_pixels": 200704,
+    "max_pixels": 1003520,
+    "patch_size": 14,
+    "merge_size": 2,
+    "packages": {
+      "transformers": "4.57.1",
+      "torch": "2.12.0",
+      "tokenizers": "0.22.2",
+      "Pillow": "12.2.0"
+    }
+  },
+  "processor_examples": [
+    {
+      "id": "p0001",
+      "split": "pilot",
+      "original_size": [
+        390,
+        844
+      ],
+      "processed_size": [
+        392,
+        840
+      ],
+      "prompt_tokens": 696,
+      "image_tokens": 420,
+      "supervised_tokens": 89,
+      "sequence_tokens": 786,
+      "target_text": "{\"defects\":[{\"type\":\"text_overlap\",\"bbox\":[27,303,215,318],\"explanation\":\"标题下沿与正文首行文字相互叠压，可读性受到影响。\",\"repair_advice\":\"恢复正常的块级间距和行高，使两段文字清晰分离。\",\"css_hint\":\"margin-bottom: 10px; margin-top: 0;\"}]}",
+      "decoded_supervision": "{\"defects\":[{\"type\":\"text_overlap\",\"bbox\":[27,303,215,318],\"explanation\":\"标题下沿与正文首行文字相互叠压，可读性受到影响。\",\"repair_advice\":\"恢复正常的块级间距和行高，使两段文字清晰分离。\",\"css_hint\":\"margin-bottom: 10px; margin-top: 0;\"}]}",
+      "pixel_values_sha256": "8ae53c36cea3b22cca1c5d443e12e3ceaa6961f7ef6226d5ca8fdec4fc0cf155"
+    },
+    {
+      "id": "p0002",
+      "split": "pilot",
+      "original_size": [
+        1280,
+        800
+      ],
+      "processed_size": [
+        1260,
+        784
+      ],
+      "prompt_tokens": 1549,
+      "image_tokens": 1260,
+      "supervised_tokens": 82,
+      "sequence_tokens": 1632,
+      "target_text": "{\"defects\":[{\"type\":\"text_clipping\",\"bbox\":[94,393,251,433],\"explanation\":\"按钮文字在右侧边缘被直接截断，可能影响用户理解操作含义。\",\"repair_advice\":\"放宽按钮容器宽度并核对移动端换行显示效果。\",\"css_hint\":\"width: auto; white-space: normal;\"}]}",
+      "decoded_supervision": "{\"defects\":[{\"type\":\"text_clipping\",\"bbox\":[94,393,251,433],\"explanation\":\"按钮文字在右侧边缘被直接截断，可能影响用户理解操作含义。\",\"repair_advice\":\"放宽按钮容器宽度并核对移动端换行显示效果。\",\"css_hint\":\"width: auto; white-space: normal;\"}]}",
+      "pixel_values_sha256": "faef6ece924ef3d36ad2a5af0361d110f7d2163f80f1ca3e1a8720e29aed6a2f"
+    },
+    {
+      "id": "p0003",
+      "split": "pilot",
+      "original_size": [
+        390,
+        844
+      ],
+      "processed_size": [
+        392,
+        840
+      ],
+      "prompt_tokens": 696,
+      "image_tokens": 420,
+      "supervised_tokens": 75,
+      "sequence_tokens": 772,
+      "target_text": "{\"defects\":[{\"type\":\"low_contrast\",\"bbox\":[27,448,359,491],\"explanation\":\"该段正文与背景颜色相近，视觉辨识度偏低。\",\"repair_advice\":\"调整文本前景色以增强明暗对比，避免弱光环境下阅读困难。\",\"css_hint\":null}]}",
+      "decoded_supervision": "{\"defects\":[{\"type\":\"low_contrast\",\"bbox\":[27,448,359,491],\"explanation\":\"该段正文与背景颜色相近，视觉辨识度偏低。\",\"repair_advice\":\"调整文本前景色以增强明暗对比，避免弱光环境下阅读困难。\",\"css_hint\":null}]}",
+      "pixel_values_sha256": "0a809fe89e59ee6063ff57c43848dc9ef6e3b29474480afa8e5b0ea4445f3159"
+    },
+    {
+      "id": "p0004",
+      "split": "pilot",
+      "original_size": [
+        1280,
+        800
+      ],
+      "processed_size": [
+        1260,
+        784
+      ],
+      "prompt_tokens": 1538,
+      "image_tokens": 1260,
+      "supervised_tokens": 87,
+      "sequence_tokens": 1626,
+      "target_text": "{\"defects\":[{\"type\":\"image_distortion\",\"bbox\":[311,121,471,283],\"explanation\":\"图片呈现明显的非等比拉伸变形，主体图形比例失真。\",\"repair_advice\":\"按图片固有比例设置容器尺寸，或改用等比裁剪填充。\",\"css_hint\":\"object-fit: cover; height: auto;\"}]}",
+      "decoded_supervision": "{\"defects\":[{\"type\":\"image_distortion\",\"bbox\":[311,121,471,283],\"explanation\":\"图片呈现明显的非等比拉伸变形，主体图形比例失真。\",\"repair_advice\":\"按图片固有比例设置容器尺寸，或改用等比裁剪填充。\",\"css_hint\":\"object-fit: cover; height: auto;\"}]}",
+      "pixel_values_sha256": "c6c998aa118f45e25c52c8dff6e3169f4277f103d8cc4df0fc7800ceea7a96d0"
+    },
+    {
+      "id": "p0005",
+      "split": "pilot",
+      "original_size": [
+        390,
+        844
+      ],
+      "processed_size": [
+        392,
+        840
+      ],
+      "prompt_tokens": 707,
+      "image_tokens": 420,
+      "supervised_tokens": 100,
+      "sequence_tokens": 808,
+      "target_text": "{\"defects\":[{\"type\":\"element_misalignment\",\"bbox\":[57,627,154,664],\"explanation\":\"操作按钮未与同组标题及正文左对齐，视觉起始线出现偏移。\",\"repair_advice\":\"将主按钮的左侧外边距和位移归零，与同组内容左边缘对齐。\",\"css_hint\":\"margin-left: 0; align-self: flex-start;\"}]}",
+      "decoded_supervision": "{\"defects\":[{\"type\":\"element_misalignment\",\"bbox\":[57,627,154,664],\"explanation\":\"操作按钮未与同组标题及正文左对齐，视觉起始线出现偏移。\",\"repair_advice\":\"将主按钮的左侧外边距和位移归零，与同组内容左边缘对齐。\",\"css_hint\":\"margin-left: 0; align-self: flex-start;\"}]}",
+      "pixel_values_sha256": "131543271b863e1a6f1e6f9abbb0979a3a65d8fc04f5e4b32debddb410bc8b1c"
+    },
+    {
+      "id": "p0006",
+      "split": "pilot",
+      "original_size": [
+        1280,
+        800
+      ],
+      "processed_size": [
+        1260,
+        784
+      ],
+      "prompt_tokens": 1538,
+      "image_tokens": 1260,
+      "supervised_tokens": 93,
+      "sequence_tokens": 1632,
+      "target_text": "{\"defects\":[{\"type\":\"text_overlap\",\"bbox\":[304,172,667,187],\"explanation\":\"两段相邻文字发生行间遮挡，导致局部内容难以完整阅读。\",\"repair_advice\":\"移除异常的向上位移或负边距，并保持合理行高。\",\"css_hint\":\"margin-top: 12px; line-height: 1.5;\"}]}",
+      "decoded_supervision": "{\"defects\":[{\"type\":\"text_overlap\",\"bbox\":[304,172,667,187],\"explanation\":\"两段相邻文字发生行间遮挡，导致局部内容难以完整阅读。\",\"repair_advice\":\"移除异常的向上位移或负边距，并保持合理行高。\",\"css_hint\":\"margin-top: 12px; line-height: 1.5;\"}]}",
+      "pixel_values_sha256": "5140602d06fa50c3347b91d984967c501669fb0b3fa856151d553b0b12a12657"
+    },
+    {
+      "id": "p0007",
+      "split": "pilot",
+      "original_size": [
+        390,
+        844
+      ],
+      "processed_size": [
+        392,
+        840
+      ],
+      "prompt_tokens": 707,
+      "image_tokens": 420,
+      "supervised_tokens": 91,
+      "sequence_tokens": 799,
+      "target_text": "{\"defects\":[{\"type\":\"text_clipping\",\"bbox\":[27,281,155,318],\"explanation\":\"按钮右侧的文字被截断，可能是按钮固定宽度不足且禁止换行。\",\"repair_advice\":\"按文案内容自适应按钮宽度，或在窄屏下允许正常换行。\",\"css_hint\":\"width: auto; white-space: normal; overflow: visible;\"}]}",
+      "decoded_supervision": "{\"defects\":[{\"type\":\"text_clipping\",\"bbox\":[27,281,155,318],\"explanation\":\"按钮右侧的文字被截断，可能是按钮固定宽度不足且禁止换行。\",\"repair_advice\":\"按文案内容自适应按钮宽度，或在窄屏下允许正常换行。\",\"css_hint\":\"width: auto; white-space: normal; overflow: visible;\"}]}",
+      "pixel_values_sha256": "5295af5308fd02c8dcfeba06ea601febe8300f55cdd42728af345d996f05211b"
+    },
+    {
+      "id": "p0008",
+      "split": "pilot",
+      "original_size": [
+        1280,
+        800
+      ],
+      "processed_size": [
+        1260,
+        784
+      ],
+      "prompt_tokens": 1538,
+      "image_tokens": 1260,
+      "supervised_tokens": 80,
+      "sequence_tokens": 1619,
+      "target_text": "{\"defects\":[{\"type\":\"low_contrast\",\"bbox\":[304,283,716,324],\"explanation\":\"说明文字颜色与背景过于接近，在当前界面中可能难以辨认。\",\"repair_advice\":\"加深或拉大文字与底色的明暗差异，并复核可读性。\",\"css_hint\":null}]}",
+      "decoded_supervision": "{\"defects\":[{\"type\":\"low_contrast\",\"bbox\":[304,283,716,324],\"explanation\":\"说明文字颜色与背景过于接近，在当前界面中可能难以辨认。\",\"repair_advice\":\"加深或拉大文字与底色的明暗差异，并复核可读性。\",\"css_hint\":null}]}",
+      "pixel_values_sha256": "e126c89b7def8217462ec5f9e39cf156aaeca0a5eb9c90fe205efad3344a11ea"
+    },
+    {
+      "id": "p0009",
+      "split": "pilot",
+      "original_size": [
+        390,
+        844
+      ],
+      "processed_size": [
+        392,
+        840
+      ],
+      "prompt_tokens": 696,
+      "image_tokens": 420,
+      "supervised_tokens": 89,
+      "sequence_tokens": 786,
+      "target_text": "{\"defects\":[{\"type\":\"image_distortion\",\"bbox\":[124,354,268,482],\"explanation\":\"画面中的配图被非等比缩放，几何元素明显变形。\",\"repair_advice\":\"移除失衡的固定宽高约束，使图片保持原有纵横比渲染。\",\"css_hint\":\"object-fit: cover; aspect-ratio: auto;\"}]}",
+      "decoded_supervision": "{\"defects\":[{\"type\":\"image_distortion\",\"bbox\":[124,354,268,482],\"explanation\":\"画面中的配图被非等比缩放，几何元素明显变形。\",\"repair_advice\":\"移除失衡的固定宽高约束，使图片保持原有纵横比渲染。\",\"css_hint\":\"object-fit: cover; aspect-ratio: auto;\"}]}",
+      "pixel_values_sha256": "231f48d8f40416a652309d7ddd6d0f1bef6d69b2dccffa6f38a869ec15a3e83e"
+    },
+    {
+      "id": "p0010",
+      "split": "pilot",
+      "original_size": [
+        1280,
+        800
+      ],
+      "processed_size": [
+        1260,
+        784
+      ],
+      "prompt_tokens": 1549,
+      "image_tokens": 1260,
+      "supervised_tokens": 101,
+      "sequence_tokens": 1651,
+      "target_text": "{\"defects\":[{\"type\":\"element_misalignment\",\"bbox\":[839,459,943,499],\"explanation\":\"操作按钮未与同组标题及正文左对齐，视觉起始线出现偏移。\",\"repair_advice\":\"将主按钮的左侧外边距和位移归零，与同组内容左边缘对齐。\",\"css_hint\":\"margin-left: 0; align-self: flex-start;\"}]}",
+      "decoded_supervision": "{\"defects\":[{\"type\":\"element_misalignment\",\"bbox\":[839,459,943,499],\"explanation\":\"操作按钮未与同组标题及正文左对齐，视觉起始线出现偏移。\",\"repair_advice\":\"将主按钮的左侧外边距和位移归零，与同组内容左边缘对齐。\",\"css_hint\":\"margin-left: 0; align-self: flex-start;\"}]}",
+      "pixel_values_sha256": "2922a76aef206681340be2280401228441c7f7123aee90268116c49f5e1f5475"
+    },
+    {
+      "id": "p0011",
+      "split": "dev_extra",
+      "original_size": [
+        390,
+        844
+      ],
+      "processed_size": [
+        392,
+        840
+      ],
+      "prompt_tokens": 707,
+      "image_tokens": 420,
+      "supervised_tokens": 7,
+      "sequence_tokens": 715,
+      "target_text": "{\"defects\":[]}",
+      "decoded_supervision": "{\"defects\":[]}",
+      "pixel_values_sha256": "db2a537d67496985bfd40abd8860ecd35bcf44de87192a0dd8482e25a189f792"
+    },
+    {
+      "id": "p0012",
+      "split": "dev_extra",
+      "original_size": [
+        1280,
+        800
+      ],
+      "processed_size": [
+        1260,
+        784
+      ],
+      "prompt_tokens": 1538,
+      "image_tokens": 1260,
+      "supervised_tokens": 165,
+      "sequence_tokens": 1704,
+      "target_text": "{\"defects\":[{\"type\":\"low_contrast\",\"bbox\":[304,379,732,399],\"explanation\":\"说明文字颜色与背景过于接近，在当前界面中可能难以辨认。\",\"repair_advice\":\"加深或拉大文字与底色的明暗差异，并复核可读性。\",\"css_hint\":null},{\"type\":\"text_clipping\",\"bbox\":[304,441,401,481],\"explanation\":\"按钮右侧的文字被截断，可能是按钮固定宽度不足且禁止换行。\",\"repair_advice\":\"按文案内容自适应按钮宽度，或在窄屏下允许正常换行。\",\"css_hint\":\"width: auto; white-space: normal; overflow: visible;\"}]}",
+      "decoded_supervision": "{\"defects\":[{\"type\":\"low_contrast\",\"bbox\":[304,379,732,399],\"explanation\":\"说明文字颜色与背景过于接近，在当前界面中可能难以辨认。\",\"repair_advice\":\"加深或拉大文字与底色的明暗差异，并复核可读性。\",\"css_hint\":null},{\"type\":\"text_clipping\",\"bbox\":[304,441,401,481],\"explanation\":\"按钮右侧的文字被截断，可能是按钮固定宽度不足且禁止换行。\",\"repair_advice\":\"按文案内容自适应按钮宽度，或在窄屏下允许正常换行。\",\"css_hint\":\"width: auto; white-space: normal; overflow: visible;\"}]}",
+      "pixel_values_sha256": "1d7416d7fe2fd7811c16b131582e4c2411c1d6c42e8e6c92a96342251e8a34b8"
+    }
+  ]
+}

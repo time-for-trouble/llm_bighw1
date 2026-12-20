@@ -126,10 +126,12 @@ class OpenRouterAuditEngine:
         self.base_url = os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/")
         self.api_key = os.getenv("OPENROUTER_API_KEY", "")
         self.timeout_s = max(5.0, float(os.getenv("OPENROUTER_TIMEOUT_SECONDS", "90")))
+        self.last_trace: dict[str, Any] = {}
         if not self.api_key:
             raise ModelUnavailableError("未设置 OPENROUTER_API_KEY。请在项目根目录 .env 中填写 key。")
 
     def predict(self, image: Image.Image, rule: str = "none") -> dict[str, Any]:
+        self.last_trace = {"raw_text": None}
         rgb = image.convert("RGB")
         buffer = BytesIO()
         rgb.save(buffer, format="PNG", optimize=True)
@@ -167,10 +169,32 @@ class OpenRouterAuditEngine:
                 json=payload,
                 timeout=self.timeout_s,
             )
+            self.last_trace["http_status"] = getattr(response, "status_code", None)
             response.raise_for_status()
-            raw_text = _message_text(response.json())
+            body = response.json()
+            if not isinstance(body, dict):
+                raise InvalidOutputError("OpenRouter 返回的响应不是 JSON 对象。")
+            self.last_trace["provider"] = body.get("provider")
+            self.last_trace["served_model"] = body.get("model")
+            raw_text = _message_text(body)
+            self.last_trace["raw_text"] = raw_text
+            finish_reason = body["choices"][0].get("finish_reason")
+            self.last_trace["finish_reason"] = finish_reason
+            usage = body.get("usage")
+            if isinstance(usage, dict):
+                self.last_trace["usage"] = {
+                    key: usage[key]
+                    for key in ("prompt_tokens", "completion_tokens", "total_tokens", "cost")
+                    if isinstance(usage.get(key), (int, float))
+                }
+            if finish_reason == "length":
+                self.last_trace["failure_reason"] = "truncated"
+                raise InvalidOutputError("模型回答达到输出长度上限。")
         except InvalidOutputError:
             raise
+        except requests.Timeout as exc:
+            self.last_trace["failure_reason"] = "timeout"
+            raise ModelUnavailableError("OpenRouter 请求超时。") from exc
         except requests.RequestException as exc:
             raise ModelUnavailableError("OpenRouter 请求失败，请检查 key、网络和模型配置。") from exc
         except (ValueError, TypeError) as exc:
@@ -179,6 +203,9 @@ class OpenRouterAuditEngine:
         try:
             return _to_original_result(raw_text, rgb.width, rgb.height, rule)
         except ContractValidationError as exc:
+            self.last_trace["failure_reason"] = (
+                "invalid_bbox" if any(".bbox " in error for error in exc.errors) else "invalid_structure"
+            )
             raise InvalidOutputError("模型结果未通过 Contract v1 校验。") from exc
 
 

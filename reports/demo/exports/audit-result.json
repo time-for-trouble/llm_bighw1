@@ -1,0 +1,25 @@
+{
+  "version": "1.0",
+  "width": 390,
+  "height": 844,
+  "platform": "web",
+  "rule": "none",
+  "engine": "qlora",
+  "elapsed_ms": 5774,
+  "result": {
+    "defects": [
+      {
+        "type": "text_clipping",
+        "bbox": [
+          40,
+          470,
+          141,
+          500
+        ],
+        "explanation": "按钮内文字“确认订单并”右侧被截断，无法看到完整内容。",
+        "repair_advice": "增加按钮宽度或允许文字换行，确保“确认订单并支付”完整显示。",
+        "css_hint": "width: auto;"
+      }
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+[
+  {
+    "label": "case-membership-mobile-overlap",
+    "http_status": 502,
+    "response": {
+      "error": {
+        "code": "INVALID_OUTPUT",
+        "message": "模型结果格式异常，请重试。"
+      }
+    }
+  },
+  {
+    "label": "case-membership-mobile-overlap-retry",
+    "http_status": 502,
+    "response": {
+      "error": {
+        "code": "INVALID_OUTPUT",
+        "message": "模型结果格式异常，请重试。"
+      }
+    }
+  },
+  {
+    "label": "case-checkout-mobile",
+    "http_status": 200,
+    "response": {
+      "version": "1.0",
+      "width": 390,
+      "height": 844,
+      "platform": "web",
+      "rule": "none",
+      "engine": "qlora",
+      "elapsed_ms": 5774,
+      "result": {
+        "defects": [
+          {
+            "type": "text_clipping",
+            "bbox": [
+              40,
+              470,
+              141,
+              500
+            ],
+            "explanation": "按钮内文字“确认订单并”右侧被截断，无法看到完整内容。",
+            "repair_advice": "增加按钮宽度或允许文字换行，确保“确认订单并支付”完整显示。",
+            "css_hint": "width: auto;"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "label": "app-mode",
+    "http_status": 200,
+    "response": {
+      "version": "1.0",
+      "width": 390,
+      "height": 844,
+      "platform": "app",
+      "rule": "none",
+      "engine": "qlora",
+      "elapsed_ms": 4031,
+      "result": {
+        "defects": [
+          {
+            "type": "text_clipping",
+            "bbox": [
+              20,
+              453,
+              91,
+              495
+            ],
+            "explanation": "按钮内的文字被截断，右侧内容不可见。",
+            "repair_advice": "增加按钮宽度或减小文字字号，确保文字完整显示。",
+            "css_hint": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "label": "normal-upload",
+    "http_status": 200,
+    "response": {
+      "version": "1.0",
+      "width": 390,
+      "height": 844,
+      "platform": "web",
+      "rule": "none",
+      "engine": "qlora",
+      "elapsed_ms": 3228,
+      "result": {
+        "defects": []
+      }
+    }
+  }
+]
