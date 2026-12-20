@@ -1,0 +1,16 @@
+{
+  "id": "case-invoice",
+  "note": "Normal control without injected defects.",
+  "familyId": "gallery-invoice",
+  "inputSha256": "7724fd830a986a95d5fcde819da3f31ab4a8583f9685b5de67dad462c5b6adcf",
+  "browserVersion": "159.0.8154.110",
+  "rule": "none",
+  "width": 1160,
+  "height": 760,
+  "bugDiffPixels": 0,
+  "recoveryDiffPixels": 0,
+  "referenceTarget": {
+    "defects": []
+  },
+  "measurements": {}
+}

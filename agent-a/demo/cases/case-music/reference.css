@@ -1,0 +1,2 @@
+body [data-slot="distort-img"] { width: 213px; height: 213px; object-fit: fill; }
+body [data-slot="clip-btn"] { width: auto; overflow: visible; white-space: nowrap; text-overflow: clip; }

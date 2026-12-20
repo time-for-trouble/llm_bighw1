@@ -1,0 +1,2 @@
+body [data-slot="overlap-body"] { position: static; top: auto; }
+body [data-slot="align-btn"] { margin-left: 0px; }

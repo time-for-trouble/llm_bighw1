@@ -1,0 +1,190 @@
+"""Exercise all three task types through the browser against a live local server."""
+
+import json
+
+import pytest
+from playwright.sync_api import Page, expect, sync_playwright
+
+from tests.app.test_browser_e2e import (
+    FIXTURES_DIR,
+    _assert_overlay_within_1px,
+    _launch_browser,
+    live_server_url as live_server_url,
+)
+
+
+@pytest.fixture
+def page(live_server_url):
+    with sync_playwright() as pw:
+        browser = _launch_browser(pw)
+        try:
+            tab = browser.new_page(viewport={"width": 1440, "height": 900}, accept_downloads=True)
+            errors = []
+            tab.on("pageerror", lambda error: errors.append(str(error)))
+            tab.goto(live_server_url, wait_until="networkidle")
+            yield tab
+            assert not errors
+        finally:
+            browser.close()
+
+
+def _check_preview(page, boxes, width, height):
+    expect(page.locator("#previewImg")).to_be_visible()
+    page.wait_for_function(
+        "w => document.getElementById('previewImg').naturalWidth === w", arg=width
+    )
+    expect(page.locator("#bboxOverlay .bbox-rect")).to_have_count(len(boxes))
+    _assert_overlay_within_1px(page, boxes, width, height)
+
+
+def test_stress_checkout_filter_and_review(page: Page):
+    page.locator("#quickStress").click()
+    expect(page.locator("#address")).to_have_value("demo:checkout")
+    page.locator('#stressForm input[value="320"]').check()
+    with page.expect_response("**/api/v1/stress", timeout=45000) as event:
+        page.locator("#stressForm button[type=submit]").click()
+    assert event.value.ok
+    pages = event.value.json()["pages"]
+    assert [p["width"] for p in pages] == [320, 390, 768, 1280]
+    assert "horizontal_overflow" in {d["type"] for d in pages[0]["defects"]}
+    expect(page.locator("#main")).to_have_attribute("data-view", "G")
+    expect(page.locator("#engineBadge")).to_contain_text("DOM")
+    expect(page.locator("#mockBanner")).to_be_hidden()
+    expect(page.locator(".tile")).to_have_count(4)
+    page.locator("#filter").select_option("horizontal_overflow")
+    expect(page.locator(".tile")).to_have_count(1)
+    page.locator(".tile").click()
+    page.locator("#review").click()
+    expect(page.locator("#main")).to_have_attribute("data-view", "D")
+    expect(page.locator(".issue.is-active")).to_contain_text("横向越界")
+    expect(page.locator("#resultNote")).to_contain_text("视口 320 px · 字号 100%")
+    _check_preview(page, [d["bbox"] for d in pages[0]["defects"]], 320, pages[0]["height"])
+
+
+def test_compare_equal_size_images_and_toggle_baseline(page: Page):
+    page.locator("#quickDiff").click()
+    page.locator("#baseline").set_input_files(FIXTURES_DIR / "button.png")
+    page.locator("#currentFile").set_input_files(FIXTURES_DIR / "dual_defect.png")
+    with page.expect_response("**/api/v1/compare") as event:
+        page.locator("#compareForm button[type=submit]").click()
+    assert event.value.ok
+    diff = event.value.json()
+    assert diff["changed_pixels"] > 0
+    boxes = [d["bbox"] for d in diff["result"]["defects"]]
+    assert boxes
+    expect(page.locator("#main")).to_have_attribute("data-view", "F")
+    expect(page.locator("#canvases.duo #second img")).to_be_visible()
+    expect(page.locator("#engineBadge")).to_contain_text("像素对比")
+    expect(page.locator("#reject")).to_contain_text("预期变化")
+    _check_preview(page, boxes, 1000, 600)
+    page.locator("#fixed").click()
+    expect(page.locator("#bboxOverlay")).to_be_hidden()
+    expect(page.locator("#approve")).to_be_disabled()
+    page.locator("#pair").click()
+    expect(page.locator("#approve")).to_be_enabled()
+    _check_preview(page, boxes, 1000, 600)
+
+
+def test_batch_review_undo_adjust_and_export(page: Page):
+    names = ["button.png", "mobile_tall.png", "normal_clean.png"]
+    page.locator("#fileInput").set_input_files([FIXTURES_DIR / name for name in names])
+    page.locator("#runAuditBtn").click()
+    expect(page.locator("#statusCard.is-defects")).to_be_visible()
+    page.locator('[data-mode="G"]').click()
+    expect(page.locator(".tile")).to_have_count(3)
+    expect(page.locator('.tile[data-page="2"]')).to_contain_text("无疑点")
+    page.locator("#filter").select_option("low_contrast")
+    page.locator(".tile").click()
+    page.locator("#outBtn").click()
+    with page.expect_download() as original:
+        page.locator("#exportJsonBtn").click()
+    assert json.loads(original.value.path().read_text(encoding="utf-8"))["width"] == 390
+    page.locator("#review").click()
+    expect(page.locator("#imageMetaText")).to_contain_text("mobile_tall.png")
+    expect(page.locator(".issue.is-active")).to_contain_text("对比度")
+    page.locator("#offset").click()
+    expect(page.locator("#reviewed")).to_have_text("1 / 3")
+    expect(page.locator("#scope")).to_contain_text("对比度")
+    expect(page.locator("#next")).to_be_disabled()
+    expect(page.locator("#imageMetaText")).to_contain_text("mobile_tall.png")
+    page.locator("#undo").click()
+    expect(page.locator("#reviewed")).to_have_text("0 / 3")
+    expect(page.locator(".issue.is-active")).to_contain_text("对比度")
+    page.locator("#calibrate").click()
+    page.locator("#x1").fill("36")
+    page.locator("#correctForm button.primary").click()
+    expect(page.locator("#reviewed")).to_have_text("1 / 3")
+    page.locator('[data-mode="G"]').click()
+    page.locator("#review").click()
+    _check_preview(page, [[32, 220, 164, 264], [36, 310, 340, 346]], 390, 844)
+    page.locator("#outBtn").click()
+    with page.expect_download() as event:
+        page.locator("#reviewJson").click()
+    report = json.loads(event.value.path().read_text(encoding="utf-8"))
+    assert [p["name"] for p in report["pages"]] == names
+    mobile = report["pages"][1]
+    assert mobile["original"]["result"]["defects"][1]["bbox"] == [32, 310, 340, 346]
+    assert mobile["reviews"][1]["decision"] == "adjusted"
+    assert mobile["reviews"][1]["corrected_bbox"] == [36, 310, 340, 346]
+    assert report["pages"][2]["reviews"] == []
+
+
+def test_shifted_prediction_is_flagged_and_can_be_corrected_without_changing_original(page: Page):
+    """Reproduce the checkout screenshot, including its shifted box and missed contrast issue."""
+    shifted = [40, 470, 141, 500]
+    actual = [27, 405, 124, 442]
+
+    def shift(route):
+        response = route.fetch()
+        data = response.json()
+        defect = data["result"]["defects"][0]
+        data["result"]["defects"] = [dict(defect, bbox=shifted)]
+        route.fulfill(response=response, json=data)
+
+    page.route("**/api/v1/audit", shift)
+    page.locator("#gallery").click()
+    cards = page.locator(".case-chip")
+    expect(cards).to_have_count(15)
+    a, b = cards.nth(0).bounding_box(), cards.nth(4).bounding_box()
+    assert a["y"] + a["height"] <= b["y"]
+    cards.first.click()
+    page.locator("#openCase").click()
+    page.locator("#runAuditBtn").click()
+    _check_preview(page, [shifted], 390, 844)
+    page.locator("#toggleReferenceBtn").click()
+    expect(page.locator("#refMatches")).to_contain_text("位置偏差")
+    expect(page.locator("#refMatches")).to_contain_text("IoU 0.000")
+    expect(page.locator("#refMatches")).to_contain_text("未检出")
+    page.keyboard.press("Escape")
+    page.locator("#calibrate").click()
+    for key, coordinate in zip(["x1", "y1", "x2", "y2"], actual):
+        page.locator(f"#{key}").fill(str(coordinate))
+    page.locator("#correctForm .primary").click()
+    page.locator("#approve").click()
+    _check_preview(page, [actual], 390, 844)
+    page.locator("#outBtn").click()
+    with page.expect_download() as event:
+        page.locator("#reviewJson").click()
+    report = json.loads(event.value.path().read_text(encoding="utf-8"))["pages"][0]
+    assert report["reviews"][0]["corrected_bbox"] == actual
+    assert report["original"]["result"]["defects"][0]["bbox"] == shifted
+    page.locator("#undo").click()
+    page.locator("#undo").click()
+    _check_preview(page, [shifted], 390, 844)
+
+
+def test_cancel_and_resume_pending_request(page: Page):
+    page.locator("#fileInput").set_input_files(FIXTURES_DIR / "button.png")
+    pending = []
+    page.route("**/api/v1/audit", lambda route: pending.append(route))
+    with page.expect_request("**/api/v1/audit"):
+        page.locator("#runAuditBtn").click()
+    expect(page.locator("#outBtn")).to_be_disabled()
+    page.locator("#cancelAuditBtn").click()
+    expect(page.locator("#statusTitle")).to_contain_text("已取消")
+    for route in pending:
+        route.abort()
+    page.unroute("**/api/v1/audit")
+    page.locator("#retryAuditBtn").click()
+    expect(page.locator("#statusCard.is-defects")).to_be_visible()
+    _check_preview(page, [[100, 240, 300, 292]], 1000, 600)

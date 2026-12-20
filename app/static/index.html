@@ -1,156 +1,419 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UI-Audit · 视觉缺陷巡检助手</title>
-  <link rel="stylesheet" href="/static/styles.css" />
-</head>
-<body>
-  <header class="topbar">
-    <div class="brand-group">
-      <div class="brand-title">UI-Audit</div>
-      <div class="brand-sub">视觉缺陷初筛工作台</div>
-      <span id="engineBadge" class="badge badge-neutral" aria-live="polite">检测引擎状态中…</span>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>UI-Audit · 视觉巡检工作台</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="stylesheet" href="/static/glass.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="top">
+        <div class="brand">
+          <span class="emblem" data-icon="logo"></span>
+          <h1>UI-Audit</h1>
+          <span class="sep"></span><span id="engineBadge" class="flag">连接中</span>
+        </div>
+        <nav id="modes" class="mode" aria-label="工作台布局">
+          <button data-mode="D" data-icon="columns" aria-pressed="true">常规</button>
+          <button data-mode="F" data-icon="expand" aria-pressed="false">沉浸</button>
+          <button data-mode="G" data-icon="grid" aria-pressed="false">批量</button>
+        </nav>
+        <div class="tools">
+          <button id="gallery" data-icon="library" aria-label="案例库" title="案例库">案例库</button>
+          <button
+            class="glassbtn"
+            id="outBtn"
+            data-icon="exportFile"
+            aria-label="导出"
+            aria-haspopup="dialog"
+            title="导出"
+          >
+            导出
+          </button>
+          <button
+            class="glassbtn"
+            id="new"
+            data-icon="plus"
+            aria-label="新建巡检"
+            aria-haspopup="dialog"
+            title="新建巡检"
+          >
+            新建巡检
+          </button>
+        </div>
+      </header>
+      <div id="mockBanner" class="notice" hidden>
+        截图巡检使用模拟结果，仅供演示。网页压力测试和版本对比可直接实测。
+      </div>
+      <section id="statusCard" class="notice" aria-live="polite" hidden>
+        <div class="grow"><b id="statusTitle"></b> <span id="statusDetail"></span></div>
+        <button id="scope" class="glassbtn" hidden title="取消复核筛选"></button
+        ><label id="ruleLabel"><input type="checkbox" id="ruleLeftGroup" /> 检查主按钮左对齐</label>
+        <button class="primary" id="runAuditBtn" data-icon="logo">开始巡检</button>
+        <button id="cancelAuditBtn" class="glassbtn">取消</button>
+        <button id="retryAuditBtn" class="glassbtn">重试</button
+        ><button id="dismissError" hidden>返回当前任务</button>
+      </section>
+      <section id="emptyState" class="pane board">
+        <div class="welcome">
+          <div class="artwork" aria-hidden="true">
+            <div class="sheet back"></div>
+            <div class="sheet front"><i></i><i></i><b></b><i></i><i></i><em></em></div>
+            <div class="lens" data-icon="logo"></div>
+          </div>
+          <h2>拖入截图，检查界面</h2>
+          <p>支持单张或批量 PNG、JPEG，每张最大 10 MiB、1,200 万像素。</p>
+          <div class="flex start">
+            <button class="primary" id="chooseFileBtn" data-icon="plus">选择截图</button
+            ><button id="browse" class="glassbtn" data-icon="library">浏览案例库</button>
+          </div>
+        </div>
+        <div class="alternatives">
+          <button id="quickStress" class="glassbtn" data-icon="pc">
+            网页压力测试<span data-icon="next"></span></button
+          ><button id="quickDiff" class="glassbtn" data-icon="columns">
+            版本对比<span data-icon="next"></span>
+          </button>
+        </div>
+      </section>
+      <main id="main" hidden data-view="D">
+        <aside class="pages pane stack" aria-label="本次巡检的页面">
+          <div class="listhead">
+            <div class="flex">
+              <h2>巡检页面</h2>
+              <span class="count" id="pageCount"></span>
+            </div>
+            <button
+              id="fold"
+              class="round"
+              data-icon="panel"
+              title="收起页面列表"
+              aria-label="收起页面列表"
+            ></button>
+          </div>
+          <div class="list" id="filelist"></div>
+          <div class="totals">
+            <div>复核进度<span class="num" id="reviewed"></span></div>
+            <progress aria-label="复核进度" id="prog" value="0" max="1"></progress>
+          </div>
+          <div class="listfoot">
+            <button id="viewall" data-icon="filter">
+              筛选疑点<span class="grow"></span><span class="count" id="issueCount"></span>
+            </button>
+          </div>
+        </aside>
+        <section class="board pane" aria-label="截图画布">
+          <div class="titlebar">
+            <div class="flex title">
+              <button
+                id="folded"
+                class="round"
+                data-icon="panel"
+                title="展开页面列表"
+                aria-label="展开页面列表"
+              ></button
+              ><span id="device"></span>
+              <h2 id="imageMetaText"></h2>
+              <small id="size"></small>
+            </div>
+            <button class="glassbtn" id="switchpage" aria-haspopup="dialog"></button>
+            <span id="flashF" class="notice" hidden></span>
+            <div class="soft pill" role="group" aria-label="选择查看的图片">
+              <button id="original" aria-pressed="true">原图</button
+              ><button id="fixed" aria-pressed="false">修复参考</button
+              ><button id="pair" aria-pressed="false">并排对照</button>
+            </div>
+          </div>
+          <div class="canvases" id="canvases">
+            <div class="face">
+              <div class="caption" id="captionMark"></div>
+              <div
+                class="viewport"
+                id="stageViewport"
+                tabindex="0"
+                role="region"
+                aria-label="截图，放大后可用方向键平移"
+              >
+                <div class="spacer">
+                  <div class="art" id="imageStage">
+                    <img id="previewImg" alt="" />
+                    <div id="bboxOverlay"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="face compare">
+              <div class="caption" id="counterTitle">修复参考</div>
+              <div
+                class="viewport"
+                id="secondView"
+                tabindex="0"
+                role="region"
+                aria-label="修复参考，滚动时同步移动原图"
+              >
+                <div class="spacer"><div class="art" id="second"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="dock">
+            <div class="soft cluster" role="group" aria-label="画布工具">
+              <button class="round" id="zoomOutBtn" data-icon="minus" aria-label="缩小" title="缩小"></button>
+              <button class="scale" id="zoomReadout" title="原始尺寸 100%" aria-label="原始尺寸 100%">
+                适应
+              </button>
+              <button class="round" id="zoomInBtn" data-icon="plus" aria-label="放大" title="放大"></button>
+              <span class="sep"></span>
+              <button
+                class="round"
+                id="resetViewBtn"
+                data-icon="fit"
+                title="适应画布"
+                aria-label="适应画布"
+              ></button>
+              <button
+                class="round"
+                id="toggleOverlayBtn"
+                aria-label="显示标注"
+                aria-pressed="true"
+                title="显示标注"
+              ></button>
+            </div>
+            <div class="soft flex focusline">
+              <button
+                id="undoF"
+                class="round"
+                aria-label="撤销上一次复核"
+                title="撤销上一次复核"
+                data-icon="undo"
+              ></button
+              ><span class="idx active" id="now"></span><b id="current"></b>
+              <div class="stepper">
+                <button class="round" id="prevF" data-icon="prev" title="上一处" aria-label="上一处"></button
+                ><small id="which"></small
+                ><button
+                  class="round"
+                  id="nextF"
+                  data-icon="next"
+                  title="下一处"
+                  aria-label="下一处"
+                ></button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <aside class="pane review stack" aria-label="疑点详情">
+          <div class="listhead">
+            <div class="flex">
+              <h2 id="reviewTitle">巡检疑点</h2>
+              <span class="count" id="numDefects"></span>
+            </div>
+            <span class="minor" id="source"></span>
+          </div>
+          <div class="scroll">
+            <div id="resultNote"></div>
+            <div id="issues"></div>
+            <section class="details" id="details"></section>
+            <div id="referenceSection" hidden>
+              <button class="glassbtn" id="toggleReferenceBtn" data-icon="doc">对照标框与参考修复</button>
+            </div>
+          </div>
+          <div class="infoRow" id="actionRail">
+            <div id="flashD" class="notice" hidden></div>
+            <div class="foot">
+              <div class="pager">
+                <button data-icon="prev" id="prev" class="round" aria-label="上一处"></button
+                ><span id="position" class="num"></span
+                ><button class="round" aria-label="下一处，保留当前判断" id="next" data-icon="next"></button>
+              </div>
+              <button id="undo" data-icon="undo" title="撤销上一次复核">撤销</button>
+            </div>
+            <div
+              class="verdict"
+              role="group"
+              id="verdict"
+              aria-label="复核当前疑点，判断后跳到下一处未复核疑点"
+            >
+              <button id="reject" data-icon="x" title="页面没有此问题，记为误报">误报</button>
+              <button id="offset" data-icon="offset" title="问题存在，标记为待校框">框偏移</button>
+              <button id="approve" data-icon="tick" class="primary" title="问题存在，标框也正确">
+                确认问题
+              </button>
+            </div>
+          </div>
+        </aside>
+        <section class="batch" aria-label="批量巡检">
+          <div class="boardhead">
+            <div class="flex">
+              <h2>巡检总览</h2>
+              <span class="sep"></span><span id="count"></span>
+            </div>
+            <select id="filter" aria-label="筛选疑点类型">
+              <option value="all">全部疑点类型</option>
+            </select>
+          </div>
+          <div class="wall" id="wall"></div>
+          <div id="noMatch" hidden>没有符合条件的页面，请调整筛选类型。</div>
+          <div class="task pane" id="task" hidden>
+            <div class="flex"><b id="selected"></b><span id="types" class="minor"></span></div>
+            <div class="flex">
+              <button id="review" class="primary">打开复核<span data-icon="next"></span></button
+              ><button id="clear" data-icon="x" class="round" aria-label="取消选择" title="取消选择"></button>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
 
-    <div class="controls-group">
-      <div class="segmented" role="group" aria-label="目标平台">
-        <button id="platformWebBtn" type="button" class="seg-btn is-active" data-platform="web" aria-pressed="true">网页 Web</button>
-        <button id="platformAppBtn" type="button" class="seg-btn" data-platform="app" aria-pressed="false">原生 App</button>
+    <input type="file" hidden accept="image/png,image/jpeg" multiple id="fileInput" />
+    <div id="dropTarget" hidden>松开以载入截图</div>
+    <dialog id="library" aria-labelledby="libname">
+      <div class="flex spread">
+        <h2 id="libname">案例库</h2>
+        <button class="round glassbtn" data-icon="x" data-close aria-label="关闭"></button>
       </div>
-
-      <label class="rule-toggle" for="ruleLeftGroup">
-        <input id="ruleLeftGroup" type="checkbox" />
-        <span>主按钮应与标题、正文左对齐（left_group）</span>
-      </label>
-    </div>
-  </header>
-
-  <div id="mockBanner" class="mock-banner" hidden role="status">
-    <strong>模拟数据模式（MOCK）</strong>：当前展示为开发联调模拟检测框与建议，不代表真实模型实测精度，导出结果均带有模拟标记。
-  </div>
-
-  <main class="workbench">
-    <section class="workspace-pane" aria-label="截图画布工作区">
-      <div id="stageToolbar" class="stage-toolbar">
-        <div class="toolbar-left">
-          <input id="fileInput" type="file" accept="image/png,image/jpeg" hidden />
-          <button id="chooseFileBtn" type="button" class="btn btn-secondary">选择截图</button>
-          <span id="imageMetaText" class="meta-text">未加载截图</span>
-        </div>
-
-        <div class="toolbar-right">
-          <button id="zoomOutBtn" type="button" class="btn btn-icon" title="缩小" aria-label="缩小视图" disabled>−</button>
-          <span id="zoomReadout" class="zoom-readout">100%</span>
-          <button id="zoomInBtn" type="button" class="btn btn-icon" title="放大" aria-label="放大视图" disabled>+</button>
-          <button id="resetViewBtn" type="button" class="btn btn-ghost" disabled>还原全图</button>
-          <button id="toggleOverlayBtn" type="button" class="btn btn-ghost" aria-pressed="true" disabled>隐藏标注</button>
-          <button id="exportJsonBtn" type="button" class="btn btn-ghost" disabled>导出 JSON</button>
-          <button id="exportPngBtn" type="button" class="btn btn-ghost" disabled>导出标框 PNG</button>
-        </div>
+      <p id="libnote">勾选要体验的页面，再载入工作台。开始巡检前可以先查看原图。</p>
+      <div class="flex libtools">
+        <input type="search" id="search" placeholder="搜索页面或缺陷类型" aria-label="搜索案例" /><button
+          id="selectAll"
+        >
+          全选
+        </button>
       </div>
-
-      <div id="stageViewport" class="stage-viewport" tabindex="0" aria-label="截图预览与拖拽区域">
-        <div id="emptyState" class="empty-state">
-          <div class="empty-card">
-            <h2>拖入或上传 UI 截图开始巡检</h2>
-            <p>支持静态 PNG / JPEG（最大 10 MiB、1,200 万像素）。自动统一 EXIF 方向并将透明底合成为白底。OpenRouter 模式下，截图会发送至所选模型服务。</p>
-            <div class="empty-actions">
-              <button id="emptyUploadBtn" type="button" class="btn btn-primary">上传本地截图</button>
-            </div>
-            <div class="empty-cases-block">
-              <div class="empty-cases-title">或试用内置受控网页样例（已通过零像素差参考修复验证）：</div>
-              <div id="emptyCasesList" class="empty-cases-list"></div>
-            </div>
-          </div>
-        </div>
-
-        <div id="imageStage" class="image-stage" hidden>
-          <div id="stageTransform" class="stage-transform">
-            <div id="overlayFrame" class="image-overlay-frame">
-              <img id="previewImg" alt="待检 UI 截图" decoding="async" />
-              <svg id="bboxOverlay" class="bbox-overlay" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-label="缺陷边界框图层"></svg>
-            </div>
-          </div>
-        </div>
+      <div class="librarygrid" id="choices"></div>
+      <div id="libfoot" class="flex spread">
+        <span id="libdesc" class="minor"></span><button class="primary" id="openCase">载入工作台</button>
       </div>
-    </section>
-
-    <aside class="inspector-pane" aria-label="缺陷检查清单与修复参考">
-      <section class="cases-strip" aria-label="内置样例快速切换">
-        <div class="strip-header">
-          <span class="strip-title">内置网页样例</span>
-          <span class="strip-hint">点击后走真实巡检请求</span>
-        </div>
-        <div id="caseStripList" class="case-strip-list"></div>
-      </section>
-
-      <section id="statusCard" class="status-card is-idle" aria-live="polite">
-        <div class="status-top">
-          <div class="status-heading">
-            <span id="statusDot" class="status-dot" aria-hidden="true"></span>
-            <h2 id="statusTitle">未开始</h2>
-          </div>
-          <div class="status-actions">
-            <button id="runAuditBtn" type="button" class="btn btn-primary" disabled>开始巡检</button>
-            <button id="cancelAuditBtn" type="button" class="btn btn-danger" hidden>取消</button>
-            <button id="retryAuditBtn" type="button" class="btn btn-secondary" hidden>重试</button>
-          </div>
-        </div>
-        <p id="statusDetail" class="status-detail">请上传 PNG/JPEG 截图，或点击上方内置样例。</p>
-      </section>
-
-      <div id="appBoundaryNote" class="boundary-note" hidden>
-        当前为 <strong>原生 App 模式</strong>：仅提供视觉截图初筛与布局建议，不生成候选 CSS 声明。
+    </dialog>
+    <dialog id="creation" aria-labelledby="createTitle">
+      <div class="flex spread">
+        <h2 id="createTitle">新建巡检</h2>
+        <button class="round glassbtn" data-icon="x" data-close aria-label="关闭"></button>
       </div>
-
-      <section class="results-section" aria-label="缺陷疑点列表">
-        <div id="defectList" class="defect-list"></div>
-      </section>
-
-      <section id="referenceSection" class="reference-section" hidden aria-label="内置样例参考修复对照">
-        <div class="reference-trigger-row">
-          <button id="toggleReferenceBtn" type="button" class="btn btn-secondary" aria-expanded="false">查看参考修复</button>
-          <span class="reference-subhint">独立于模型预测的受控网页对照</span>
+      <div class="picker" id="taskTypes">
+        <button data-icon="phone" aria-pressed="true">
+          <span class="grow"><b>截图巡检</b><small>导入一张或多张截图，逐页检查疑点。</small></span
+          ><span class="chosen" data-icon="tick"></span>
+        </button>
+        <button data-icon="pc" aria-pressed="false">
+          <span class="grow"><b>网页压力测试</b><small>检查同一网页在不同宽度和字号下的布局。</small></span
+          ><span class="chosen" data-icon="tick"></span>
+        </button>
+        <button data-icon="columns" aria-pressed="false">
+          <span class="grow"><b>版本对比</b><small>对照改版前后的页面，定位内容变化。</small></span
+          ><span class="chosen" data-icon="tick"></span>
+        </button>
+      </div>
+      <div id="imageOptions" class="flex">
+        <button class="glassbtn" id="fromLib" data-icon="library">案例库</button
+        ><button class="primary" id="fromFile" data-icon="plus">选择截图</button>
+      </div>
+      <form id="stressForm" hidden>
+        <label
+          >网页地址<input
+            type="text"
+            id="address"
+            required
+            value="demo:checkout"
+            maxlength="2048"
+            placeholder="https://…"
+        /></label>
+        <small>保留 demo:checkout 可离线体验。公开网址仅检查静态首屏，不执行站点脚本。</small>
+        <fieldset>
+          <legend>视口宽度（px）</legend>
+          <label><input type="checkbox" name="width" value="320" />320</label
+          ><label><input type="checkbox" name="width" value="390" checked />390</label
+          ><label><input type="checkbox" name="width" value="768" checked />768</label
+          ><label><input type="checkbox" name="width" value="1280" checked />1280</label>
+        </fieldset>
+        <label
+          >字号倍率
+          <select id="fontScale">
+            <option value="1">100%</option>
+            <option value="1.25">125%</option>
+            <option value="1.5">150%</option>
+            <option value="2">200%</option>
+          </select></label
+        >
+        <button class="primary" type="submit">开始压力测试</button>
+      </form>
+      <form id="compareForm" hidden>
+        <label>基准图<input id="baseline" type="file" accept="image/png,image/jpeg" required /></label>
+        <label>新版图<input id="currentFile" type="file" accept="image/png,image/jpeg" required /></label>
+        <label
+          >忽略细微色差
+          <select id="threshold">
+            <option value="0">逐像素完全匹配</option>
+            <option value="12" selected>标准 · 12</option>
+            <option value="32">宽松 · 32</option>
+          </select></label
+        >
+        <p>请使用相同尺寸的截图。任一颜色通道的差值超过阈值即记为变化。</p>
+        <button class="primary" type="submit">开始对比</button>
+      </form>
+      <p id="createError" role="alert"></p>
+    </dialog>
+    <dialog id="referenceDrawer" aria-labelledby="refTitle">
+      <div class="flex spread">
+        <h2 id="refTitle">参考修复</h2>
+        <button data-close class="round glassbtn" data-icon="x" aria-label="关闭"></button>
+      </div>
+      <p id="referenceNote"></p>
+      <div class="refs" id="refImages"></div>
+      <h3 class="compareTitle">标框对照</h3>
+      <p id="refMatches"></p>
+      <p id="refMetrics"></p>
+      <pre id="referenceCssCode"></pre>
+      <strong id="modelReplayLabel"></strong>
+      <p id="modelReplayDetail"></p>
+    </dialog>
+    <dialog id="out" aria-labelledby="outTitle">
+      <div class="flex spread">
+        <h2 id="outTitle">导出结果</h2>
+        <button data-close class="round glassbtn" data-icon="x" aria-label="关闭"></button>
+      </div>
+      <p id="totalLabel"></p>
+      <div class="notice" id="counts"></div>
+      <div class="picker">
+        <button id="reviewJson" data-icon="doc">
+          <span class="grow"
+            ><b>全部复核记录 · JSON</b><small>包含每页的原始结果、人工判断和校正坐标。</small></span
+          >
+        </button>
+        <button id="exportJsonBtn" data-icon="doc">
+          <span class="grow"><b>当前页原始结果 · JSON</b><small>保留引擎输出，便于复现与评测。</small></span>
+        </button>
+        <button id="exportPngBtn" data-icon="library">
+          <span class="grow"
+            ><b>当前页标注截图 · PNG</b><small>按原图尺寸导出，标记误报、待校框与校正记录。</small></span
+          >
+        </button>
+      </div>
+    </dialog>
+    <dialog id="correct" aria-labelledby="correctTitle">
+      <div class="flex spread">
+        <h2 id="correctTitle">校正标框</h2>
+        <button data-close class="round glassbtn" data-icon="x" aria-label="关闭"></button>
+      </div>
+      <p>拖动绘制新框，或调整原图像素坐标。保存后仅修改复核记录，原始结果会保留。</p>
+      <div id="drawArea"><img id="drawImg" draggable="false" alt="待校正截图" /><i id="drawBox"></i></div>
+      <form id="correctForm">
+        <div class="flex coords">
+          <label>x1<input type="number" min="0" required id="x1" /></label
+          ><label>y1<input type="number" min="0" required id="y1" /></label
+          ><label>x2<input type="number" min="0" required id="x2" /></label
+          ><label>y2<input type="number" min="0" required id="y2" /></label>
         </div>
-
-        <div id="referenceDrawer" class="reference-drawer" hidden>
-          <div class="reference-badge">由数据生成器应用已知补丁后复测（非模型修复结果）</div>
-          <div id="referenceMissedWarn" class="missed-warning" hidden>
-            漏检提示：当前推理未发现目标缺陷，以下仅展示数据生成器存档的已知参考修复。
-          </div>
-          <p id="referenceNote" class="reference-note"></p>
-
-          <div class="reference-grid">
-            <figure class="ref-figure">
-              <figcaption>故障输入图</figcaption>
-              <img id="refFaultImg" alt="参考样例故障输入图" />
-            </figure>
-            <figure class="ref-figure">
-              <figcaption>正常基准图</figcaption>
-              <img id="refNormalImg" alt="参考样例正常基准图" />
-            </figure>
-            <figure class="ref-figure">
-              <figcaption>参考补丁修复图</figcaption>
-              <img id="refFixedImg" alt="参考样例应用参考补丁后的修复图" />
-            </figure>
-          </div>
-
-          <div class="ref-css-block">
-            <div class="ref-css-label">A 存档参考 CSS 补丁（仅作数据生成对照）</div>
-            <pre class="ref-css-pre"><code id="referenceCssCode"></code></pre>
-          </div>
-
-          <div id="modelReplaySlot" class="model-replay-slot">
-            <div id="modelReplayLabel" class="model-replay-label">模型候选离线回放：未验证</div>
-            <div id="modelReplayDetail" class="model-replay-detail"></div>
-          </div>
+        <div class="flex spread">
+          <button type="button" id="resetBox">还原原框</button><button class="primary">保存校正</button>
         </div>
-      </section>
-    </aside>
-  </main>
-
-  <script src="/static/app.js"></script>
-</body>
+        <small id="invalidBox" role="alert"></small>
+      </form>
+    </dialog>
+    <div class="sr" id="status" role="status"></div>
+    <script type="module" src="/static/app.js"></script>
+    <script type="module" src="/static/glass.js"></script>
+  </body>
 </html>

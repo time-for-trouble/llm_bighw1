@@ -232,6 +232,7 @@ def test_full_ui_workflows_exports_reference_replay_and_error_recovery(
             assert page.locator(".copy-feedback").first.inner_text() != ""
 
             # Export JSON and full-resolution PNG
+            page.locator("#outBtn").click()
             with page.expect_download() as dl_json:
                 page.locator("#exportJsonBtn").click()
             json_path = tmp_path / "exported.json"
@@ -240,6 +241,7 @@ def test_full_ui_workflows_exports_reference_replay_and_error_recovery(
             assert exported_data["engine"] == "mock"
             assert exported_data["width"] == 1000 and exported_data["height"] == 600
 
+            page.locator("#outBtn").click()
             with page.expect_download() as dl_png:
                 page.locator("#exportPngBtn").click()
             png_path = tmp_path / "exported.png"
@@ -247,16 +249,12 @@ def test_full_ui_workflows_exports_reference_replay_and_error_recovery(
             with Image.open(png_path) as exported_img:
                 assert exported_img.size == (1000, 600)
 
-            # Switch to App mode -> clears old results, hides reference & CSS hint
-            page.locator("#platformAppBtn").click()
-            assert page.locator("#exportJsonBtn").is_disabled()
-            assert page.locator("#appBoundaryNote").is_visible()
-            page.locator("#runAuditBtn").click()
-            page.wait_for_function("() => document.getElementById('statusCard').className.includes('is-defects')")
-            assert page.locator(".css-hint-box").count() == 0
-
-            # Switch back to Web & test normal image -> empty state + scope reminder
-            page.locator("#platformWebBtn").click()
+            # Unified screenshot workflow keeps API compatibility without platform tabs.
+            assert page.locator("#platformAppBtn, #platformWebBtn").count() == 0
+            page.locator("#offset").click()
+            assert page.locator("#reviewed").inner_text() == "1 / 1"
+            page.locator("#undo").click()
+            assert page.locator("#reviewed").inner_text() == "0 / 1"
             _upload_and_audit(page, FIXTURES_DIR / "normal_clean.png")
             assert "本次未发现目标缺陷" in page.locator("#statusTitle").inner_text()
             assert "截图无法测出键盘焦点" in page.locator("#statusDetail").inner_text()
@@ -268,9 +266,15 @@ def test_full_ui_workflows_exports_reference_replay_and_error_recovery(
             page.wait_for_function("() => document.getElementById('statusCard').className.includes('is-error')")
             assert "is-error" in (page.locator("#statusCard").get_attribute("class") or "")
 
-            # Click built-in demo case -> runs audit first, reference hidden until clicked
-            first_case = page.locator("#caseStripList .case-chip").first
-            first_case.click()
+            requests = []
+            page.on("request", lambda r: requests.append(r.url))
+            page.locator("#gallery").click()
+            page.locator(".case-chip").first.click()
+            assert not any(url.endswith("/audit") for url in requests)
+            page.locator("#openCase").click()
+            assert page.locator("#previewImg").is_visible()
+            assert not any(url.endswith("/audit") for url in requests)
+            page.locator("#runAuditBtn").click()
             page.wait_for_function(
                 "() => document.getElementById('statusCard').className.includes('is-defects') && !document.getElementById('referenceSection').hidden"
             )
@@ -278,6 +282,7 @@ def test_full_ui_workflows_exports_reference_replay_and_error_recovery(
             assert page.locator("#imageStage").is_visible()
             assert page.locator("#referenceDrawer").is_hidden()
 
+            assert not any("/reference?" in url for url in requests)
             page.locator("#toggleReferenceBtn").click()
             page.locator("#referenceDrawer").wait_for(state="visible")
             assert "由数据生成器应用已知补丁后复测" in page.locator("#referenceDrawer").inner_text()

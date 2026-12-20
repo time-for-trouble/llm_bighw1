@@ -9,6 +9,7 @@ from typing import Any
 
 from PIL import Image
 
+from app.cases import CaseRegistry, read_evidence
 from contracts.validator import sort_defects
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -59,15 +60,13 @@ class MockAuditEngine:
             if digest:
                 self._hash_map[digest] = tag
 
-        if cases_dir is not None and cases_dir.is_dir():
-            for case_id in (
-                "case-checkout-mobile",
-                "case-notice-desktop-align",
-                "case-membership-mobile-overlap",
-            ):
-                digest = _file_rgb_digest(cases_dir / case_id / "input.png")
-                if digest:
-                    self._hash_map[digest] = f"case:{case_id}"
+        self._cases: dict[str, list[dict[str, Any]]] = {}
+        registry = CaseRegistry(cases_dir)
+        for case in registry.list_cases():
+            path = registry.get_asset_path(case["id"], "image")
+            evidence = read_evidence(path, case["id"])
+            if evidence and (digest := _file_rgb_digest(path)):
+                self._cases[digest] = evidence["referenceTarget"]["defects"]
 
     def predict(self, image: Image.Image, rule: str = "none") -> dict[str, Any]:
         """Generate deterministic Contract v1 defects for fixtures, demo inputs, or arbitrary sizes."""
@@ -75,7 +74,15 @@ class MockAuditEngine:
             time.sleep(self.delay_ms / 1000.0)
 
         w, h = image.size
-        tag = self._hash_map.get(_rgb_digest(image))
+        digest = _rgb_digest(image)
+        if digest in self._cases:
+            # Copy each response so platform-specific CSS stripping cannot affect future calls.
+            return {"defects": sort_defects([
+                {**d, "bbox": list(d["bbox"]), "explanation": "【模拟结果】" + d["explanation"]}
+                for d in self._cases[digest]
+                if rule == "left_group" or d["type"] != "element_misalignment"
+            ])}
+        tag = self._hash_map.get(digest)
 
         if tag == "fixture:normal_clean":
             return {"defects": []}
@@ -167,66 +174,6 @@ class MockAuditEngine:
                     "explanation": "提示说明与浅色背景接近，视觉对比偏弱。",
                     "repair_advice": "提高文字前景色深浅反差并复测可读性。",
                     "css_hint": None,
-                },
-            ]
-            return {"defects": sort_defects(defects)}
-
-        if tag == "case:case-checkout-mobile":
-            defects = [
-                {
-                    "type": "text_clipping",
-                    "bbox": _clamp_box(27, 405, 124, 442, w, h),
-                    "explanation": "【模拟结果】结算按钮文字右侧疑似截断，按钮宽度不足。",
-                    "repair_advice": "尝试放宽按钮宽度并允许窄屏换行。",
-                    "css_hint": "width: auto; white-space: normal;",
-                },
-                {
-                    "type": "low_contrast",
-                    "bbox": _clamp_box(27, 473, 357, 515, w, h),
-                    "explanation": "【模拟结果】优惠说明文字与浅色底面接近，可能影响辨认。",
-                    "repair_advice": "加深文本颜色并核对界面可读性。",
-                    "css_hint": "color: #334155;",
-                },
-            ]
-            return {"defects": sort_defects(defects)}
-
-        if tag == "case:case-notice-desktop-align":
-            defects = [
-                {
-                    "type": "image_distortion",
-                    "bbox": _clamp_box(437, 173, 616, 339, w, h),
-                    "explanation": "【模拟结果】配图疑似存在非等比拉伸变形，几何比例失真。",
-                    "repair_advice": "保持固有纵横比或改用等比裁剪。",
-                    "css_hint": "object-fit: cover; height: auto;",
-                }
-            ]
-            if rule == "left_group":
-                defects.append(
-                    {
-                        "type": "element_misalignment",
-                        "bbox": _clamp_box(846, 370, 951, 411, w, h),
-                        "explanation": "【模拟结果】主按钮未与同组标题及正文左对齐。",
-                        "repair_advice": "取消按钮左侧多余偏移，对齐左侧内容边线。",
-                        "css_hint": "margin-left: 0;",
-                    }
-                )
-            return {"defects": sort_defects(defects)}
-
-        if tag == "case:case-membership-mobile-overlap":
-            defects = [
-                {
-                    "type": "text_overlap",
-                    "bbox": _clamp_box(27, 130, 248, 143, w, h),
-                    "explanation": "【模拟结果】标题与正文首行疑似发生纵向重叠。",
-                    "repair_advice": "移除异常负边距或位移并保留合适行高。",
-                    "css_hint": "margin-top: 10px; position: static;",
-                },
-                {
-                    "type": "text_clipping",
-                    "bbox": _clamp_box(27, 228, 117, 265, w, h),
-                    "explanation": "【模拟结果】确认按钮文案在右侧边缘出现截断。",
-                    "repair_advice": "放宽按钮容器宽度并允许文本完整展示。",
-                    "css_hint": "width: auto; white-space: normal;",
                 },
             ]
             return {"defects": sort_defects(defects)}

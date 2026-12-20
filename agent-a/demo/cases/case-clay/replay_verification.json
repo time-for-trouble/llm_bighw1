@@ -1,0 +1,47 @@
+{
+  "id": "case-clay",
+  "note": "Verified reference CSS replay on a faulted page, not a model prediction.",
+  "familyId": "gallery-clay",
+  "inputSha256": "f32dcaf145bf1be70fa9d65bea7538ca8bd75043901be50d2b705eaf8acec325",
+  "browserVersion": "159.0.8154.110",
+  "rule": "none",
+  "width": 375,
+  "height": 812,
+  "bugDiffPixels": 8545,
+  "recoveryDiffPixels": 0,
+  "referenceTarget": {
+    "defects": [
+      {
+        "type": "text_overlap",
+        "bbox": [
+          20,
+          321,
+          181,
+          335
+        ],
+        "explanation": "两段相邻文字发生行间遮挡，导致局部内容难以完整阅读。",
+        "repair_advice": "移除异常的向上位移或负边距，并保持合理行高。",
+        "css_hint": "margin-top: 12px; line-height: 1.5;"
+      }
+    ]
+  },
+  "measurements": {
+    "text_overlap": {
+      "detected": true,
+      "bbox": [
+        20,
+        321,
+        181,
+        335
+      ],
+      "metrics": {
+        "intersectionWidth": 161,
+        "intersectionHeight": 12.64,
+        "intersectionArea": 2035.14,
+        "intersectingLinePairs": 1,
+        "inkPixelsA": 667,
+        "inkPixelsB": 838
+      }
+    }
+  }
+}

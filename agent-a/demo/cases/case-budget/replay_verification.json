@@ -1,0 +1,78 @@
+{
+  "id": "case-budget",
+  "note": "Verified reference CSS replay on a faulted page, not a model prediction.",
+  "familyId": "gallery-budget",
+  "inputSha256": "5cf30180e8bbb3dd31dec120a5aa94edd1145c4ddb8deb464442663d31d994b5",
+  "browserVersion": "159.0.8154.110",
+  "rule": "none",
+  "width": 1200,
+  "height": 760,
+  "bugDiffPixels": 16810,
+  "recoveryDiffPixels": 0,
+  "referenceTarget": {
+    "defects": [
+      {
+        "type": "image_distortion",
+        "bbox": [
+          235,
+          249,
+          366,
+          452
+        ],
+        "explanation": "画面中的配图被非等比缩放，几何元素明显变形。",
+        "repair_advice": "移除失衡的固定宽高约束，使图片保持原有纵横比渲染。",
+        "css_hint": "object-fit: cover; aspect-ratio: auto;"
+      },
+      {
+        "type": "low_contrast",
+        "bbox": [
+          98,
+          652,
+          503,
+          674
+        ],
+        "explanation": "说明文字颜色与背景过于接近，在当前界面中可能难以辨认。",
+        "repair_advice": "加深或拉大文字与底色的明暗差异，并复核可读性。",
+        "css_hint": null
+      }
+    ]
+  },
+  "measurements": {
+    "image_distortion": {
+      "detected": true,
+      "bbox": [
+        235,
+        249,
+        366,
+        452
+      ],
+      "metrics": {
+        "naturalWidth": 200,
+        "naturalHeight": 200,
+        "contentWidth": 130,
+        "contentHeight": 202,
+        "intrinsicRatio": 1,
+        "renderedRatio": 0.6436,
+        "distortionFactor": 1.5538,
+        "objectFit": "fill"
+      }
+    },
+    "low_contrast": {
+      "detected": true,
+      "bbox": [
+        98,
+        652,
+        503,
+        674
+      ],
+      "metrics": {
+        "wcagContrastRatio": 1.8706,
+        "wcagThreshold": 4.5,
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "fgColor": "rgb(182, 190, 204)",
+        "bgColor": "rgb(255, 255, 255)"
+      }
+    }
+  }
+}

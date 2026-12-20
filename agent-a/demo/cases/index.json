@@ -25,5 +25,113 @@
     "normal": "case-membership-mobile-overlap/normal.png",
     "fixed": "case-membership-mobile-overlap/fixed.png",
     "reference_css": "body [data-slot=\"overlap-body\"] { position: static; top: auto; }\nbody [data-slot=\"clip-btn\"] { width: auto; overflow: visible; white-space: nowrap; text-overflow: clip; }"
+  },
+  {
+    "id": "case-rail",
+    "title": "城际车票预订（文字截断 + 低对比度）",
+    "image": "case-rail/input.png",
+    "rule": "none",
+    "normal": "case-rail/normal.png",
+    "fixed": "case-rail/fixed.png",
+    "reference_css": "body [data-slot=\"clip-btn\"] { width: auto; overflow: visible; white-space: nowrap; text-overflow: clip; }\nbody [data-slot=\"contrast-text\"] { color: #485971; }"
+  },
+  {
+    "id": "case-budget",
+    "title": "工作室预算看板（图片拉伸 + 低对比度）",
+    "image": "case-budget/input.png",
+    "rule": "none",
+    "normal": "case-budget/normal.png",
+    "fixed": "case-budget/fixed.png",
+    "reference_css": "body [data-slot=\"distort-img\"] { width: 202px; height: 202px; object-fit: fill; }\nbody [data-slot=\"contrast-text\"] { color: #485971; }"
+  },
+  {
+    "id": "case-book",
+    "title": "电子书试读页（文字重叠 + 元素错位）",
+    "image": "case-book/input.png",
+    "rule": "left_group",
+    "normal": "case-book/normal.png",
+    "fixed": "case-book/fixed.png",
+    "reference_css": "body [data-slot=\"overlap-body\"] { position: static; top: auto; }\nbody [data-slot=\"align-btn\"] { margin-left: 0px; }"
+  },
+  {
+    "id": "case-walk",
+    "title": "每日步数汇总（图片拉伸）",
+    "image": "case-walk/input.png",
+    "rule": "none",
+    "normal": "case-walk/normal.png",
+    "fixed": "case-walk/fixed.png",
+    "reference_css": "body [data-slot=\"distort-img\"] { width: 226px; height: 226px; object-fit: fill; }"
+  },
+  {
+    "id": "case-workspace",
+    "title": "团队空间设置（文字截断 + 元素错位）",
+    "image": "case-workspace/input.png",
+    "rule": "left_group",
+    "normal": "case-workspace/normal.png",
+    "fixed": "case-workspace/fixed.png",
+    "reference_css": "body [data-slot=\"clip-btn\"] { width: auto; overflow: visible; white-space: nowrap; text-overflow: clip; }\nbody [data-slot=\"align-btn\"] { margin-left: 0px; }"
+  },
+  {
+    "id": "case-clay",
+    "title": "陶艺工作坊报名（文字重叠）",
+    "image": "case-clay/input.png",
+    "rule": "none",
+    "normal": "case-clay/normal.png",
+    "fixed": "case-clay/fixed.png",
+    "reference_css": "body [data-slot=\"overlap-body\"] { position: static; top: auto; }"
+  },
+  {
+    "id": "case-privacy",
+    "title": "账号隐私选项（低对比度）",
+    "image": "case-privacy/input.png",
+    "rule": "none",
+    "normal": "case-privacy/normal.png",
+    "fixed": "case-privacy/fixed.png",
+    "reference_css": "body [data-slot=\"contrast-text\"] { color: #485971; }"
+  },
+  {
+    "id": "case-hike",
+    "title": "徒步路线详情（元素错位）",
+    "image": "case-hike/input.png",
+    "rule": "left_group",
+    "normal": "case-hike/normal.png",
+    "fixed": "case-hike/fixed.png",
+    "reference_css": "body [data-slot=\"align-btn\"] { margin-left: 0px; }"
+  },
+  {
+    "id": "case-exhibition",
+    "title": "美术馆特展预约（文字截断）",
+    "image": "case-exhibition/input.png",
+    "rule": "none",
+    "normal": "case-exhibition/normal.png",
+    "fixed": "case-exhibition/fixed.png",
+    "reference_css": "body [data-slot=\"clip-btn\"] { width: auto; overflow: visible; white-space: nowrap; text-overflow: clip; }"
+  },
+  {
+    "id": "case-music",
+    "title": "音乐课程播放器（图片拉伸 + 文字截断）",
+    "image": "case-music/input.png",
+    "rule": "none",
+    "normal": "case-music/normal.png",
+    "fixed": "case-music/fixed.png",
+    "reference_css": "body [data-slot=\"distort-img\"] { width: 213px; height: 213px; object-fit: fill; }\nbody [data-slot=\"clip-btn\"] { width: auto; overflow: visible; white-space: nowrap; text-overflow: clip; }"
+  },
+  {
+    "id": "case-focus",
+    "title": "专注计时器（正常对照）",
+    "image": "case-focus/input.png",
+    "rule": "none",
+    "normal": "case-focus/input.png",
+    "fixed": "case-focus/input.png",
+    "reference_css": "/* 正常对照，无修复补丁 */"
+  },
+  {
+    "id": "case-invoice",
+    "title": "发票申请记录（正常对照）",
+    "image": "case-invoice/input.png",
+    "rule": "none",
+    "normal": "case-invoice/input.png",
+    "fixed": "case-invoice/input.png",
+    "reference_css": "/* 正常对照，无修复补丁 */"
   }
 ]

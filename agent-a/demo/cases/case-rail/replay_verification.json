@@ -1,0 +1,76 @@
+{
+  "id": "case-rail",
+  "note": "Verified reference CSS replay on a faulted page, not a model prediction.",
+  "familyId": "gallery-rail",
+  "inputSha256": "f09a56d7eef9501fc19368035877d06bdc4058e8669045d3e23c0a03d8dd9a70",
+  "browserVersion": "159.0.8154.110",
+  "rule": "none",
+  "width": 390,
+  "height": 844,
+  "bugDiffPixels": 6953,
+  "recoveryDiffPixels": 0,
+  "referenceTarget": {
+    "defects": [
+      {
+        "type": "low_contrast",
+        "bbox": [
+          40,
+          582,
+          340,
+          604
+        ],
+        "explanation": "该段正文与背景颜色相近，视觉辨识度偏低。",
+        "repair_advice": "调整文本前景色以增强明暗对比，避免弱光环境下阅读困难。",
+        "css_hint": null
+      },
+      {
+        "type": "text_clipping",
+        "bbox": [
+          238,
+          679,
+          350,
+          725
+        ],
+        "explanation": "按钮文字在右侧边缘被直接截断，可能影响用户理解操作含义。",
+        "repair_advice": "放宽按钮容器宽度并核对移动端换行显示效果。",
+        "css_hint": "width: auto; white-space: normal;"
+      }
+    ]
+  },
+  "measurements": {
+    "text_clipping": {
+      "detected": true,
+      "bbox": [
+        238,
+        679,
+        350,
+        725
+      ],
+      "metrics": {
+        "scrollWidth": 184,
+        "clientWidth": 112,
+        "scrollOverflow": 72,
+        "glyphExcessPx": 72,
+        "overflowX": "hidden",
+        "textOverflow": "clip"
+      }
+    },
+    "low_contrast": {
+      "detected": true,
+      "bbox": [
+        40,
+        582,
+        340,
+        604
+      ],
+      "metrics": {
+        "wcagContrastRatio": 1.8706,
+        "wcagThreshold": 4.5,
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "fgColor": "rgb(182, 190, 204)",
+        "bgColor": "rgb(255, 255, 255)"
+      }
+    }
+  }
+}

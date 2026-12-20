@@ -1,0 +1,73 @@
+{
+  "id": "case-book",
+  "note": "Verified reference CSS replay on a faulted page, not a model prediction.",
+  "familyId": "gallery-book",
+  "inputSha256": "ef00f9cf93df84ade5f710e48b011f8640e21dc235fb52c5b5e441cb7c36cc71",
+  "browserVersion": "159.0.8154.110",
+  "rule": "left_group",
+  "width": 820,
+  "height": 900,
+  "bugDiffPixels": 15498,
+  "recoveryDiffPixels": 0,
+  "referenceTarget": {
+    "defects": [
+      {
+        "type": "text_overlap",
+        "bbox": [
+          62,
+          534,
+          292,
+          548
+        ],
+        "explanation": "两段相邻文字发生行间遮挡，导致局部内容难以完整阅读。",
+        "repair_advice": "移除异常的向上位移或负边距，并保持合理行高。",
+        "css_hint": "margin-top: 12px; line-height: 1.5;"
+      },
+      {
+        "type": "element_misalignment",
+        "bbox": [
+          118,
+          755,
+          222,
+          802
+        ],
+        "explanation": "主按钮左边缘相对同组标题和正文明显右偏，违反左对齐规范。",
+        "repair_advice": "移除按钮多余的水平偏移，使其左边缘与同组文案保持一致。",
+        "css_hint": "margin-left: 0; transform: none;"
+      }
+    ]
+  },
+  "measurements": {
+    "text_overlap": {
+      "detected": true,
+      "bbox": [
+        62,
+        534,
+        292,
+        548
+      ],
+      "metrics": {
+        "intersectionWidth": 230,
+        "intersectionHeight": 12.64,
+        "intersectionArea": 2907.34,
+        "intersectingLinePairs": 1,
+        "inkPixelsA": 1117,
+        "inkPixelsB": 1233
+      }
+    },
+    "element_misalignment": {
+      "detected": true,
+      "bbox": [
+        118,
+        755,
+        222,
+        802
+      ],
+      "metrics": {
+        "referenceLeft": 90,
+        "buttonLeft": 118,
+        "deltaPx": 28
+      }
+    }
+  }
+}

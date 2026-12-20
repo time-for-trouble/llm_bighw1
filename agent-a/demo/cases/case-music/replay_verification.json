@@ -1,0 +1,78 @@
+{
+  "id": "case-music",
+  "note": "Verified reference CSS replay on a faulted page, not a model prediction.",
+  "familyId": "gallery-music",
+  "inputSha256": "fa3d52d8d375d2e795bf287b1cd86797cbbbe24303779f8e07a174b4efb96431",
+  "browserVersion": "159.0.8154.110",
+  "rule": "none",
+  "width": 412,
+  "height": 850,
+  "bugDiffPixels": 16866,
+  "recoveryDiffPixels": 0,
+  "referenceTarget": {
+    "defects": [
+      {
+        "type": "image_distortion",
+        "bbox": [
+          99,
+          161,
+          313,
+          310
+        ],
+        "explanation": "画面中的配图被非等比缩放，几何元素明显变形。",
+        "repair_advice": "移除失衡的固定宽高约束，使图片保持原有纵横比渲染。",
+        "css_hint": "object-fit: cover; aspect-ratio: auto;"
+      },
+      {
+        "type": "text_clipping",
+        "bbox": [
+          40,
+          710,
+          175,
+          756
+        ],
+        "explanation": "按钮右侧的文字被截断，可能是按钮固定宽度不足且禁止换行。",
+        "repair_advice": "按文案内容自适应按钮宽度，或在窄屏下允许正常换行。",
+        "css_hint": "width: auto; white-space: normal; overflow: visible;"
+      }
+    ]
+  },
+  "measurements": {
+    "image_distortion": {
+      "detected": true,
+      "bbox": [
+        99,
+        161,
+        313,
+        310
+      ],
+      "metrics": {
+        "naturalWidth": 200,
+        "naturalHeight": 200,
+        "contentWidth": 213,
+        "contentHeight": 148,
+        "intrinsicRatio": 1,
+        "renderedRatio": 1.4392,
+        "distortionFactor": 1.4392,
+        "objectFit": "fill"
+      }
+    },
+    "text_clipping": {
+      "detected": true,
+      "bbox": [
+        40,
+        710,
+        175,
+        756
+      ],
+      "metrics": {
+        "scrollWidth": 200,
+        "clientWidth": 135,
+        "scrollOverflow": 65,
+        "glyphExcessPx": 65,
+        "overflowX": "hidden",
+        "textOverflow": "clip"
+      }
+    }
+  }
+}

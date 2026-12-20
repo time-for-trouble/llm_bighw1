@@ -1,0 +1,47 @@
+{
+  "id": "case-exhibition",
+  "note": "Verified reference CSS replay on a faulted page, not a model prediction.",
+  "familyId": "gallery-exhibition",
+  "inputSha256": "84c000fa81b07838d7ea5600de3f32b2b14a3fdb311f59f99754f2884f38b0cc",
+  "browserVersion": "159.0.8154.110",
+  "rule": "none",
+  "width": 1366,
+  "height": 768,
+  "bugDiffPixels": 5760,
+  "recoveryDiffPixels": 0,
+  "referenceTarget": {
+    "defects": [
+      {
+        "type": "text_clipping",
+        "bbox": [
+          681,
+          562,
+          815,
+          622
+        ],
+        "explanation": "操作按钮内文案未能完整显示，末尾字符超出可视边界被裁切。",
+        "repair_advice": "取消过窄的固定宽度限制，并调整溢出裁剪策略。",
+        "css_hint": "width: auto; min-width: fit-content; overflow: visible;"
+      }
+    ]
+  },
+  "measurements": {
+    "text_clipping": {
+      "detected": true,
+      "bbox": [
+        681,
+        562,
+        815,
+        622
+      ],
+      "metrics": {
+        "scrollWidth": 230,
+        "clientWidth": 134,
+        "scrollOverflow": 96,
+        "glyphExcessPx": 96,
+        "overflowX": "hidden",
+        "textOverflow": "clip"
+      }
+    }
+  }
+}

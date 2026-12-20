@@ -264,7 +264,7 @@ function main() {
           if (!dRec.sameDimensions || dRec.diffPixels !== 0) {
             errors.push(`[demo:${item.id}] fixed.png does not match normal.png pixel-for-pixel (diff=${dRec.diffPixels})`);
           }
-          if (dBug.diffPixels === 0) {
+          if (dBug.diffPixels === 0 && !(item.image === item.normal && item.image === item.fixed)) {
             errors.push(`[demo:${item.id}] bug image is identical to normal.png`);
           }
         }

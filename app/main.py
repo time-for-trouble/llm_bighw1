@@ -13,9 +13,11 @@ from fastapi import FastAPI, File, Form, Query, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from PIL import Image
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.cases import CaseRegistry
+from app.compare import compare_images
 from app.config import AppConfig
 from app.engine import EngineManager
 from app.errors import (
@@ -26,6 +28,7 @@ from app.errors import (
     validation_error_handler,
 )
 from app.image_utils import load_and_normalize_image
+from app.stress import router as stress_router
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 logger = logging.getLogger("ui_audit.api")
@@ -48,6 +51,7 @@ def create_app(config: AppConfig | None = None, engine_override: Any = None) -> 
         yield
 
     application = FastAPI(title="UI-Audit", version=cfg.version, lifespan=lifespan)
+    application.include_router(stress_router)
     application.state.config = cfg
     application.state.engine_manager = manager
     application.state.case_registry = cases
@@ -78,20 +82,12 @@ def create_app(config: AppConfig | None = None, engine_override: Any = None) -> 
 
     @application.get("/api/v1/health")
     def get_health() -> dict[str, Any]:
-        return manager.health_snapshot()
+        provider = {"model.runtime": "openrouter", "model.local_runtime": "local"}.get(
+            cfg.model_module, cfg.model_provider
+        )
+        return {**manager.health_snapshot(), "provider": "mock" if cfg.engine_mode == "mock" else provider}
 
-    @application.post("/api/v1/audit")
-    def post_audit(
-        request: Request,
-        file: UploadFile = File(...),
-        platform: str = Form("web"),
-        rule: str = Form("none"),
-    ) -> dict[str, Any]:
-        if platform not in ("web", "app"):
-            raise AppError(422, "INVALID_PARAMETER", "platform 必须为 web 或 app。")
-        if rule not in ("none", "left_group"):
-            raise AppError(422, "INVALID_PARAMETER", "rule 必须为 none 或 left_group。")
-
+    def read_image(file: UploadFile) -> Image.Image:
         chunks: list[bytes] = []
         total = 0
         limit = cfg.max_upload_bytes
@@ -112,11 +108,36 @@ def create_app(config: AppConfig | None = None, engine_override: Any = None) -> 
             file.file.close()
 
         raw_bytes = b"".join(chunks)
-        rgb = load_and_normalize_image(
+        return load_and_normalize_image(
             raw_bytes,
             max_upload_bytes=cfg.max_upload_bytes,
             max_pixels=cfg.max_pixels,
         )
+
+    @application.post("/api/v1/compare")
+    def compare(
+        request: Request,
+        baseline: UploadFile = File(...),
+        current: UploadFile = File(...),
+        threshold: int = Form(12, ge=0, le=254),
+    ) -> dict[str, Any]:
+        with read_image(baseline) as before, read_image(current) as after:
+            request.state.audit_image_size = f"{after.width}x{after.height}"
+            return compare_images(before, after, threshold)
+
+    @application.post("/api/v1/audit")
+    def post_audit(
+        request: Request,
+        file: UploadFile = File(...),
+        platform: str = Form("web"),
+        rule: str = Form("none"),
+    ) -> dict[str, Any]:
+        if platform not in ("web", "app"):
+            raise AppError(422, "INVALID_PARAMETER", "platform 必须为 web 或 app。")
+        if rule not in ("none", "left_group"):
+            raise AppError(422, "INVALID_PARAMETER", "rule 必须为 none 或 left_group。")
+
+        rgb = read_image(file)
         request.state.audit_image_size = f"{rgb.width}x{rgb.height}"
         return manager.audit(rgb, platform=platform, rule=rule)
 

@@ -1,0 +1,49 @@
+{
+  "id": "case-walk",
+  "note": "Verified reference CSS replay on a faulted page, not a model prediction.",
+  "familyId": "gallery-walk",
+  "inputSha256": "d579a43c26baea9d78ff5e0ab22efabd2a2cab264b924273a50ed7ade4e1dfec",
+  "browserVersion": "159.0.8154.110",
+  "rule": "none",
+  "width": 393,
+  "height": 852,
+  "bugDiffPixels": 17460,
+  "recoveryDiffPixels": 0,
+  "referenceTarget": {
+    "defects": [
+      {
+        "type": "image_distortion",
+        "bbox": [
+          126,
+          154,
+          267,
+          381
+        ],
+        "explanation": "图片呈现明显的非等比拉伸变形，主体图形比例失真。",
+        "repair_advice": "按图片固有比例设置容器尺寸，或改用等比裁剪填充。",
+        "css_hint": "object-fit: cover; height: auto;"
+      }
+    ]
+  },
+  "measurements": {
+    "image_distortion": {
+      "detected": true,
+      "bbox": [
+        126,
+        154,
+        267,
+        381
+      ],
+      "metrics": {
+        "naturalWidth": 200,
+        "naturalHeight": 200,
+        "contentWidth": 140,
+        "contentHeight": 226,
+        "intrinsicRatio": 1,
+        "renderedRatio": 0.6195,
+        "distortionFactor": 1.6143,
+        "objectFit": "fill"
+      }
+    }
+  }
+}

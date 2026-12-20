@@ -1,0 +1,73 @@
+{
+  "id": "case-workspace",
+  "note": "Verified reference CSS replay on a faulted page, not a model prediction.",
+  "familyId": "gallery-workspace",
+  "inputSha256": "7e334a021d11538e6bdf1bbfa3b01ad83f34dc7cb38aa9115020c0f4a8432820",
+  "browserVersion": "159.0.8154.110",
+  "rule": "left_group",
+  "width": 1280,
+  "height": 800,
+  "bugDiffPixels": 10981,
+  "recoveryDiffPixels": 0,
+  "referenceTarget": {
+    "defects": [
+      {
+        "type": "text_clipping",
+        "bbox": [
+          1073,
+          184,
+          1186,
+          230
+        ],
+        "explanation": "操作按钮内文案未能完整显示，末尾字符超出可视边界被裁切。",
+        "repair_advice": "取消过窄的固定宽度限制，并调整溢出裁剪策略。",
+        "css_hint": "width: auto; min-width: fit-content; overflow: visible;"
+      },
+      {
+        "type": "element_misalignment",
+        "bbox": [
+          400,
+          685,
+          504,
+          732
+        ],
+        "explanation": "操作按钮未与同组标题及正文左对齐，视觉起始线出现偏移。",
+        "repair_advice": "将主按钮的左侧外边距和位移归零，与同组内容左边缘对齐。",
+        "css_hint": "margin-left: 0; align-self: flex-start;"
+      }
+    ]
+  },
+  "measurements": {
+    "text_clipping": {
+      "detected": true,
+      "bbox": [
+        1073,
+        184,
+        1186,
+        230
+      ],
+      "metrics": {
+        "scrollWidth": 200,
+        "clientWidth": 113,
+        "scrollOverflow": 87,
+        "glyphExcessPx": 87,
+        "overflowX": "hidden",
+        "textOverflow": "clip"
+      }
+    },
+    "element_misalignment": {
+      "detected": true,
+      "bbox": [
+        400,
+        685,
+        504,
+        732
+      ],
+      "metrics": {
+        "referenceLeft": 340,
+        "buttonLeft": 400,
+        "deltaPx": 60
+      }
+    }
+  }
+}

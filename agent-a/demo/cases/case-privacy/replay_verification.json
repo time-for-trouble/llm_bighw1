@@ -1,0 +1,47 @@
+{
+  "id": "case-privacy",
+  "note": "Verified reference CSS replay on a faulted page, not a model prediction.",
+  "familyId": "gallery-privacy",
+  "inputSha256": "3439bffdf1cef8257e281a3eaec948ec88caa836a5cf4e954753690afe28b596",
+  "browserVersion": "159.0.8154.110",
+  "rule": "none",
+  "width": 1180,
+  "height": 740,
+  "bugDiffPixels": 3910,
+  "recoveryDiffPixels": 0,
+  "referenceTarget": {
+    "defects": [
+      {
+        "type": "low_contrast",
+        "bbox": [
+          228,
+          547,
+          678,
+          569
+        ],
+        "explanation": "说明文字颜色与背景过于接近，在当前界面中可能难以辨认。",
+        "repair_advice": "加深或拉大文字与底色的明暗差异，并复核可读性。",
+        "css_hint": null
+      }
+    ]
+  },
+  "measurements": {
+    "low_contrast": {
+      "detected": true,
+      "bbox": [
+        228,
+        547,
+        678,
+        569
+      ],
+      "metrics": {
+        "wcagContrastRatio": 1.8706,
+        "wcagThreshold": 4.5,
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "fgColor": "rgb(182, 190, 204)",
+        "bgColor": "rgb(255, 255, 255)"
+      }
+    }
+  }
+}

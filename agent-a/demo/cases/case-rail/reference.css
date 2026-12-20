@@ -1,0 +1,2 @@
+body [data-slot="clip-btn"] { width: auto; overflow: visible; white-space: nowrap; text-overflow: clip; }
+body [data-slot="contrast-text"] { color: #485971; }

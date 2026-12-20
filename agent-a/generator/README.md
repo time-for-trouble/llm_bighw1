@@ -33,6 +33,8 @@ npm run verify -- --root ../data/v1
 - `src/hash.cjs`：SHA-256 与 64-bit dHash 感知哈希去重、跨集合模板泄漏检测
 - `src/schema.cjs`：三人共用接口 v1 严格校验（枚举、整数像素框、排序、禁用精确色比/选择器断言、文件名脱敏）
 - `scripts/generate.cjs`：先导集与正式 v1 数据集生成入口
-- `scripts/build-demo.cjs`：构建 `../demo/cases/index.json` 及双缺陷参考修复对照包
+- `src/demo-pages.cjs` 定义 12 个演示专用页面，与先导模板分开维护。
+- `scripts/build-demo.cjs` 构建 15 个演示样例，含正常对照。[复现与校验说明](../demo/README.md)
+- `test/gallery.test.cjs` 核对图库与正式 v1 三个分区的清单、模板家族及图片指纹。
 - `scripts/verify.cjs`：独立只读磁盘校验器（发现任何违规非零退出）
 - `test/generator.test.cjs`：20 项单元测试，覆盖全部核心边界与反例

@@ -1,0 +1,137 @@
+/* Local glass surfaces. See vendor/liquid-glass-NOTICES.txt for attribution. */
+svg.glass-defs {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+:where(.mode, .soft, .verdict, .glassbtn, .primary, .pane) {
+  position: relative;
+}
+
+/* Only the backdrop is bent. Never apply filter or transform to an image,
+   a measurement overlay, an inspector label or the canvas itself. */
+:is(.mode, .cluster, .focusline, .verdict, .tools .glassbtn) {
+  -webkit-backdrop-filter: saturate(145%) blur(5px);
+  backdrop-filter: saturate(145%) blur(5px) var(--glass-filter, );
+  background: linear-gradient(155deg, #ffffffa6, #f9fbff61 55%, #ffffff91);
+  border-color: #ffffffbd;
+  box-shadow:
+    inset 0 1px 2px #ffffffca, inset 0 -2px 4px #5362b52b,
+    0 1px 2px #313b7a12, 0 6px 14px #33408a1c;
+}
+
+/* Nordify's opposed caps and caustic mask, reduced to one edge layer.
+   The central cutout ensures that glints never wash over text or photos. */
+@supports (mask-composite: exclude) {
+  :is(.mode, .soft, .glassbtn, .primary, .verdict, .pane)::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    box-sizing: border-box;
+    padding: 1.4px;
+    pointer-events: none;
+    border-radius: inherit;
+    background:
+      radial-gradient(70% 120% at 78% 0%, white 0%, #ffffffb0 35%, #ffffff24 62%, transparent 85%),
+      radial-gradient(70% 120% at 22% 100%, white 0%, #ffffffa6 35%, #ffffff26 62%, transparent 85%),
+      linear-gradient(152deg, #ffffffac, #6472bf51 36%, #ffffff96 60%, #8377b86b);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+
+  .pane::after {
+    padding: 1.8px;
+    opacity: 0.88;
+  }
+
+  .primary::after {
+    inset: 0;
+    padding: 1px;
+    opacity: 0.64;
+  }
+}
+
+button.primary, .verdict button.primary {
+  background:
+    radial-gradient(ellipse 78% 40% at 72% 0%, #ffffff58, transparent),
+    linear-gradient(143deg, #364fd2 5%, #3043bb 60%, #4051cb);
+  border-color: #3649bd;
+  box-shadow:
+    inset 0 1px 3px #ffffff61, inset 0 -2px 4px #1b27715e,
+    0 2px 3px #323eb425, 0 5px 13px #2732a12b;
+}
+
+/* Move only the light pill under the active control. Its hit area, icon
+   and accessible focus indicator remain stationary. Keep one stacking
+   context for the whole group, so the lens passes behind every label. */
+:is(.mode, .pill) {
+  isolation: isolate;
+}
+
+:is(.mode, .pill) > button {
+  /* A press transform would trap the lens in a button stacking context. */
+  scale: none !important;
+}
+
+:is(.mode, .pill) > button[aria-pressed="true"] {
+  position: relative;
+  background: transparent;
+  box-shadow: none;
+  border-color: transparent;
+}
+
+:is(.mode, .pill) > button[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(158deg, white, #ffffffe0 65%, #ebf0ffda);
+  box-shadow: inset 0 0 0 1px #fff, 0 2px 4px #30448829, 0 5px 9px #5664aa12;
+}
+
+@keyframes lens-travel {
+  from { transform: translateX(var(--lens-offset)) scaleX(var(--lens-stretch)); }
+  to { transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.mode, .pill) > button.glass-travel[aria-pressed="true"]::before {
+    animation: lens-travel 400ms var(--glass-spring, ease-out);
+  }
+}
+
+@media (hover: hover) {
+  .glassbtn:enabled:hover, .verdict button:not(.primary):enabled:hover,
+  .cluster button:enabled:hover, .mode button[aria-pressed="false"]:hover {
+    background-color: #ffffff90;
+    box-shadow: inset 0 1px 3px white, 0 2px 6px #3b4b9714;
+  }
+}
+
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  body :is(.mode, .glassbtn, .soft, .verdict, .pane, dialog) {
+    background: #f9fbff !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  :is(.mode, .glassbtn, .soft, .verdict, .primary, .pane)::after,
+  :is(.mode, .pill) > button[aria-pressed="true"]::before {
+    content: none;
+  }
+  :is(.mode, .pill) > button[aria-pressed="true"] {
+    border-color: currentColor;
+    background-color: white;
+  }
+  body button.primary {
+    background: #27389e !important;
+    color: white;
+  }
+}

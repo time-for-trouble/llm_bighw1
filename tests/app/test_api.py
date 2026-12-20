@@ -385,7 +385,7 @@ def test_cases_and_reference_replay_isolation() -> None:
         r_list = client.get("/api/v1/cases")
         assert r_list.status_code == 200
         cases = r_list.json()["cases"]
-        assert len(cases) == 3
+        assert len(cases) >= 15
         for item in cases:
             assert set(item.keys()) == {"id", "title", "rule", "image_url"}
             assert "reference_css" not in item

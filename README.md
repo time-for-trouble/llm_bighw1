@@ -1,13 +1,19 @@
-# UI-Audit｜网页与 App 截图的视觉缺陷巡检助手
+# UI-Audit｜视觉巡检工作台
 
-UI-Audit 面向前端开发与测试人员，在上线前将单张 UI 截图转化为带原图像素边界框、中文现象解释、修复建议和（Web 模式下）候选 CSS 声明的可复查缺陷清单，同时通过独立模板家族验证 QLoRA 对小型视觉语言模型定位能力的真实收益。
+一次巡检可以检查网页或 App 截图、实测静态网页在不同视口下的表现，或比较两版同尺寸截图。三种任务各自显示结果来源，复核记录与引擎原始输出分开保存。
 
-> **当前仓库集成进度（诚实说明）**
-> - **A · 数据与验证（`agent-a/`）**：已完成 23 套 MIT 模板生成器、2,100 张 v1 划分清单（15/3/3 家族零泄漏）、12 张入库先导图与 **3 组已验证零像素差的双缺陷演示回放样例**。
-> - **B · 模型与评估（`model/`、`eval/`）**：已接入两组真实 OpenRouter 模型，完成 Qwen2.5-VL QLoRA 训练、数据预处理、本地复载与自动评测代码，以及 12 张先导图的真实 API 对照报告。正式 GPU 微调权重与独立测试集实测待训练。
-> - **C · 应用与交付（根目录 `contracts/`、`app/`、`tests/app/`、`scripts/release/`、`docs/`）**：已完成共享契约、FastAPI 单推理槽后端、原生 HTML/SVG 巡检前端、全链路自动化测试（含真实浏览器 ≤ 1 CSS px 校验）、压测与安全打包脚本。
+| 任务 | 如何试用 | 如何判断 |
+| --- | --- | --- |
+| 截图巡检 | 打开「案例库」，多选页面，载入并查看原图，再点「开始巡检」。也可以拖入、粘贴或选择本地文件 | 截图经 `/api/v1/audit` 逐张送入当前引擎。MOCK 仅用于演示。模型输出的 CSS 是需要复测的网页候选声明 |
+| 网页压力测试 | 保留 `demo:checkout` 或输入公开静态网页的最终地址，选择宽度和字号 | `/api/v1/stress` 使用 Chromium 测量首屏横向越界、文字裁切及部分纯色文字对比度。见[测量范围和限制](docs/stress.md) |
+| 版本对比 | 选择同尺寸的基准图和新版图，设置色差阈值 | `/api/v1/compare` 统计任一 RGB 通道差值大于阈值的像素，归并相邻网格，显示变化最多的 32 个区域。人工判断是否符合预期 |
 
----
+- **常规**模式在右侧复核，可确认问题、标记误报或框偏移、拖动校正和撤销。**沉浸**模式使用底部操作栏，宽屏可同步缩放原图和参考图。**批量**模式按类型筛选，选中页面后打开复核。
+- **案例库**共 15 页，其中 13 页含 21 处缺陷，另有 2 页正常对照。已与仓库 v1 共 2,100 条指纹核对，适用范围见[去重与复现说明](agent-a/demo/README.md)。
+- **导出**支持当前页原始 JSON、原分辨率标注 PNG 和全部复核记录 JSON。任务保存在当前浏览器页面内，刷新或替换任务前请先导出。
+- **模型**沿用 Contract v1。前端统一使用截图入口，后端仍兼容 `platform=app`。仓库内有 `runs/qlora-v1/best` 适配器，课程轻量压缩包按原规则排除 `runs/`，复载需准备对应权重和模型环境。
+
+[三分钟演示指南](docs/demo.md) · [模型部署](docs/model.md) · [界面特效和 MIT 许可](app/static/vendor/liquid-glass-NOTICES.txt)
 
 ## 目录结构
 
@@ -15,11 +21,11 @@ UI-Audit 面向前端开发与测试人员，在上线前将单张 UI 截图转�
 .
 ├── contracts/               # Contract v1 JSON Schema、独立校验器 validator.py、正反例 fixtures
 ├── app/                     # FastAPI 服务、图像规范化、单推理槽管理、Mock 引擎与静态前端
-│   └── static/              # 原生 HTML/CSS/JS + SVG 巡检工作台
+│   └── static/              # 原生 ES 模块、CSS 与本地玻璃控件
 ├── tests/app/               # 契约测试、HTTP API 与并发超时测试、Playwright 浏览器 E2E 测试
 ├── scripts/release/         # 一键验收 check_all.py、端到端压测 benchmark_e2e.py、安全打包 package_release.py
 ├── docs/                    # 演示脚本 demo.md、报告章节草稿、7 页 PPT 大纲
-├── agent-a/                 # Agent A 数据生成器、v1 清单与 3 组内置演示回放样例
+├── agent-a/                 # Agent A 数据生成器、v1 清单与 15 页演示案例
 ├── model/                   # OpenRouter 与本地 Qwen 运行时、QLoRA 训练与预处理
 ├── eval/                    # 成对比较、同类 IoU 评测与重建图表
 ├── configs/model/           # 固定 Qwen revision、QLoRA 超参数
@@ -47,23 +53,17 @@ python -m pip install -r requirements-app.txt
 
 ### 2. 开发与界面联调模式（Mock）
 
-页面顶部会常驻黄色「模拟数据（MOCK）」提示条，导出 JSON 与 PNG 均带有模拟标记：
+截图巡检会显示黄色 MOCK 标识，JSON 和 PNG 保留模拟标记。静态网页测量和像素对比独立运行。
 
 ```bash
 UI_AUDIT_ENGINE=mock python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-打开浏览器访问 `http://127.0.0.1:8000/`。
+打开 [本地工作台](http://127.0.0.1:8000/)。网页压力测试和浏览器测试需要 Chromium。macOS 已安装 Chrome 时可直接使用，其他环境运行 `python -m playwright install chromium`。
 
 ### 3. 真实模型模式
 
-当前最小 Demo 通过 OpenRouter 接入两个视觉模型。基线用较小的
-`google/gemma-3-4b-it`，目标组用 `deepseek/deepseek-v4-flash-vision-exp` 临时替代未来的
-QLoRA 模型。两个模型都通过同一个 `model/runtime.py` 和 Contract v1 输出，便于后续只替换
-目标模型配置，不改变 C 的应用和评测接口。
-
-这一步是 Demo 的工程联调对照，不把两个不同底座的差异写成 QLoRA 的因果收益。正式报告中，
-应再用同一 Qwen2.5-VL-3B 底座和同一测试集完成 base 对 qlora 的严格对照。
+使用 OpenRouter 时，截图将发送至外部模型。此处的 `base` 和 `qlora` 是服务路由名，具体模型由配置决定。只有同一底座和同一测试集的微调前后对照才适合比较微调收益。请勿上传敏感截图。
 
 ```bash
 cp .env.example .env
@@ -78,14 +78,13 @@ UI_AUDIT_ENGINE=qlora python -m uvicorn app.main:app --host 127.0.0.1 --port 800
 ```
 
 Windows PowerShell 使用 `$env:UI_AUDIT_ENGINE="base"` 或 `$env:UI_AUDIT_ENGINE="qlora"`。
-API Key 只由后端读取，不从浏览器提交。微调完成后可接入可访问的微调模型端点，或通过已实现的
-`model.local_runtime` 在本地直接复载适配器。
+API Key 只由后端读取，不从浏览器提交。也可通过 `model.local_runtime` 在本地复载适配器。
 
 OpenRouter 临时模型使用相同的 JSON Schema 和 0–1000 归一化坐标提示。运行时校验后转换为
 Contract v1 所需的原图像素坐标。模型输出非法时，服务返回 `502 INVALID_OUTPUT`。
 发布包仅保留 `.env.example`，排除真实 `.env` 及其他 `.env.*` 配置文件。
 
-本地模型入口已实现，正式权重训练完成后可使用：
+本地模型需要准备底座、GPU 环境及相应依赖。
 
 - **Qwen2.5-VL-3B 原始底座**：
   ```bash

@@ -1,0 +1,16 @@
+{
+  "id": "case-focus",
+  "note": "Normal control without injected defects.",
+  "familyId": "gallery-focus",
+  "inputSha256": "bd27c1b4fa551559d3ddafeea8eae95400917fd23eacb4090cd5a8265373daff",
+  "browserVersion": "159.0.8154.110",
+  "rule": "none",
+  "width": 390,
+  "height": 844,
+  "bugDiffPixels": 0,
+  "recoveryDiffPixels": 0,
+  "referenceTarget": {
+    "defects": []
+  },
+  "measurements": {}
+}

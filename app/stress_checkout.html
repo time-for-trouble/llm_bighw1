@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山野周末 · 活动结算</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;color:#1e3730;background:#f4f5ef;font:16px/1.55 system-ui,sans-serif}
+header,main {max-width:1056px;margin:auto;padding:0 24px}
+header {display:flex;align-items:center;justify-content:space-between;height:80px}
+.brand {font-size:21px;font-weight:750;letter-spacing:.04em}
+small {color:#506658;font-size:14px}
+h1 {font-size:32px;letter-spacing:-.03em;margin:36px 0 24px}
+section {display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+article,aside {background:white;border:1px solid #e1e6da;border-radius:22px;padding:26px}
+.cover {position:relative;background:linear-gradient(#fbe2ba,#f6ba75);height:172px;border-radius:13px;overflow:hidden}
+.cover::before {content:"";position:absolute;right:15%;top:16%;width:76px;height:76px;background:#fff2cc;border-radius:50%}
+.ridge {position:absolute;inset:0;background:#759b86;clip-path:polygon(0 90%,26% 27%,50% 77%,73% 43%,100% 80%,100% 100%,0 100%)}
+.ridge + .ridge {background:#265549;clip-path:polygon(0 38%,32% 82%,56% 58%,76% 87%,100% 47%,100% 100%,0 100%)}
+h2 {font-size:20px;margin:20px 0 6px}
+aside h2 {margin-top:0}
+.row {display:flex;justify-content:space-between;gap:8px;margin:16px 0}
+.sum {border-top:1px dashed #bec9bf;padding-top:18px;align-items:baseline;font-weight:600}
+strong {font-size:25px;font-variant-numeric:tabular-nums}
+button {display:block;color:white;background:#225244;font-size:16px;line-height:1.5;padding:13px 22px;border:none;border-radius:12px;white-space:nowrap;width:220px;overflow:hidden;font-weight:650;text-align:left}
+aside small {display:block;font-size:14px;margin-top:14px}
+@media (max-width:760px) {
+ header,main {padding:0 18px} header {height:64px} h1 {font-size:26px;margin:14px 0}
+ section {grid-template-columns:minmax(0,1fr);gap:14px}
+ .cover {height:100px} article,aside {padding:18px}
+ h2 {font-size:18px;margin-top:12px} .row {margin:10px 0} .sum {padding-top:10px}
+ /* These narrow-screen regressions exercise the same DOM checks as public pages. */
+ button {width:124px} aside small {color:#a5b0a6}
+}
+@media (max-width:360px) {article {min-width:364px}}
+</style>
+</head>
+<body>
+<header><div class="brand">山野周末</div><small>预订进度　2 / 3</small></header>
+<main>
+ <h1>确认你的行程</h1>
+ <section>
+  <article>
+   <div class="cover"><div class="ridge"></div><div class="ridge"></div></div>
+   <h2>日落山径 · 半日徒步</h2>
+   <small>周六 15:00 出发　·　集合点为东门游客中心</small>
+  </article>
+  <aside>
+   <h2>费用明细</h2>
+   <div class="row"><span>成人票 × 2</span><span>¥ 298</span></div>
+   <div class="row"><span>早鸟优惠</span><span>− ¥ 30</span></div>
+   <div class="row sum"><span>合计</span><strong>¥ 268</strong></div>
+   <button>确认订单并立即支付</button>
+   <small>付款后可在活动开始前 24 小时免费取消。</small>
+  </aside>
+ </section>
+</main>
+</body>
+</html>

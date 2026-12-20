@@ -1,0 +1,2 @@
+body [data-slot="distort-img"] { width: 202px; height: 202px; object-fit: fill; }
+body [data-slot="contrast-text"] { color: #485971; }

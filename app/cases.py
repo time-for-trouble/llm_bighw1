@@ -2,14 +2,61 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import math
 from pathlib import Path
 from typing import Any
 
 from app.errors import AppError
-from contracts.validator import ContractValidationError, validate_demo_cases
+from contracts.validator import ContractValidationError, validate_demo_cases, validate_result
 
 _ALLOWED_ASSETS = frozenset({"image", "normal", "fixed"})
+_METRICS = {
+    "text_clipping": ("scrollWidth", "clientWidth", "scrollOverflow"),
+    "text_overlap": ("intersectionWidth", "intersectionHeight"),
+    "low_contrast": ("wcagContrastRatio", "wcagThreshold"),
+    "image_distortion": ("intrinsicRatio", "renderedRatio"),
+    "element_misalignment": ("deltaPx",),
+}
+
+
+def read_evidence(image_path: Path, case_id: str) -> dict[str, Any]:
+    """Read the optional sidecar for a registered asset, only for mock or explicit reference."""
+    sidecar = image_path.with_name("replay_verification.json")
+    if sidecar.is_symlink():
+        return {}
+    try:
+        data = json.loads(sidecar.read_text(encoding="utf-8"))
+        if not isinstance(data, dict) or data.get("id") != case_id:
+            return {}
+        if "inputSha256" in data and hashlib.sha256(image_path.read_bytes()).hexdigest() != data["inputSha256"]:
+            return {}
+        validate_result(data["referenceTarget"], width=data["width"], height=data["height"], rule=data["rule"])
+    except (KeyError, TypeError, OSError, ValueError, ContractValidationError):
+        return {}
+    return data
+
+
+def _measurement_summary(data: dict[str, Any]) -> dict[str, Any]:
+    """Expose only bounded reference coordinates and the measured numbers the UI uses."""
+    raw = data.get("measurements")
+    if not isinstance(raw, dict):
+        return {}
+    summary = {}
+    for defect in data["referenceTarget"]["defects"]:
+        kind = defect["type"]
+        row = raw.get(kind)
+        if not isinstance(row, dict) or row.get("bbox") != defect["bbox"] or row.get("detected") is not True:
+            continue
+        metrics = row.get("metrics")
+        keys = _METRICS[kind]
+        if isinstance(metrics, dict) and all(
+            type(metrics.get(k)) in (int, float) and 0 <= metrics[k] <= 1e8 and math.isfinite(metrics[k])
+            for k in keys
+        ):
+            summary[kind] = {"bbox": defect["bbox"], "metrics": {k: metrics[k] for k in keys}}
+    return summary
 
 
 class CaseRegistry:
@@ -125,6 +172,8 @@ class CaseRegistry:
         item = self._by_id.get(case_id)
         if item is None:
             raise AppError(404, "CASE_NOT_FOUND", "未找到指定的内置样例。")
+        normal = item["image"] == item["normal"] == item["fixed"]
+        evidence = read_evidence(self.get_asset_path(case_id, "image"), case_id)
         return {
             "id": item["id"],
             "title": item["title"],
@@ -132,9 +181,13 @@ class CaseRegistry:
             "fault_url": f"/api/v1/cases/{item['id']}/assets/image",
             "normal_url": f"/api/v1/cases/{item['id']}/assets/normal",
             "fixed_url": f"/api/v1/cases/{item['id']}/assets/fixed",
-            "reference_css": item["reference_css"],
-            "verification_badge": "由数据生成器应用已知补丁后复测",
-            "verification_note": "该对比展示数据生成器在有源码受控页面上应用已知补丁后的零像素差复测结果，不代表当前模型预测修复成功。",
+            "measurements": _measurement_summary(evidence),
+            "reference_css": "" if normal else item["reference_css"],
+            "verification_badge": "正常对照" if normal else "由数据生成器应用已知补丁后复测",
+            "verification_note": (
+                "该页面未注入缺陷，三张图为同一原图，供检查误报使用。"
+                if normal else "该对比展示数据生成器在有源码受控页面上应用已知补丁后的零像素差复测结果，不代表当前模型预测修复成功。"
+            ),
             "model_replay": self._lookup_model_replay(
                 case_id,
                 engine=engine,
