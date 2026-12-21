@@ -86,6 +86,7 @@ export async function request(path, options = {}) {
   if (!response.ok || !data) {
     const error = new Error(data?.error?.message || "服务暂时不可用，请稍后重试。");
     error.code = data?.error?.code;
+    error.status = response.status;
     throw error;
   }
   return data;
@@ -127,14 +128,49 @@ function attach(p, result) {
   p.defects = result.result.defects.map((d) => ({ ...d }));
   p.error = null;
 }
-export async function audit(p, signal, model) {
+function pauseForSlot(signal) {
+  signal.throwIfAborted();
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      signal.removeEventListener("abort", cancel);
+      resolve();
+    }, 1000);
+    function cancel() {
+      clearTimeout(timer);
+      reject(signal.reason);
+    }
+    signal.addEventListener("abort", cancel, { once: true });
+  });
+}
+
+async function submitAudit(data, signal, onWaiting) {
+  // Only ENGINE_BUSY guarantees that this image never entered inference.
+  const deadline = performance.now() + 120_000;
+  while (true) {
+    signal.throwIfAborted();
+    try {
+      return await request("audit", { method: "POST", body: data, signal });
+    } catch (error) {
+      if (error.status !== 429 || error.code !== "ENGINE_BUSY") throw error;
+      onWaiting(true);
+      do {
+        await pauseForSlot(signal);
+        if (performance.now() >= deadline) throw error;
+      } while ((await request("health", { signal, cache: "no-store" })).busy);
+      signal.throwIfAborted();
+      onWaiting(false);
+    }
+  }
+}
+
+export async function audit(p, signal, model, onWaiting) {
   p.model = model;
   const data = new FormData();
   data.set("file", p.blob, "screenshot.png");
   data.set("platform", "web");
   data.set("rule", p.rule);
   if (model) data.set("model_id", model.id);
-  const result = await request("audit", { method: "POST", body: data, signal });
+  const result = await submitAudit(data, signal, onWaiting);
   signal.throwIfAborted();
   if (model && result.engine !== model.engine)
     throw new Error("返回的引擎与所选模型不符，请刷新工作台后重试。");

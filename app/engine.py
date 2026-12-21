@@ -213,6 +213,7 @@ class EngineManager:
         """Return sanitized health status without local paths or stack traces."""
         return {
             "ready": self._ready,
+            "busy": self._slot_lock.locked(),
             "engine": self._config.engine_mode,
             "version": self._config.version,
             "model_loaded": self._model_loaded,
@@ -270,9 +271,9 @@ class EngineManager:
                     outcome["raw"] = trace.get("raw_text")
                     outcome["truncated"] = trace.get("failure_reason") == "truncated"
             finally:
-                done_event.set()
-                # Release ONLY after the underlying inference thread truly exits.
+                # Notify callers only after the adapter is restored and the slot is free.
                 self._slot_lock.release()
+                done_event.set()
 
         worker = threading.Thread(target=_worker, name="ui-audit-inference", daemon=True)
         worker.start()

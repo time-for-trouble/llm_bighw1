@@ -319,3 +319,55 @@ def test_local_switch_requires_verified_matching_pair(page: Page):
         page.reload()
         expect(page.locator("#engineBadge")).to_have_text("QLoRA")
         expect(page.locator("#modelSwitch")).to_be_hidden()
+
+
+def test_busy_slot_waits_then_resumes_same_model_without_reuploading_while_busy(page: Page):
+    model = {"provider": "local", "name": "qwen", "engine": "base", "id": "base"}
+    health = {"ready": True, "provider": "local", "engine": "qlora", "default_model": "qlora",
+              "models": [model, dict(model, engine="qlora", id="qlora", adapter_sha256="a" * 64)]}
+    calls, probes = [], []
+
+    def status(route):
+        probes.append(True)
+        route.fulfill(json=dict(health, busy=bool(calls) and len(probes) < 2))
+
+    def audit(route):
+        calls.append(route.request.post_data_buffer)
+        if len(calls) == 1:
+            probes.clear()
+            route.fulfill(status=429, json={"error": {"code": "ENGINE_BUSY", "message": "推理队列正忙。"}})
+        else:
+            data = json.loads((FIXTURES_DIR / "valid_single_response.json").read_text())
+            route.fulfill(json=dict(data, engine="qlora"))
+
+    page.route("**/api/v1/health", status)
+    page.route("**/api/v1/audit", audit)
+    page.reload()
+    page.locator("#fileInput").set_input_files(FIXTURES_DIR / "button.png")
+    page.locator("#runAuditBtn").click()
+    expect(page.locator("#statusTitle")).to_contain_text("自动继续", timeout=2500)
+    expect(page.locator("#retryAuditBtn")).to_be_hidden()
+    expect(page.locator('[data-model="base"]')).to_be_disabled()
+    expect(page.locator("#statusCard.is-defects")).to_be_visible(timeout=6500)
+    assert len(calls) == 2 and len(probes) >= 2
+    assert all(b"\r\nqlora\r\n" in body for body in calls)
+    expect(page.locator("#source")).to_contain_text("微调后")
+
+
+def test_cancelling_wait_does_not_submit_a_late_audit(page: Page):
+    calls = []
+
+    def busy(route):
+        calls.append(route.request.url)
+        route.fulfill(status=429, json={"error": {"code": "ENGINE_BUSY", "message": "推理队列正忙。"}})
+
+    page.route("**/api/v1/audit", busy)
+    page.locator("#fileInput").set_input_files(FIXTURES_DIR / "button.png")
+    page.locator("#runAuditBtn").click()
+    expect(page.locator("#statusTitle")).to_contain_text("自动继续", timeout=2500)
+    page.locator("#cancelAuditBtn").click()
+    expect(page.locator("#statusTitle")).to_have_text("已取消")
+    page.unroute("**/api/v1/audit")
+    page.locator("#retryAuditBtn").click()
+    expect(page.locator("#statusCard.is-defects")).to_be_visible()
+    assert len(calls) == 1

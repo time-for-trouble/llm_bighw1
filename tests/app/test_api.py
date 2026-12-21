@@ -356,6 +356,7 @@ def test_single_slot_busy_429_and_timeout_504_holds_slot_until_worker_finishes()
         t1.start()
         assert started.wait(timeout=2.0)
 
+        assert client.get("/api/v1/health").json()["busy"] is True
         # While worker is in-flight, concurrent request MUST get 429 ENGINE_BUSY
         r_busy = client.post("/api/v1/audit", files={"file": ("2.png", png, "image/png")})
         assert r_busy.status_code == 429
@@ -368,6 +369,7 @@ def test_single_slot_busy_429_and_timeout_504_holds_slot_until_worker_finishes()
         # Slot MUST STILL be held until worker finishes!
         r_still_busy = client.post("/api/v1/audit", files={"file": ("3.png", png, "image/png")})
         assert r_still_busy.status_code == 429
+        assert client.get("/api/v1/health").json()["busy"] is True
 
         # Now let worker finish and verify slot recovers to 200
         release.set()
@@ -378,6 +380,7 @@ def test_single_slot_busy_429_and_timeout_504_holds_slot_until_worker_finishes()
                 break
             time.sleep(0.03)
         assert r_ok.status_code == 200
+        assert client.get("/api/v1/health").json()["busy"] is False
 
 
 def test_cases_and_reference_replay_isolation() -> None:

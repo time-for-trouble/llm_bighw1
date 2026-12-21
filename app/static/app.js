@@ -253,13 +253,18 @@ async function runPages(signal, model) {
     p.error = null;
     p.rawText = undefined;
     p.running = true;
-    $("statusTitle").textContent =
-      (model ? model.label + " · " : "") + "正在巡检 " + (i + 1) + " / " + s.pages.length;
+    const progress = (waiting) => {
+      const action = waiting ? "正在等待模型空闲，将自动继续" : "正在巡检";
+      $("statusTitle").textContent =
+        (model ? model.label + " · " : "") + action + " " + (i + 1) + " / " + s.pages.length;
+    };
+    progress(false);
     render();
     try {
-      await audit(p, signal, model);
+      await audit(p, signal, model, progress);
     } catch (e) {
       signal.throwIfAborted();
+      if (e.code === "ENGINE_BUSY") throw e;
       p.error = e.message || "当前页巡检失败，请重试。";
       // Explicit local-model requests can include the unparsed answer after the first line.
       if (model?.provider === "local" && e.code === "INVALID_OUTPUT" && p.error.includes("\n")) {
