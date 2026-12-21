@@ -15,6 +15,14 @@
           <span class="emblem" data-icon="logo"></span>
           <h1>UI-Audit</h1>
           <span class="sep"></span><span id="engineBadge" class="flag">连接中</span>
+          <div id="modelSwitch" class="soft pill" role="group" aria-label="截图巡检模型 · 跨模型对比" hidden>
+            <button type="button" data-model="openrouter-base" aria-pressed="false">
+              <span>微调前</span><small>Gemma</small>
+            </button>
+            <button type="button" data-model="openrouter-qlora" aria-pressed="false">
+              <span>微调后</span><small>DeepSeek</small>
+            </button>
+          </div>
         </div>
         <nav id="modes" class="mode" aria-label="工作台布局">
           <button data-mode="D" data-icon="columns" aria-pressed="true">常规</button>

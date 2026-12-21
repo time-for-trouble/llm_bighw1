@@ -173,6 +173,60 @@ def test_shifted_prediction_is_flagged_and_can_be_corrected_without_changing_ori
     _check_preview(page, [shifted], 390, 844)
 
 
+def test_gallery_switch_keeps_results_and_review_history_separate(page: Page):
+    expect(page.locator("#modelSwitch")).to_be_hidden()  # The fixture starts in mock mode.
+    health = {
+        "ready": True, "provider": "openrouter", "engine": "qlora", "default_model": "openrouter-qlora",
+        "models": [
+            {"id": "openrouter-base", "provider": "openrouter", "engine": "base", "name": "google/gemma-3-4b-it"},
+            {"id": "openrouter-qlora", "provider": "openrouter", "engine": "qlora",
+             "name": "deepseek/deepseek-v4-flash-vision-exp"},
+        ],
+    }
+    page.route("**/api/v1/health", lambda route: route.fulfill(json=health))
+    pending = []
+    page.route("**/api/v1/audit", lambda route: pending.append(route))
+    page.reload()
+    before = page.get_by_role("button", name="微调前 Gemma")
+    after = page.get_by_role("button", name="微调后 DeepSeek")
+    expect(after).to_have_attribute("aria-pressed", "true")
+    before.press("Space")
+    page.locator("#gallery").click()
+    page.locator(".case-chip").first.click()
+    page.locator("#openCase").click()
+    for i, engine in enumerate(["base", "qlora"]):
+        with page.expect_request("**/api/v1/audit"):
+            page.locator("#runAuditBtn").click()
+        expect(before).to_be_disabled()
+        expect(after).to_be_disabled()
+        route = pending[i]
+        assert f"openrouter-{engine}".encode() in route.request.post_data_buffer
+        data = json.loads((FIXTURES_DIR / "valid_single_response.json").read_text())
+        data.update(width=390, height=844, engine=engine)
+        data["result"]["defects"][0]["bbox"] = [20, 100 + i * 20, 100, 160]
+        route.fulfill(json=data)
+        expect(page.locator("#source")).to_have_text(["Gemma", "DeepSeek"][i])
+        if i == 0:
+            page.locator("#approve").click()
+            after.click()
+            expect(page.locator("#bboxOverlay .bbox-rect")).to_have_count(0)
+            expect(page.locator("#outBtn")).to_be_disabled()
+    expect(page.locator("#reviewed")).to_have_text("0 / 1")
+    before.click()
+    expect(page.locator("#reviewed")).to_have_text("1 / 1")
+    page.locator("#undo").click()
+    expect(page.locator("#reviewed")).to_have_text("0 / 1")
+    _check_preview(page, [[20, 100, 100, 160]], 390, 844)
+    after.click()
+    _check_preview(page, [[20, 120, 100, 160]], 390, 844)
+    assert len(pending) == 2
+    page.locator("#fileInput").set_input_files(FIXTURES_DIR / "button.png")
+    expect(page.locator("#runAuditBtn")).to_be_visible()
+    before.click()
+    expect(page.locator("#outBtn")).to_be_disabled()
+    expect(page.locator("#imageMetaText")).to_contain_text("button.png")
+
+
 def test_cancel_and_resume_pending_request(page: Page):
     page.locator("#fileInput").set_input_files(FIXTURES_DIR / "button.png")
     pending = []

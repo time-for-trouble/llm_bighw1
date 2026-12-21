@@ -37,6 +37,20 @@ export const state = {
   busy: false,
 };
 const s = state;
+// The two runs share image blobs and URLs, never predictions or review history.
+const modelRuns = new Map();
+export function switchRun(previousId, nextId) {
+  if (!s.pages.length) return;
+  modelRuns.set(previousId, { pages: s.pages, history: s.history });
+  const saved = modelRuns.get(nextId);
+  s.pages = saved?.pages ?? s.pages.map(({ blob, url, name, caseId, rule, width, height }) => ({
+    blob, url, name, caseId, rule, width, height, defects: [],
+  }));
+  s.history = saved?.history ?? [];
+  Object.assign(s, { issue: 0, scope: null, filter: "all", picked: null, feedback: "" });
+  resetViewport();
+  render();
+}
 export const current = () => s.pages[s.page];
 const selected = () => current()?.defects[s.issue];
 const entries = () => s.pages.flatMap((p, i) => p.defects.map((d, j) => ({ p, d, i, j })));
@@ -83,6 +97,7 @@ function release() {
 }
 export function replacePages(pages, type) {
   release();
+  modelRuns.clear();
   for (const p of pages) {
     p.url = URL.createObjectURL(p.blob);
     if (p.baseline) p.other = URL.createObjectURL(p.baseline);
@@ -321,14 +336,13 @@ function displayDetails() {
     d = selected();
   $("numDefects").textContent = p.defects.length;
   $("source").textContent = p.result
-    ? p.caseId
-      ? "内置案例"
-      : sourceName(p.result.engine)
+    ? p.model?.label || (p.caseId ? "内置案例" : sourceName(p.result.engine))
     : p.error
       ? "失败"
       : p.running
         ? "巡检中"
         : "待巡检";
+  $("source").title = p.model?.name || "";
   $("reviewTitle").textContent = p.baseline ? "变化区域" : "巡检疑点";
   const note = $("resultNote");
   note.textContent =

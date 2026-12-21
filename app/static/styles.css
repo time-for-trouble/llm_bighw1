@@ -2797,3 +2797,67 @@ form p {
     padding-inline: 12px;
   }
 }
+
+/* Screenshot model selection shares the workbench's segmented control. */
+#modelSwitch {
+  flex: none;
+  background: #eaf2ffb8;
+}
+#modelSwitch button {
+  flex-direction: column;
+  gap: 1px;
+  width: 86px;
+  min-height: 42px;
+  line-height: 1.25;
+  padding: 4px 7px;
+}
+#modelSwitch small {
+  color: inherit;
+  font-size: 0.75rem;
+  font-weight: 530;
+}
+#modelSwitch [aria-pressed="true"] span::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 4px;
+  margin: 0 5px 3px 0;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+@media (min-width: 765px) and (max-width: 1010px) {
+  .top:has(#modelSwitch:not([hidden])) {
+    grid-template-columns: auto 1fr auto;
+  }
+  .top:has(#modelSwitch:not([hidden])) .mode {
+    justify-self: center;
+  }
+}
+@media (min-width: 765px) and (max-width: 824px) {
+  .brand:has(#modelSwitch:not([hidden])) h1 {
+    font-size: 1.0625rem;
+  }
+  #modelSwitch button {
+    width: 76px;
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 560px) {
+  .top:has(#modelSwitch:not([hidden])) {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "logo title tools" "model model model" "modes modes modes";
+  }
+  .brand:has(#modelSwitch:not([hidden])) {
+    display: contents;
+  }
+  #modelSwitch {
+    grid-area: model;
+  }
+  #modelSwitch button {
+    flex: 1;
+    flex-direction: row;
+    gap: 5px;
+  }
+}

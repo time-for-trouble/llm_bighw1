@@ -23,6 +23,7 @@ function record(p) {
     warnings: p.warnings,
     error: p.error || (!p.result ? "未巡检" : undefined),
     original: p.result,
+    model: p.model?.name,
     reviews: p.defects.map((d, i) => ({
       index: i + 1,
       type: d.type,

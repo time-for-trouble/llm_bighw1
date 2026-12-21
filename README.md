@@ -70,12 +70,16 @@ cp .env.example .env
 # 编辑 .env，填写 OPENROUTER_API_KEY
 # OpenRouter 目标模式不需要本地适配器目录，保留 UI_AUDIT_PROVIDER=openrouter
 
-# 基线模型
+# 以 Gemma 为默认选项
 UI_AUDIT_ENGINE=base python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 
-# 目标模型（另开一次进程进行对照）
+# 或以 DeepSeek 为默认选项
 UI_AUDIT_ENGINE=qlora python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
+
+同一个 OpenRouter 服务支持两档截图巡检。左上角「微调前」对应 Gemma，「微调后」对应 DeepSeek。这是两个不同模型的演示对比，不能据此衡量同一底座的微调收益。鼠标悬停可查看配置的完整模型 ID。
+
+载入案例或截图后，选择一档并点「开始巡检」。切换到另一档，再点「开始巡检」即可检查同一批图片。切回时会恢复该档的结果和复核记录。刷新或载入新任务前请分别导出两档记录。接口 `POST /api/v1/audit` 可通过表单字段 `model_id` 指定 `openrouter-base` 或 `openrouter-qlora`，省略时使用服务默认模型。
 
 Windows PowerShell 使用 `$env:UI_AUDIT_ENGINE="base"` 或 `$env:UI_AUDIT_ENGINE="qlora"`。
 API Key 只由后端读取，不从浏览器提交。也可通过 `model.local_runtime` 在本地复载适配器。

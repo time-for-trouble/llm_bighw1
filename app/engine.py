@@ -6,6 +6,7 @@ import importlib
 import sys
 import threading
 import time
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -47,6 +48,21 @@ def _import_model_runtime(module_name: str) -> Any:
         raise root_exc
 
 
+@dataclass(frozen=True)
+class ModelChoice:
+    id: str
+    mode: str
+    provider: str
+    engine: Any
+
+    def describe(self) -> dict[str, Any]:
+        info = {"id": self.id, "engine": self.mode, "provider": self.provider,
+                "name": getattr(self.engine, "model_name", self.mode)}
+        if self.provider == "local" and self.mode == "qlora":
+            info["adapter_sha256"] = getattr(self.engine, "metadata", {}).get("adapter_sha256")
+        return info
+
+
 class EngineManager:
     """Manages one resident inference engine and one exclusive GPU/inference slot."""
 
@@ -58,10 +74,40 @@ class EngineManager:
         self._model_loaded: bool = False
         self._reason: str | None = None
         self._slot_lock = threading.Lock()
+        self._models: dict[str, ModelChoice] = {}
         self._invalid_output_cls: type[BaseException] | None = None
         self._unavailable_cls: type[BaseException] | None = None
 
     def startup(self) -> None:
+        self._load_default()
+        cfg = self._config
+        mode = cfg.engine_mode
+        if not self._ready:
+            return
+        provider = {"model.runtime": "openrouter", "model.local_runtime": "local",
+                    "model.mlx_runtime": "local"}.get(cfg.model_module, cfg.model_provider)
+        if mode == "mock":
+            provider = "mock"
+        self.default_id = f"openrouter-{mode}" if provider == "openrouter" else mode
+        self._models = {self.default_id: ModelChoice(self.default_id, mode, provider, self._engine)}
+        if mode == "mock":
+            return
+        if provider == "local" and mode == "qlora" and hasattr(self._engine, "predict_mode"):
+            # Both routes share one backbone and one inference lock.
+            self._models["base"] = ModelChoice("base", "base", "local", self._engine)
+        if self._engine_override is None and (cfg.model_module == "model.runtime" or cfg.offer_openrouter):
+            from model.runtime import ModelUnavailableError, load_engine
+
+            for route in ("base", "qlora"):
+                key = f"openrouter-{route}"
+                if key not in self._models:
+                    try:
+                        remote = load_engine(route)
+                    except (ModelUnavailableError, ValueError):
+                        continue
+                    self._models[key] = ModelChoice(key, route, "openrouter", remote)
+
+    def _load_default(self) -> None:
         """Load the configured engine exactly once at service startup."""
         mode = self._config.engine_mode
         if mode not in ALLOWED_ENGINES:
@@ -158,6 +204,8 @@ class EngineManager:
             "version": self._config.version,
             "model_loaded": self._model_loaded,
             "reason": self._reason,
+            "default_model": self.default_id if self._ready else None,
+            "models": [option.describe() for option in self._models.values()],
         }
 
     def _is_invalid_output_exc(self, exc: BaseException) -> bool:
@@ -170,7 +218,8 @@ class EngineManager:
             return True
         return type(exc).__name__ == "ModelUnavailableError"
 
-    def audit(self, rgb_image: Image.Image, *, platform: str, rule: str) -> dict[str, Any]:
+    def audit(self, rgb_image: Image.Image, *, platform: str, rule: str,
+              model_id: str | None = None) -> dict[str, Any]:
         """Run one exclusive inference call, validate Contract v1, and return full HTTP envelope."""
         if platform not in ALLOWED_PLATFORMS:
             raise AppError(422, "INVALID_PARAMETER", "platform 必须为 web 或 app。")
@@ -184,6 +233,10 @@ class EngineManager:
                 self._reason or "模型服务当前不可用，请检查配置后重试。",
             )
 
+        choice = self._models.get(self.default_id if model_id is None else model_id)
+        if choice is None:
+            raise AppError(422, "INVALID_PARAMETER", "所选模型不可用，请刷新页面后重新选择。")
+        engine = choice.engine
         if not self._slot_lock.acquire(blocking=False):
             raise AppError(429, "ENGINE_BUSY", "推理队列正忙，请等待当前截图处理完成后重试。")
 
@@ -193,9 +246,16 @@ class EngineManager:
 
         def _worker() -> None:
             try:
-                outcome["result"] = self._engine.predict(rgb_image, rule=rule)
+                if hasattr(engine, "predict_mode"):
+                    outcome["result"] = engine.predict_mode(rgb_image, rule=rule, mode=choice.mode)
+                else:
+                    outcome["result"] = engine.predict(rgb_image, rule=rule)
             except BaseException as exc:  # noqa: BLE001
                 outcome["error"] = exc
+                if model_id and choice.provider == "local" and self._is_invalid_output_exc(exc):
+                    trace = getattr(engine, "last_trace", {})
+                    outcome["raw"] = trace.get("raw_text")
+                    outcome["truncated"] = trace.get("failure_reason") == "truncated"
             finally:
                 done_event.set()
                 # Release ONLY after the underlying inference thread truly exits.
@@ -211,6 +271,9 @@ class EngineManager:
         exc = outcome["error"]
         if exc is not None:
             if self._is_invalid_output_exc(exc) or isinstance(exc, ContractValidationError):
+                if outcome.get("raw"):
+                    why = "回答达到长度上限" if outcome.get("truncated") else "回答未通过格式校验"
+                    raise AppError(502, "INVALID_OUTPUT", f"{why}，无法生成标框。\n{outcome['raw'][:4096]}")
                 raise AppError(502, "INVALID_OUTPUT", "模型结果格式异常，请重试。")
             if self._is_unavailable_exc(exc):
                 raise AppError(503, "MODEL_UNAVAILABLE", "模型服务暂不可用，请稍后重试。")
@@ -240,7 +303,7 @@ class EngineManager:
             "height": height,
             "platform": platform,
             "rule": rule,
-            "engine": self._config.engine_mode,
+            "engine": choice.mode,
             "elapsed_ms": elapsed_ms,
             "result": {"defects": sorted_defects},
         }

@@ -87,6 +87,7 @@ class AppConfig:
     mock_delay_ms: int = 0
     version: str = CONTRACT_VERSION
     model_provider: str = "local"
+    offer_openrouter: bool = False
 
     @classmethod
     def from_env(cls) -> AppConfig:
@@ -115,4 +116,5 @@ class AppConfig:
             model_module=model_module,
             mock_delay_ms=_parse_int_env("UI_AUDIT_MOCK_DELAY_MS", 0, minimum=0),
             model_provider=os.environ.get("UI_AUDIT_PROVIDER", "local").strip().lower(),
+            offer_openrouter=os.environ.get("UI_AUDIT_OFFER_OPENROUTER") == "1",
         )

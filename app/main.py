@@ -75,14 +75,14 @@ def create_app(config: AppConfig | None = None, engine_override: Any = None) -> 
             request.url.path,
             response.status_code,
             elapsed_ms,
-            cfg.engine_mode,
+            getattr(request.state, "model_id", None) or cfg.engine_mode,
             request.state.audit_image_size or "-",
         )
         return response
 
     @application.get("/api/v1/health")
     def get_health() -> dict[str, Any]:
-        provider = {"model.runtime": "openrouter", "model.local_runtime": "local"}.get(
+        provider = {"model.runtime": "openrouter", "model.local_runtime": "local", "model.mlx_runtime": "local"}.get(
             cfg.model_module, cfg.model_provider
         )
         return {**manager.health_snapshot(), "provider": "mock" if cfg.engine_mode == "mock" else provider}
@@ -131,6 +131,7 @@ def create_app(config: AppConfig | None = None, engine_override: Any = None) -> 
         file: UploadFile = File(...),
         platform: str = Form("web"),
         rule: str = Form("none"),
+        model_id: str | None = Form(None),
     ) -> dict[str, Any]:
         if platform not in ("web", "app"):
             raise AppError(422, "INVALID_PARAMETER", "platform 必须为 web 或 app。")
@@ -139,7 +140,9 @@ def create_app(config: AppConfig | None = None, engine_override: Any = None) -> 
 
         rgb = read_image(file)
         request.state.audit_image_size = f"{rgb.width}x{rgb.height}"
-        return manager.audit(rgb, platform=platform, rule=rule)
+        result = manager.audit(rgb, platform=platform, rule=rule, model_id=model_id)
+        request.state.model_id = model_id or manager.default_id
+        return result
 
     @application.get("/api/v1/cases")
     def get_cases() -> JSONResponse:

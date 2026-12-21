@@ -1,6 +1,7 @@
 """Offline tests for Agent B's OpenRouter runtime."""
 
 import json
+from pathlib import Path
 from unittest.mock import patch
 
 import pytest
@@ -77,6 +78,39 @@ def test_openrouter_target_ready_without_local_adapter(monkeypatch):
         health = client.get("/api/v1/health").json()
     assert health["ready"] is True
     assert health["engine"] == "qlora"
+
+
+def test_openrouter_switch_routes_only_configured_models(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "offline-test-key")
+    monkeypatch.setenv("OPENROUTER_BASE_MODEL", "google/gemma-3-4b-it")
+    monkeypatch.setenv("OPENROUTER_QLORA_MODEL", "deepseek/deepseek-v4-flash-vision-exp")
+    config = AppConfig(engine_mode="qlora", model_provider="openrouter")
+    png = (Path(__file__).resolve().parents[2] / "contracts/fixtures/button.png").read_bytes()
+    files = {"file": ("screen.png", png, "image/png")}
+    with TestClient(create_app(config)) as client, patch(
+        "model.runtime.requests.post", return_value=FakeResponse('{"defects":[]}')
+    ) as post:
+        health = client.get("/api/v1/health").json()
+        assert health["default_model"] == "openrouter-qlora"
+        assert "offline-test-key" not in json.dumps(health)
+        assert {m["id"]: m["name"] for m in health["models"]} == {
+            "openrouter-base": "google/gemma-3-4b-it",
+            "openrouter-qlora": "deepseek/deepseek-v4-flash-vision-exp",
+        }
+        for route, engine, model in [
+            ("openrouter-base", "base", "google/gemma-3-4b-it"),
+            ("openrouter-qlora", "qlora", "deepseek/deepseek-v4-flash-vision-exp"),
+            ("openrouter-base", "base", "google/gemma-3-4b-it"),
+            (None, "qlora", "deepseek/deepseek-v4-flash-vision-exp"),
+        ]:
+            data = {"model_id": route} if route else {}
+            response = client.post("/api/v1/audit", data=data, files=files)
+            assert response.status_code == 200
+            assert response.json()["engine"] == engine
+            assert post.call_args.kwargs["json"]["model"] == model
+        bad = client.post("/api/v1/audit", data={"model_id": "other/model"}, files=files)
+        assert bad.status_code == 422
+        assert post.call_count == 4
 
 
 def test_release_excludes_environment_and_temporary_files(tmp_path):

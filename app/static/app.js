@@ -1,6 +1,6 @@
 import { $, all, click, hide, active, icon, escape as esc, sourceName, populateIcons, size } from "./ui.js";
 import { request, loadPage, audit, stress, compare } from "./api.js";
-import { state as s, current, replacePages, selectPage, render } from "./workspace.js";
+import { state as s, current, replacePages, selectPage, render, switchRun } from "./workspace.js";
 
 populateIcons();
 let health = null,
@@ -8,15 +8,48 @@ let health = null,
   running = null,
   retry = null;
 const MAX_PAGES = 24;
+const modelButtons = all("#modelSwitch button");
+let selectedModel = null;
+
+function setupModels(data) {
+  if (!data.ready || data.provider !== "openrouter") return;
+  const models = modelButtons.map((button) => {
+    const model = data.models?.find((m) => m.provider === "openrouter" && m.id === button.dataset.model);
+    if (!model) return null;
+    const family = button.querySelector("small").textContent;
+    const label = model.name.toLowerCase().includes(family.toLowerCase()) ? family : model.name.split("/").pop();
+    button.querySelector("small").textContent = label;
+    button.title = "OpenRouter · " + model.name + "（跨模型对比）";
+    return { ...model, label };
+  });
+  if (!models.every(Boolean)) return;
+  selectedModel = models.find((model) => model.id === data.default_model);
+  if (selectedModel) modelButtons.forEach((button, i) => (button.onclick = () => selectModel(models[i])));
+}
+
+function selectModel(next) {
+  if (running || s.type !== "screenshots" || selectedModel === next) return;
+  const previous = selectedModel;
+  selectedModel = next;
+  switchRun(previous.id, next.id);
+  if (!current()) return engineLabel();
+  const finished = s.pages.filter((p) => p.result || p.error).length;
+  if (!finished) ready();
+  else if (finished === s.pages.length) summarize();
+  else status("idle", next.label + " · 尚有页面未巡检", "点击重试可继续巡检。", run);
+}
 
 function engineLabel() {
-  const engine = s.type === "screenshots" ? health?.engine : current()?.result?.engine;
+  const engine = s.type === "screenshots" ? (selectedModel?.engine ?? health?.engine) : current()?.result?.engine;
   const remote = health?.provider === "openrouter" && s.type === "screenshots";
+  hide("modelSwitch", !remote || !selectedModel);
+  hide("engineBadge", remote && !!selectedModel);
+  for (const button of modelButtons) active(button, selectedModel?.id === button.dataset.model);
   $("engineBadge").dataset.engine = engine || "";
   $("engineBadge").textContent = !engine
     ? "服务未连接"
     : remote
-      ? "OpenRouter · " + engine
+      ? "OpenRouter · " + (selectedModel?.label || engine)
       : sourceName(engine);
   $("engineBadge").title = remote ? "截图将发送至 OpenRouter 进行推理" : health?.reason || "";
   hide("mockBanner", s.type !== "screenshots" || engine !== "mock" || !!current());
@@ -30,7 +63,7 @@ function status(kind, title, detail = "", action = null) {
   const ready = kind === "ready";
   hide("ruleLabel", !ready || s.pages.some((p) => p.caseId));
   hide("runAuditBtn", !ready);
-  $("runAuditBtn").disabled = !ready;
+  $("runAuditBtn").disabled = !ready || !health?.ready;
   hide("cancelAuditBtn", kind !== "loading");
   hide("retryAuditBtn", !action);
   hide("dismissError", !current() || (kind !== "error" && kind !== "idle") || action === run);
@@ -43,6 +76,7 @@ function summarize() {
   const count = s.pages.length;
   const sum = s.pages.reduce((v, p) => v + (p.result?.elapsed_ms || 0), 0);
   let detail = count > 1 ? count + " 页 · " : "";
+  if (s.type === "screenshots" && selectedModel) detail += selectedModel.label + " · ";
   if (s.type === "stress") detail += "DOM 实测 · 仅检查首屏。" + s.pages[0].warnings.join(" ");
   else if (s.type === "compare") detail += "像素差异仅说明画面有变化，请按预期设计复核。";
   else
@@ -52,7 +86,9 @@ function summarize() {
       (health?.engine === "mock" ? " · 模拟结果仅供演示" : "") +
       (n ? "" : "。截图无法测出键盘焦点、读屏语义或完整可访问性。");
   if (failures) {
-    status("error", failures + " 页失败，已保留成功结果", s.pages.find((p) => p.error).error, run);
+    const title = failures < count ? failures + " 页失败，已保留成功结果" : "巡检失败";
+    const prefix = selectedModel ? selectedModel.label + " · " : "";
+    status("error", prefix + title, s.pages.find((p) => p.error).error, run);
     return;
   }
   status(
@@ -68,9 +104,13 @@ function summarize() {
   );
 }
 function ready() {
+  if (health && !health.ready)
+    return status("error", "截图引擎未就绪", (health.reason || "") + "请检查配置后刷新页面。");
   const remote =
     health?.provider === "openrouter"
-      ? "将发送至 OpenRouter。"
+      ? selectedModel
+        ? "跨模型对比 · 截图将通过 OpenRouter 发送给 " + selectedModel.label + "。"
+        : "将发送至 OpenRouter。"
       : health?.engine === "mock"
         ? "模拟结果仅供演示。"
         : "";
@@ -78,6 +118,7 @@ function ready() {
 }
 function setBusy(v) {
   s.busy = v;
+  for (const button of modelButtons) button.disabled = v;
   $("outBtn").disabled = v || !s.pages.some((p) => p.result);
   for (const id of ["new", "gallery", "chooseFileBtn", "browse", "quickStress", "quickDiff"])
     $(id).disabled = v;
@@ -153,6 +194,7 @@ async function loadSources(sources) {
 
 function run() {
   if (s.type !== "screenshots" || !s.pages.length || running) return;
+  const model = selectedModel;
   return perform(
     "正在巡检",
     async (signal) => {
@@ -162,10 +204,11 @@ function run() {
         signal.throwIfAborted();
         p.error = null;
         p.running = true;
-        $("statusTitle").textContent = "正在巡检 " + (i + 1) + " / " + s.pages.length;
+        $("statusTitle").textContent =
+          (model ? model.label + " · " : "") + "正在巡检 " + (i + 1) + " / " + s.pages.length;
         render();
         try {
-          await audit(p, signal);
+          await audit(p, signal, model);
         } catch (e) {
           signal.throwIfAborted();
           p.error = e.message || "当前页巡检失败，请重试。";
@@ -365,11 +408,14 @@ status("", "");
 request("health")
   .then((data) => {
     health = data;
+    setupModels(data);
     engineLabel();
     if (!running && s.type === "screenshots" && $("statusCard").classList.contains("is-ready")) ready();
     if (!data.ready && !running && !current())
       status("error", "截图引擎未就绪", data.reason + " 仍可使用压力测试和版本对比。");
   })
   .catch(() => {
+    health = { ready: false, reason: "无法连接截图服务。" };
+    if (!running && s.type === "screenshots" && current()) ready();
     if (!running && !current()) status("error", "服务连接失败", "请确认服务已启动并刷新页面。");
   });

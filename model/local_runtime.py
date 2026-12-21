@@ -109,6 +109,14 @@ class LocalQwenEngine:
         self.model_name = settings.name
         self.last_trace: dict[str, Any] = {}
 
+    def predict_mode(self, image: Image.Image, *, rule: str, mode: str) -> dict:
+        if mode == "base" and self.metadata.get("adapter_sha256"):
+            with self.model.disable_adapter():
+                return self.predict(image, rule)
+        if mode == "qlora" and not self.metadata.get("adapter_sha256"):
+            raise ModelUnavailableError("微调适配器未加载。")
+        return self.predict(image, rule)
+
     def predict(self, image: Image.Image, rule: str = "none") -> dict:
         import torch
 

@@ -123,14 +123,18 @@ function attach(p, result) {
   p.defects = result.result.defects.map((d) => ({ ...d }));
   p.error = null;
 }
-export async function audit(p, signal) {
+export async function audit(p, signal, model) {
   const data = new FormData();
   data.set("file", p.blob, "screenshot.png");
   data.set("platform", "web");
   data.set("rule", p.rule);
+  if (model) data.set("model_id", model.id);
   const result = await request("audit", { method: "POST", body: data, signal });
   signal.throwIfAborted();
+  if (model && result.engine !== model.engine)
+    throw new Error("返回的引擎与所选模型不符，请刷新工作台后重试。");
   attach(p, result);
+  p.model = model;
 }
 export async function compare(baseline, current, threshold, signal) {
   const old = await normalizeImageBlob(baseline);
