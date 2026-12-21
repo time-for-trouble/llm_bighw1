@@ -67,6 +67,11 @@ def create_app(config: AppConfig | None = None, engine_override: Any = None) -> 
         t0 = time.perf_counter()
         request.state.audit_image_size = None
         response = await call_next(request)
+        # Revalidate the workbench and its modules together after UI updates.
+        if request.url.path == "/" or request.url.path.startswith("/static/"):
+            response.headers["Cache-Control"] = "no-cache"
+        elif request.url.path == "/api/v1/health":
+            response.headers["Cache-Control"] = "no-store"
         elapsed_ms = max(0, int(round((time.perf_counter() - t0) * 1000)))
         logger.info(
             "req_id=%s method=%s path=%s status=%s elapsed_ms=%s engine=%s image_size=%s",
@@ -140,9 +145,8 @@ def create_app(config: AppConfig | None = None, engine_override: Any = None) -> 
 
         rgb = read_image(file)
         request.state.audit_image_size = f"{rgb.width}x{rgb.height}"
-        result = manager.audit(rgb, platform=platform, rule=rule, model_id=model_id)
-        request.state.model_id = model_id or manager.default_id
-        return result
+        request.state.model_id = manager.model_for_log(model_id)
+        return manager.audit(rgb, platform=platform, rule=rule, model_id=model_id)
 
     @application.get("/api/v1/cases")
     def get_cases() -> JSONResponse:

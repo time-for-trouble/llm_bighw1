@@ -110,7 +110,10 @@ class LocalQwenEngine:
         self.last_trace: dict[str, Any] = {}
 
     def predict_mode(self, image: Image.Image, *, rule: str, mode: str) -> dict:
+        if mode not in {"base", "qlora"}:
+            raise ModelUnavailableError("未知的模型版本。")
         if mode == "base" and self.metadata.get("adapter_sha256"):
+            # PEFT restores the active adapter even if decoding or validation fails.
             with self.model.disable_adapter():
                 return self.predict(image, rule)
         if mode == "qlora" and not self.metadata.get("adapter_sha256"):
@@ -202,6 +205,7 @@ def load_engine(mode: str, adapter_dir: str | None = None,
             model = PeftModel.from_pretrained(model, adapter_dir, is_trainable=False)
             metadata["adapter_sha256"] = weight_hash
             metadata["adapter_training_kind"] = saved["run_kind"]
+            metadata["adapter_epoch"] = saved.get("epoch")
         model.eval()
         return LocalQwenEngine(model, processor, settings, dtype, metadata)
     except ModelUnavailableError:

@@ -24,6 +24,12 @@ function record(p) {
     error: p.error || (!p.result ? "未巡检" : undefined),
     original: p.result,
     model: p.model?.name,
+    model_id: p.model?.id,
+    revision: p.model?.revision,
+    adapter_sha256: p.model?.adapter_sha256,
+    adapter_epoch: p.model?.adapter_epoch,
+    raw_text: p.rawText,
+    rule: p.rule,
     reviews: p.defects.map((d, i) => ({
       index: i + 1,
       type: d.type,
@@ -75,8 +81,8 @@ export function setupExport(s, current) {
     const all = pages.flatMap((p) => p.defects);
     const done = all.filter((d) => d.decision).length;
     $("totalLabel").textContent =
-      "已巡检 " +
-      pages.filter((p) => p.result).length +
+      "已返回 " +
+      pages.filter((p) => p.result || p.rawText).length +
       " / " +
       pages.length +
       " 页，已复核 " +

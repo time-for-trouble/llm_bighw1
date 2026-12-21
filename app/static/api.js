@@ -83,7 +83,11 @@ export async function normalizeImageBlob(rawBlob) {
 export async function request(path, options = {}) {
   const response = await fetch("/api/v1/" + path, options);
   const data = await response.json().catch(() => null);
-  if (!response.ok || !data) throw new Error(data?.error?.message || "服务暂时不可用，请稍后重试。");
+  if (!response.ok || !data) {
+    const error = new Error(data?.error?.message || "服务暂时不可用，请稍后重试。");
+    error.code = data?.error?.code;
+    throw error;
+  }
   return data;
 }
 export async function loadPage(source, signal) {
@@ -124,6 +128,7 @@ function attach(p, result) {
   p.error = null;
 }
 export async function audit(p, signal, model) {
+  p.model = model;
   const data = new FormData();
   data.set("file", p.blob, "screenshot.png");
   data.set("platform", "web");
@@ -134,7 +139,6 @@ export async function audit(p, signal, model) {
   if (model && result.engine !== model.engine)
     throw new Error("返回的引擎与所选模型不符，请刷新工作台后重试。");
   attach(p, result);
-  p.model = model;
 }
 export async function compare(baseline, current, threshold, signal) {
   const old = await normalizeImageBlob(baseline);

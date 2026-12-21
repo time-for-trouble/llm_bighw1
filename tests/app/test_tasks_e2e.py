@@ -187,8 +187,11 @@ def test_gallery_switch_keeps_results_and_review_history_separate(page: Page):
     pending = []
     page.route("**/api/v1/audit", lambda route: pending.append(route))
     page.reload()
-    before = page.get_by_role("button", name="微调前 Gemma")
-    after = page.get_by_role("button", name="微调后 DeepSeek")
+    before = page.get_by_role("button", name="微调前", exact=True)
+    after = page.get_by_role("button", name="微调后", exact=True)
+    expect(page.locator("#modelSwitch button")).to_have_text(["微调前", "微调后"])
+    expect(page).to_have_title("UI-Audit · OpenRouter 跨模型对比")
+    expect(page.locator("#runBothBtn")).to_be_hidden()
     expect(after).to_have_attribute("aria-pressed", "true")
     before.press("Space")
     page.locator("#gallery").click()
@@ -242,3 +245,77 @@ def test_cancel_and_resume_pending_request(page: Page):
     page.locator("#retryAuditBtn").click()
     expect(page.locator("#statusCard.is-defects")).to_be_visible()
     _check_preview(page, [[100, 240, 300, 292]], 1000, 600)
+
+
+def test_same_backbone_pair_run_keeps_raw_answer_and_model_identity(page: Page):
+    name = "Qwen/Qwen2.5-VL-3B-Instruct"
+    base = {"provider": "local", "name": name, "revision": "rev", "id": "base", "engine": "base"}
+    tuned = dict(base, id="qlora", engine="qlora", adapter_sha256="a" * 64, adapter_epoch=1)
+    health = {"ready": True, "provider": "local", "engine": "qlora", "default_model": "qlora",
+              "models": [tuned, base]}
+    page.route("**/api/v1/health", lambda route: route.fulfill(json=health))
+    raw = '<img src=x onerror="throw Error()">\n{"defects":[]}'
+    calls = []
+
+    def infer(route):
+        body = route.request.post_data_buffer
+        assert b'left_group' in body
+        calls.append("base" if b'\r\nbase\r\n' in body else "qlora")
+        if calls[-1] == "base":
+            route.fulfill(status=502, json={"error": {"code": "INVALID_OUTPUT", "message": "未通过格式校验。\n" + raw}})
+        else:
+            assert b'\r\nqlora\r\n' in body
+            data = json.loads((FIXTURES_DIR / "valid_single_response.json").read_text())
+            data.update(engine="qlora", rule="left_group")
+            route.fulfill(json=data)
+
+    page.route("**/api/v1/audit", infer)
+    page.reload()
+    expect(page).to_have_title("UI-Audit · 同一底座微调对比")
+    before = page.get_by_role("button", name="微调前", exact=True)
+    after = page.get_by_role("button", name="微调后", exact=True)
+    expect(after).to_have_attribute("aria-pressed", "true")
+    page.locator("#fileInput").set_input_files(FIXTURES_DIR / "button.png")
+    expect(page.locator("#runBothBtn")).to_be_visible()
+    before.click()
+    page.locator("#ruleLeftGroup").check()
+    after.click()
+    expect(page.locator("#ruleLeftGroup")).to_be_checked()
+    page.locator("#runBothBtn").click()
+    expect(page.locator("#statusCard.is-defects")).to_be_visible()
+    expect(page.locator("#statusDetail")).to_contain_text("微调前")
+    page.locator("#approve").click()
+    before.click()
+    expect(page.locator("#rawAnswer")).to_be_visible()
+    assert page.locator("#rawText").text_content() == raw
+    expect(page.locator("#rawText img")).to_have_count(0)
+    expect(page.locator("#bboxOverlay .bbox-rect")).to_have_count(0)
+    expect(page.locator("#numDefects")).to_have_text("—")
+    for mode in ["base", "qlora"]:
+        if mode == "qlora":
+            after.click()
+            expect(page.locator("#reviewed")).to_have_text("1 / 1")
+            expect(page.locator("#rawAnswer")).to_be_hidden()
+        page.locator("#outBtn").click()
+        with page.expect_download() as event:
+            page.locator("#reviewJson").click()
+        record = json.loads(event.value.path().read_text(encoding="utf-8"))["pages"][0]
+        assert record["model_id"] == mode and record["rule"] == "left_group"
+        if mode == "base":
+            assert record["raw_text"] == raw and "adapter_sha256" not in record and "original" not in record
+        else:
+            assert record["adapter_sha256"] == "a" * 64 and record["adapter_epoch"] == 1
+            assert "raw_text" not in record and record["reviews"][0]["decision"] == "approve"
+    assert calls == ["base", "qlora"]
+
+
+def test_local_switch_requires_verified_matching_pair(page: Page):
+    base = {"provider": "local", "name": "qwen", "engine": "base", "id": "base"}
+    tuned = dict(base, engine="qlora", id="qlora")
+    health = {"ready": True, "provider": "local", "engine": "qlora", "default_model": "qlora"}
+    page.route("**/api/v1/health", lambda route: route.fulfill(json=health))
+    for models in [[tuned], [tuned, base], [dict(tuned, adapter_sha256="a" * 64, name="other"), base]]:
+        health["models"] = models
+        page.reload()
+        expect(page.locator("#engineBadge")).to_have_text("QLoRA")
+        expect(page.locator("#modelSwitch")).to_be_hidden()

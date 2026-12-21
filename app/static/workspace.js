@@ -16,8 +16,8 @@ import {
   say,
 } from "./ui.js";
 import { createCanvas, setupCorrection } from "./canvas.js";
-import { reference } from "./api.js";
-import { setupExport } from "./exports.js";
+import { reference } from "./api.js?v=model-switch";
+import { setupExport } from "./exports.js?v=model-switch";
 
 export const state = {
   pages: [],
@@ -39,6 +39,9 @@ export const state = {
 const s = state;
 // The two runs share image blobs and URLs, never predictions or review history.
 const modelRuns = new Map();
+export function otherRun(id) {
+  return modelRuns.get(id)?.pages;
+}
 export function switchRun(previousId, nextId) {
   if (!s.pages.length) return;
   modelRuns.set(previousId, { pages: s.pages, history: s.history });
@@ -48,6 +51,7 @@ export function switchRun(previousId, nextId) {
   }));
   s.history = saved?.history ?? [];
   Object.assign(s, { issue: 0, scope: null, filter: "all", picked: null, feedback: "" });
+  document.querySelector(".review .scroll").scrollTop = 0;
   resetViewport();
   render();
 }
@@ -125,7 +129,7 @@ function pageList() {
   container.innerHTML = s.pages
     .map((p, i) => {
       const n = p.defects.filter((d) => d.decision).length;
-      const detail = p.error
+      const detail = p.rawText ? "仅原始回答" : p.error
         ? "巡检失败"
         : p.running
           ? "巡检中…"
@@ -184,7 +188,7 @@ function showBatch() {
       total += ds.length;
       num++;
       const n = ds.filter((d) => d.decision).length;
-      const hint = p.error
+      const hint = p.rawText ? "仅原始回答" : p.error
         ? "巡检失败"
         : p.running
           ? "巡检中…"
@@ -334,8 +338,8 @@ function step(delta) {
 function displayDetails() {
   const p = current(),
     d = selected();
-  $("numDefects").textContent = p.defects.length;
-  $("source").textContent = p.result
+  $("numDefects").textContent = p.result ? p.defects.length : "—";
+  $("source").textContent = p.result || p.rawText
     ? p.model?.label || (p.caseId ? "内置案例" : sourceName(p.result.engine))
     : p.error
       ? "失败"
@@ -343,6 +347,8 @@ function displayDetails() {
         ? "巡检中"
         : "待巡检";
   $("source").title = p.model?.name || "";
+  hide("rawAnswer", !p.rawText);
+  $("rawText").textContent = p.rawText || "";
   $("reviewTitle").textContent = p.baseline ? "变化区域" : "巡检疑点";
   const note = $("resultNote");
   note.textContent =
@@ -442,10 +448,11 @@ export function render() {
     active(b, b.dataset.mode === s.mode);
     b.disabled = !p;
   });
-  $("outBtn").disabled = s.busy || !s.pages.some((v) => v.result);
+  $("outBtn").disabled = s.busy || !s.pages.some((v) => v.result || v.rawText);
   hide("scope", !s.scope || s.mode === "G");
   if (s.scope) $("scope").textContent = "仅复核 " + (types[s.scope] || s.scope) + " ×";
   if (!p) return;
+  $("ruleLeftGroup").checked = p.rule === "left_group";
   if (s.mode === "G") {
     showBatch();
     return;
@@ -457,7 +464,6 @@ export function render() {
   $("size").textContent = size(p);
   $("switchpage").innerHTML = device(p) + "<b>" + esc(p.name) + "</b>" + icon("down");
   $("switchpage").title = "切换页面 · " + p.name;
-  $("ruleLeftGroup").checked = p.rule === "left_group";
   displayDetails();
   verdict();
   canvas.update();

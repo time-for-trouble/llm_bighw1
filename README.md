@@ -63,6 +63,32 @@ UI_AUDIT_ENGINE=mock python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 ### 3. 真实模型模式
 
+#### 服务器微调对比（macOS）
+
+双击 [启动微调对比.command](启动微调对比.command)，按终端提示登录 SSH，等待 [工作台](http://127.0.0.1:8011/) 打开。使用期间保留终端窗口，结束时按 Ctrl+C 释放 GPU。普通 OpenRouter 入口和本入口可以同时运行。
+
+1. 在「案例库」载入「桌面公告页左对齐规则」，或选择本地截图。
+2. 点「两版都测」，先运行微调前，再运行微调后。也可以在左上角选一版，点「开始巡检」单独运行。两版沿用相同图片与规则。
+3. 用「微调前」「微调后」切换查看已返回的结果。两版各自保存标框、复核和撤销记录。导出「全部复核记录」会包含当前版本的模型 ID、底座 revision 和适用的适配器信息。换任务或刷新前请分别导出。
+
+两版共用一个 Qwen2.5-VL-3B-Instruct 实例、同一套预处理和生成参数。微调前（`model_id=base`）临时关闭适配器，微调后（`model_id=qlora`，默认）启用服务器端 `runs/qlora-v1/best`。加载时校验训练配置和权重摘要。只有这个同底座入口提供「两版都测」。
+
+严格校验失败的模型回答保留为文本，最多展示 4096 个字符。此时接口仍返回 `502 INVALID_OUTPUT`，没有可信标框，不能算作零缺陷。可在微调后点击「对照标框与参考修复」检查实际定位及漏检情况。
+
+**首次在另一台 Mac 配置**时，在仓库根目录新建 Git 忽略的 `.env.ssh`，填写 SSH 配置。密码只交给 SSH 输入。先通过可信渠道核对新服务器的主机指纹。
+
+```sshconfig
+Host ui-audit
+  HostName YOUR_SERVER
+  Port YOUR_PORT
+  User YOUR_USER
+  StrictHostKeyChecking yes
+```
+
+启动器需要 Git 工作区。服务器应已有 `/opt/miniconda3/envs/ui-audit/bin/python`、对应的模型缓存和 `$HOME/llm_bighw1/runs/qlora-v1/best`。启动器仅同步工作台、模型代码、校验文件、配置和案例到独立临时目录，保留服务器训练仓库原状。截图和工作台请求通过 SSH 转发到服务器，服务仅监听私有 Unix 套接字。不会上传本机 `.env` 或调用 OpenRouter。可用 `UI_AUDIT_PORT` 修改本机端口。
+
+#### OpenRouter 跨模型演示
+
 使用 OpenRouter 时，截图将发送至外部模型。此处的 `base` 和 `qlora` 是服务路由名，具体模型由配置决定。只有同一底座和同一测试集的微调前后对照才适合比较微调收益。请勿上传敏感截图。
 
 ```bash
@@ -87,6 +113,8 @@ API Key 只由后端读取，不从浏览器提交。也可通过 `model.local_r
 OpenRouter 临时模型使用相同的 JSON Schema 和 0–1000 归一化坐标提示。运行时校验后转换为
 Contract v1 所需的原图像素坐标。模型输出非法时，服务返回 `502 INVALID_OUTPUT`。
 发布包仅保留 `.env.example`，排除真实 `.env` 及其他 `.env.*` 配置文件。
+
+#### 本机 CUDA 推理
 
 本地模型需要准备底座、GPU 环境及相应依赖。
 

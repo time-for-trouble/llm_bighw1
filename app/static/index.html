@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>UI-Audit · 视觉巡检工作台</title>
-    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="stylesheet" href="/static/styles.css?v=model-switch" />
     <link rel="stylesheet" href="/static/glass.css" />
     <link rel="icon" href="data:," />
   </head>
@@ -15,12 +15,12 @@
           <span class="emblem" data-icon="logo"></span>
           <h1>UI-Audit</h1>
           <span class="sep"></span><span id="engineBadge" class="flag">连接中</span>
-          <div id="modelSwitch" class="soft pill" role="group" aria-label="截图巡检模型 · 跨模型对比" hidden>
-            <button type="button" data-model="openrouter-base" aria-pressed="false">
-              <span>微调前</span><small>Gemma</small>
+          <div id="modelSwitch" class="soft pill" role="group" aria-label="截图巡检模型" hidden>
+            <button type="button" data-engine="base" aria-pressed="false">
+              <span>微调前</span>
             </button>
-            <button type="button" data-model="openrouter-qlora" aria-pressed="false">
-              <span>微调后</span><small>DeepSeek</small>
+            <button type="button" data-engine="qlora" aria-pressed="false">
+              <span>微调后</span>
             </button>
           </div>
         </div>
@@ -61,6 +61,7 @@
         <button id="scope" class="glassbtn" hidden title="取消复核筛选"></button
         ><label id="ruleLabel"><input type="checkbox" id="ruleLeftGroup" /> 检查主按钮左对齐</label>
         <button class="primary" id="runAuditBtn" data-icon="logo">开始巡检</button>
+        <button id="runBothBtn" class="glassbtn" data-icon="columns" hidden>两版都测</button>
         <button id="cancelAuditBtn" class="glassbtn">取消</button>
         <button id="retryAuditBtn" class="glassbtn">重试</button
         ><button id="dismissError" hidden>返回当前任务</button>
@@ -222,6 +223,10 @@
           </div>
           <div class="scroll">
             <div id="resultNote"></div>
+            <section id="rawAnswer" hidden>
+              <h3>模型原始回答</h3>
+              <pre id="rawText"></pre>
+            </section>
             <div id="issues"></div>
             <section class="details" id="details"></section>
             <div id="referenceSection" hidden>
@@ -421,7 +426,7 @@
       </form>
     </dialog>
     <div class="sr" id="status" role="status"></div>
-    <script type="module" src="/static/app.js"></script>
+    <script type="module" src="/static/app.js?v=model-switch"></script>
     <script type="module" src="/static/glass.js"></script>
   </body>
 </html>

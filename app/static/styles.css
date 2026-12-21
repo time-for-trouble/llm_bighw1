@@ -2804,17 +2804,11 @@ form p {
   background: #eaf2ffb8;
 }
 #modelSwitch button {
-  flex-direction: column;
-  gap: 1px;
   width: 86px;
-  min-height: 42px;
-  line-height: 1.25;
+  min-height: 36px;
+  font-size: 0.875rem;
   padding: 4px 7px;
-}
-#modelSwitch small {
-  color: inherit;
-  font-size: 0.75rem;
-  font-weight: 530;
+  white-space: nowrap;
 }
 #modelSwitch [aria-pressed="true"] span::before {
   content: "";
@@ -2857,7 +2851,27 @@ form p {
   }
   #modelSwitch button {
     flex: 1;
-    flex-direction: row;
-    gap: 5px;
+    min-height: 42px;
   }
+}
+#statusCard.is-raw {
+  color: #764413;
+  background: #fff6e3ed;
+}
+#rawAnswer {
+  margin: 6px 7px 12px;
+}
+#rawAnswer h3 {
+  font-size: 0.875rem;
+  margin: 0 0 8px;
+}
+#rawText {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  background: #f7f9ffdc;
+  border-radius: 12px;
+  padding: 12px;
+  font: 0.8125rem/1.65 ui-monospace, monospace;
+  margin: 0;
+  user-select: text;
 }

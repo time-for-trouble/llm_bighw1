@@ -59,3 +59,57 @@ def test_real_qwen_lora_gradient_and_reload(tmp_path):
     with torch.no_grad():
         after = restored(**inputs, use_cache=False).logits
     torch.testing.assert_close(before, after)
+
+
+def test_local_model_switch_restores_adapter_after_invalid_output(monkeypatch):
+    from contextlib import contextmanager
+    from fastapi.testclient import TestClient
+    from app.config import AppConfig
+    from app.main import create_app
+    from model.data import REPO_ROOT
+    from model.local_runtime import LocalQwenEngine
+    from model.runtime import InvalidOutputError
+
+    class Backbone:
+        enabled = True
+
+        @contextmanager
+        def disable_adapter(self):
+            self.enabled = False
+            try:
+                yield
+            finally:
+                self.enabled = True
+
+    metadata = {"adapter_sha256": "a" * 64, "adapter_epoch": 1, "inference_signature": {"revision": "rev"}}
+    engine = LocalQwenEngine(Backbone(), None, load_settings().model, None, metadata)
+    calls = []
+
+    def predict(image, rule):
+        calls.append((engine.model.enabled, rule))
+        if not engine.model.enabled:
+            engine.last_trace = {"raw_text": "unparsed", "failure_reason": "truncated"}
+            raise InvalidOutputError("incomplete")
+        return {"defects": []}
+
+    monkeypatch.setattr(engine, "predict", predict)
+    cfg = AppConfig(engine_mode="qlora", model_provider="local", model_module="model.local_runtime")
+    png = (REPO_ROOT / "contracts/fixtures/button.png").read_bytes()
+    with TestClient(create_app(cfg, engine_override=engine)) as client:
+        health = client.get("/api/v1/health").json()
+        options = {item["id"]: item for item in health["models"]}
+        assert set(options) == {"base", "qlora"}
+        assert options["base"]["name"] == options["qlora"]["name"]
+        assert "adapter_sha256" not in options["base"]
+        assert options["qlora"]["adapter_sha256"] == "a" * 64
+        for mode, status in [("qlora", 200), ("base", 502), ("qlora", 200), ("openrouter-base", 422)]:
+            res = client.post("/api/v1/audit", files={"file": ("s.png", png, "image/png")},
+                              data={"model_id": mode, "rule": "left_group"})
+            assert res.status_code == status
+            if status == 200:
+                assert res.json()["engine"] == mode
+            if status == 502:
+                assert res.json()["error"]["code"] == "INVALID_OUTPUT"
+                assert "unparsed" in res.json()["error"]["message"]
+            assert engine.model.enabled
+    assert calls == [(True, "left_group"), (False, "left_group"), (True, "left_group")]

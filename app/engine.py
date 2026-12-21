@@ -58,8 +58,12 @@ class ModelChoice:
     def describe(self) -> dict[str, Any]:
         info = {"id": self.id, "engine": self.mode, "provider": self.provider,
                 "name": getattr(self.engine, "model_name", self.mode)}
-        if self.provider == "local" and self.mode == "qlora":
-            info["adapter_sha256"] = getattr(self.engine, "metadata", {}).get("adapter_sha256")
+        if self.provider == "local":
+            metadata = getattr(self.engine, "metadata", {})
+            info["revision"] = metadata.get("inference_signature", {}).get("revision")
+            if self.mode == "qlora":
+                info["adapter_sha256"] = metadata.get("adapter_sha256")
+                info["adapter_epoch"] = metadata.get("adapter_epoch")
         return info
 
 
@@ -92,7 +96,8 @@ class EngineManager:
         self._models = {self.default_id: ModelChoice(self.default_id, mode, provider, self._engine)}
         if mode == "mock":
             return
-        if provider == "local" and mode == "qlora" and hasattr(self._engine, "predict_mode"):
+        if (provider == "local" and mode == "qlora" and callable(getattr(self._engine, "predict_mode", None))
+                and getattr(self._engine, "metadata", {}).get("adapter_sha256")):
             # Both routes share one backbone and one inference lock.
             self._models["base"] = ModelChoice("base", "base", "local", self._engine)
         if self._engine_override is None and (cfg.model_module == "model.runtime" or cfg.offer_openrouter):
@@ -195,6 +200,14 @@ class EngineManager:
         self._ready = True
         self._model_loaded = True
         self._reason = None
+
+    def model_for_log(self, model_id: str | None) -> str:
+        """Log only registered IDs, including when an explicit base request fails validation."""
+        if not self._ready:
+            return self._config.engine_mode
+        if model_id is None:
+            return self.default_id
+        return model_id if model_id in self._models else "unknown"
 
     def health_snapshot(self) -> dict[str, Any]:
         """Return sanitized health status without local paths or stack traces."""

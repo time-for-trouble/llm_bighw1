@@ -1,6 +1,6 @@
 import { $, all, click, hide, active, icon, escape as esc, sourceName, populateIcons, size } from "./ui.js";
-import { request, loadPage, audit, stress, compare } from "./api.js";
-import { state as s, current, replacePages, selectPage, render, switchRun } from "./workspace.js";
+import { request, loadPage, audit, stress, compare } from "./api.js?v=model-switch";
+import { state as s, current, replacePages, selectPage, render, switchRun, otherRun } from "./workspace.js?v=model-switch";
 
 populateIcons();
 let health = null,
@@ -10,29 +10,52 @@ let health = null,
 const MAX_PAGES = 24;
 const modelButtons = all("#modelSwitch button");
 let selectedModel = null;
+let pair = null;
 
 function setupModels(data) {
-  if (!data.ready || data.provider !== "openrouter") return;
-  const models = modelButtons.map((button) => {
-    const model = data.models?.find((m) => m.provider === "openrouter" && m.id === button.dataset.model);
-    if (!model) return null;
-    const family = button.querySelector("small").textContent;
-    const label = model.name.toLowerCase().includes(family.toLowerCase()) ? family : model.name.split("/").pop();
-    button.querySelector("small").textContent = label;
-    button.title = "OpenRouter · " + model.name + "（跨模型对比）";
-    return { ...model, label };
+  if (!data.ready || !["local", "openrouter"].includes(data.provider)) return;
+  const local = data.provider === "local";
+  const models = modelButtons.map((button) =>
+    data.models?.find((m) => m.provider === data.provider && m.engine === button.dataset.engine),
+  );
+  if (!models.every(Boolean) || !models.some((m) => m.id === data.default_model)) return;
+  const [before, after] = models;
+  if (local && (!after.adapter_sha256 || before.name !== after.name || before.revision !== after.revision)) return;
+
+  const comparisonName = local ? "同一底座微调对比" : "OpenRouter 跨模型对比";
+  document.title = "UI-Audit · " + comparisonName;
+  $("modelSwitch").setAttribute("aria-label", comparisonName);
+  modelButtons.forEach((button, i) => {
+    const model = models[i];
+    button.dataset.model = model.id;
+    if (local) {
+      model.label = i ? "微调后 · QLoRA" : "微调前 · Base";
+      const epoch = model.adapter_epoch ? " · 第 " + model.adapter_epoch + " 轮" : "";
+      button.title = model.name + (i ? " · QLoRA " + model.adapter_sha256.slice(0, 12) + epoch : " · 已禁用适配器");
+    } else {
+      const family = ["Gemma", "DeepSeek"].find((v) => model.name.toLowerCase().includes(v.toLowerCase()));
+      model.label = family || model.name.split("/").pop();
+      button.title = "OpenRouter · " + model.name + "（跨模型对比）";
+    }
+    button.onclick = () => {
+      if (!running && s.type === "screenshots") selectModel(model);
+    };
   });
-  if (!models.every(Boolean)) return;
-  selectedModel = models.find((model) => model.id === data.default_model);
-  if (selectedModel) modelButtons.forEach((button, i) => (button.onclick = () => selectModel(models[i])));
+  if (local) pair = models;
+  selectedModel = models.find((m) => m.id === data.default_model);
+}
+
+function peerPages() {
+  if (!pair || s.type !== "screenshots") return [];
+  return otherRun(pair.find((m) => m !== selectedModel).id) || [];
 }
 
 function selectModel(next) {
-  if (running || s.type !== "screenshots" || selectedModel === next) return;
+  if (selectedModel === next) return;
   const previous = selectedModel;
   selectedModel = next;
   switchRun(previous.id, next.id);
-  if (!current()) return engineLabel();
+  if (running || !current()) return engineLabel();
   const finished = s.pages.filter((p) => p.result || p.error).length;
   if (!finished) ready();
   else if (finished === s.pages.length) summarize();
@@ -42,8 +65,9 @@ function selectModel(next) {
 function engineLabel() {
   const engine = s.type === "screenshots" ? (selectedModel?.engine ?? health?.engine) : current()?.result?.engine;
   const remote = health?.provider === "openrouter" && s.type === "screenshots";
-  hide("modelSwitch", !remote || !selectedModel);
-  hide("engineBadge", remote && !!selectedModel);
+  const switching = s.type === "screenshots" && !!selectedModel;
+  hide("modelSwitch", !switching);
+  hide("engineBadge", switching);
   for (const button of modelButtons) active(button, selectedModel?.id === button.dataset.model);
   $("engineBadge").dataset.engine = engine || "";
   $("engineBadge").textContent = !engine
@@ -62,6 +86,9 @@ function status(kind, title, detail = "", action = null) {
   $("statusDetail").textContent = detail;
   const ready = kind === "ready";
   hide("ruleLabel", !ready || s.pages.some((p) => p.caseId));
+  const hasPeer = peerPages().some((p) => p.result || p.error);
+  $("ruleLeftGroup").disabled = hasPeer;
+  hide("runBothBtn", !ready || !pair || hasPeer);
   hide("runAuditBtn", !ready);
   $("runAuditBtn").disabled = !ready || !health?.ready;
   hide("cancelAuditBtn", kind !== "loading");
@@ -85,7 +112,19 @@ function summarize() {
       " ms" +
       (health?.engine === "mock" ? " · 模拟结果仅供演示" : "") +
       (n ? "" : "。截图无法测出键盘焦点、读屏语义或完整可访问性。");
+  const peer = peerPages();
+  const comparison = peer.length && peer.every((p) => p.result || p.error)
+    ? (selectedModel.engine === "qlora" ? "微调前" : "微调后") + " · " + runSummary(peer)
+    : "";
+  if (comparison) detail += "　" + comparison;
   if (failures) {
+    const rawCount = s.pages.filter((p) => p.rawText).length;
+    if (rawCount === failures) {
+      const title = count === 1 ? "仅返回原始回答" : rawCount + " 页仅返回原始回答";
+      const reason = count === 1 ? s.pages[0].error : "部分回答未通过格式校验，请逐页查看。";
+      status("raw", selectedModel.label + " · " + title, reason + "　" + comparison, run);
+      return;
+    }
     const title = failures < count ? failures + " 页失败，已保留成功结果" : "巡检失败";
     const prefix = selectedModel ? selectedModel.label + " · " : "";
     status("error", prefix + title, s.pages.find((p) => p.error).error, run);
@@ -103,9 +142,23 @@ function summarize() {
     detail,
   );
 }
+function runSummary(pages) {
+  const raw = pages.filter((p) => p.rawText).length;
+  const failed = pages.filter((p) => p.error && !p.rawText).length;
+  const summary = [];
+  if (pages.some((p) => p.result)) summary.push(pages.reduce((n, p) => n + p.defects.length, 0) + " 处疑点");
+  if (raw) summary.push(raw + " 页仅返回原始回答");
+  if (failed) summary.push(failed + " 页失败");
+  return summary.join("，");
+}
 function ready() {
   if (health && !health.ready)
     return status("error", "截图引擎未就绪", (health.reason || "") + "请检查配置后刷新页面。");
+  if (pair) {
+    const rule = peerPages().some((p) => p.result || p.error) ? "沿用另一版的巡检规则。" : "";
+    return status("ready", "已载入 " + s.pages.length + " 页",
+      selectedModel.name.split("/").pop() + " · " + selectedModel.label + "。截图将送至模型服务器。" + rule);
+  }
   const remote =
     health?.provider === "openrouter"
       ? selectedModel
@@ -119,7 +172,7 @@ function ready() {
 function setBusy(v) {
   s.busy = v;
   for (const button of modelButtons) button.disabled = v;
-  $("outBtn").disabled = v || !s.pages.some((p) => p.result);
+  $("outBtn").disabled = v || !s.pages.some((p) => p.result || p.rawText);
   for (const id of ["new", "gallery", "chooseFileBtn", "browse", "quickStress", "quickDiff"])
     $(id).disabled = v;
 }
@@ -192,30 +245,43 @@ async function loadSources(sources) {
   );
 }
 
-function run() {
-  if (s.type !== "screenshots" || !s.pages.length || running) return;
-  const model = selectedModel;
+async function runPages(signal, model) {
+  // The server has one inference slot. Only retry pages without a valid result.
+  for (const [i, p] of s.pages.entries()) {
+    if (p.result) continue;
+    signal.throwIfAborted();
+    p.error = null;
+    p.rawText = undefined;
+    p.running = true;
+    $("statusTitle").textContent =
+      (model ? model.label + " · " : "") + "正在巡检 " + (i + 1) + " / " + s.pages.length;
+    render();
+    try {
+      await audit(p, signal, model);
+    } catch (e) {
+      signal.throwIfAborted();
+      p.error = e.message || "当前页巡检失败，请重试。";
+      // Explicit local-model requests can include the unparsed answer after the first line.
+      if (model?.provider === "local" && e.code === "INVALID_OUTPUT" && p.error.includes("\n")) {
+        const split = p.error.indexOf("\n");
+        p.rawText = p.error.slice(split + 1);
+        p.error = p.error.slice(0, split);
+      }
+    } finally {
+      p.running = false;
+    }
+    if (p.caseId && p.result) p.other = "/api/v1/cases/" + encodeURIComponent(p.caseId) + "/assets/fixed";
+  }
+}
+function run(both = false) {
+  if (s.type !== "screenshots" || !s.pages.length || running || !health?.ready) return;
   return perform(
     "正在巡检",
     async (signal) => {
-      // The inference service has one resident slot. Keep successful pages on retry.
-      for (const [i, p] of s.pages.entries()) {
-        if (p.result) continue;
+      for (const model of both ? pair : [selectedModel]) {
         signal.throwIfAborted();
-        p.error = null;
-        p.running = true;
-        $("statusTitle").textContent =
-          (model ? model.label + " · " : "") + "正在巡检 " + (i + 1) + " / " + s.pages.length;
-        render();
-        try {
-          await audit(p, signal, model);
-        } catch (e) {
-          signal.throwIfAborted();
-          p.error = e.message || "当前页巡检失败，请重试。";
-        } finally {
-          p.running = false;
-        }
-        if (p.caseId && p.result) p.other = "/api/v1/cases/" + encodeURIComponent(p.caseId) + "/assets/fixed";
+        if (model) selectModel(model);
+        await runPages(signal, model);
       }
       signal.throwIfAborted();
       summarize();
@@ -224,9 +290,11 @@ function run() {
     run,
   );
 }
-click("runAuditBtn", run);
+click("runAuditBtn", () => run());
+click("runBothBtn", () => run(true));
 $("ruleLeftGroup").onchange = (e) => {
-  for (const p of s.pages) if (!p.caseId && !p.result) p.rule = e.target.checked ? "left_group" : "none";
+  for (const p of [...s.pages, ...peerPages()])
+    if (!p.caseId && !p.result) p.rule = e.target.checked ? "left_group" : "none";
 };
 click("chooseFileBtn", () => $("fileInput").click());
 click("fromFile", () => {
@@ -405,7 +473,7 @@ $("compareForm").onsubmit = (e) => {
 
 render();
 status("", "");
-request("health")
+request("health", { cache: "no-store" })
   .then((data) => {
     health = data;
     setupModels(data);
