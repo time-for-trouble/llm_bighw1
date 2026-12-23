@@ -22,7 +22,7 @@ _METRICS = {
 
 
 def read_evidence(image_path: Path, case_id: str) -> dict[str, Any]:
-    """Read the optional sidecar for a registered asset, only for mock or explicit reference."""
+    """Read the sidecar for mock, explicit reference or the guided gallery only."""
     sidecar = image_path.with_name("replay_verification.json")
     if sidecar.is_symlink():
         return {}
@@ -57,6 +57,20 @@ def _measurement_summary(data: dict[str, Any]) -> dict[str, Any]:
         ):
             summary[kind] = {"bbox": defect["bbox"], "metrics": {k: metrics[k] for k in keys}}
     return summary
+
+
+def _confirmed(kind: str, m: dict[str, float]) -> bool:
+    """Recheck measured values against the gallery generator's defect criteria."""
+    if kind == "text_clipping":
+        return m["scrollWidth"] - m["clientWidth"] == m["scrollOverflow"] >= 2
+    if kind == "text_overlap":
+        return min(m["intersectionWidth"], m["intersectionHeight"]) > 0
+    if kind == "low_contrast":
+        return 1 <= m["wcagContrastRatio"] < m["wcagThreshold"]
+    if kind == "image_distortion":
+        a, b = m["renderedRatio"], m["intrinsicRatio"]
+        return min(a, b) > 0 and max(a, b) >= 1.25 * min(a, b)
+    return kind == "element_misalignment" and m["deltaPx"] >= 24
 
 
 class CaseRegistry:
@@ -122,6 +136,31 @@ class CaseRegistry:
         if item is None:
             raise AppError(404, "CASE_NOT_FOUND", "未找到指定的内置样例。")
         return self._safe_asset_path(item[asset])
+
+    def guided_case(self, case_id: str) -> tuple[bytes, dict[str, Any]]:
+        """Bind a demo to its exact screenshot. Never use this for user uploads."""
+        path = self.get_asset_path(case_id, "image")
+        item = self._by_id[case_id]
+        evidence = read_evidence(path, case_id)
+        image = path.read_bytes()
+        measured = _measurement_summary(evidence)
+        defects = evidence.get("referenceTarget", {}).get("defects", [])
+        control = item["image"] == item["normal"] == item["fixed"]
+        if (
+            evidence.get("inputSha256") != hashlib.sha256(image).hexdigest()
+            or evidence.get("rule") != item["rule"]
+            or evidence.get("recoveryDiffPixels") != 0
+            or control != (len(defects) == 0)
+            or len(measured) != len(defects)
+            or not all(_confirmed(kind, row["metrics"]) for kind, row in measured.items())
+        ):
+            raise AppError(409, "INVALID_CASE_EVIDENCE", "案例实测数据不完整或与截图不符，请关闭目标引导后重试。")
+        return image, {
+            "id": case_id, "rule": item["rule"], "width": evidence["width"], "height": evidence["height"],
+            "changed_pixels": evidence.get("bugDiffPixels"),
+            "targets": list(measured),
+            "measurements": [{**d, "metrics": measured[d["type"]]["metrics"]} for d in defects],
+        }
 
     def _lookup_model_replay(
         self,

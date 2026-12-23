@@ -654,6 +654,7 @@ svg {
 .details h3 {
   font-size: var(--section);
   margin-bottom: 7px;
+  word-break: keep-all;
 }
 .details p {
   font-size: 0.875rem;
@@ -2103,6 +2104,19 @@ input[type="checkbox"] {
   line-height: 1.4;
   max-width: 145px;
 }
+#guideOption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 10px 0 16px;
+  color: #303e72;
+}
+#guideEnabled {
+  flex: none;
+}
 #ruleLabel,
 fieldset label {
   display: inline-flex;
@@ -2260,6 +2274,84 @@ fieldset label {
 .details:empty,
 .notice:empty {
   display: none;
+}
+.demo-controls,
+.demo-controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.result-summary:has(#simulateErrors:not([hidden])) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.result-summary:has(#simulateErrors:not([hidden])) #resultNote {
+  margin-block: 0;
+}
+#simulateErrors {
+  flex: none;
+  color: #3345b6;
+  font-size: 0.8rem;
+  padding: 4px 8px;
+}
+.measured-outline,
+#demoBox {
+  position: absolute;
+  pointer-events: none;
+  outline: 2px dashed #b45100;
+  border-radius: 3px;
+  box-shadow: 0 0 0 2px #fff;
+}
+.demo-preview {
+  background: #e5eaf6;
+  padding: 12px;
+  border-radius: 16px;
+}
+#demoArt {
+  max-width: 100%;
+  margin: auto;
+  position: relative;
+}
+#demoImage {
+  display: block;
+  width: 100%;
+}
+#demoBox {
+  outline: 2px solid #3548cd;
+}
+#demoBox span {
+  position: absolute;
+  background: #3548cd;
+  color: white;
+  font: 600 12px/1.6 system-ui;
+  padding: 0 5px;
+  bottom: 100%;
+  left: -2px;
+  white-space: nowrap;
+}
+#demoBox.below span {
+  bottom: auto;
+  top: 100%;
+}
+.demo-controls {
+  margin: 14px 0;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+}
+#demoType {
+  margin: 0;
+  width: auto;
+}
+#demoDistance {
+  width: 110px;
+  min-height: 28px;
+  padding: 0;
+  margin: 0;
+  accent-color: #3548cd;
 }
 .css-hint-box {
   margin-top: 13px;
@@ -2795,5 +2887,277 @@ form p {
   }
   .start button {
     padding-inline: 12px;
+  }
+}
+
+/* Screenshot model selection shares the workbench's segmented control. */
+#modelSwitch {
+  flex: none;
+  background: #eaf2ffb8;
+}
+#modelSwitch button {
+  width: 86px;
+  min-height: 36px;
+  font-size: 0.875rem;
+  padding: 4px 7px;
+  white-space: nowrap;
+}
+#modelSwitch [aria-pressed="true"] span::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 4px;
+  margin: 0 5px 3px 0;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+@media (min-width: 765px) and (max-width: 1010px) {
+  .top:has(#modelSwitch:not([hidden])) {
+    grid-template-columns: auto 1fr auto;
+  }
+  .top:has(#modelSwitch:not([hidden])) .mode {
+    justify-self: center;
+  }
+}
+@media (min-width: 765px) and (max-width: 824px) {
+  .brand:has(#modelSwitch:not([hidden])) h1 {
+    font-size: 1.0625rem;
+  }
+  #modelSwitch button {
+    width: 76px;
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 560px) {
+  .top:has(#modelSwitch:not([hidden])) {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "logo title tools" "model model model" "modes modes modes";
+  }
+  .brand:has(#modelSwitch:not([hidden])) {
+    display: contents;
+  }
+  #modelSwitch {
+    grid-area: model;
+  }
+  #modelSwitch button {
+    flex: 1;
+    min-height: 42px;
+  }
+}
+#statusCard.is-demo {
+  background: #fff4da;
+  color: #704307;
+  border: 1px solid #e8c986;
+}
+#toggleMissDemo[aria-pressed="true"] {
+  background: #fffaf1;
+  border-color: #b98d47;
+}
+#statusCard.is-raw {
+  color: #764413;
+  background: #fff6e3ed;
+}
+#rawAnswer {
+  margin: 6px 7px 12px;
+}
+#rawAnswer h3 {
+  font-size: 0.875rem;
+  margin: 0 0 8px;
+}
+#rawText {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  background: #f7f9ffdc;
+  border-radius: 12px;
+  padding: 12px;
+  font: 0.8125rem/1.65 ui-monospace, monospace;
+  margin: 0;
+  user-select: text;
+}
+
+/* Stress setup and per-viewport comparison */
+#creation:has(#stressForm:not([hidden])) {
+  max-width: min(calc(100% - 24px), 710px);
+  max-height: 94dvh;
+  overflow: auto;
+}
+#creation:has(#stressForm:not([hidden])) .picker {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+}
+#creation:has(#stressForm:not([hidden])) .picker button {
+  min-height: 43px;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 2px;
+  border-radius: 12px;
+}
+#creation:has(#stressForm:not([hidden])) .picker .grow {
+  flex: none;
+}
+#creation:has(#stressForm:not([hidden])) .picker :is(small,.chosen),
+#createError:empty {
+  display: none;
+}
+#stressForm { gap: 16px; }
+#stressForm small, #stressTotal, #stressMatrix small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: var(--small);
+  font-weight: 450;
+  line-height: 1.5;
+}
+#stressForm button[type="button"] {
+  color: var(--accent);
+  min-height: 32px;
+  padding: 4px 6px;
+  font-size: var(--small);
+}
+#stressForm fieldset {
+  display: grid;
+  padding: 0;
+  border: 0;
+  background: none;
+  gap: 8px;
+}
+#stressForm legend {
+  padding: 0 0 8px;
+  font-size: .875rem;
+  font-weight: 600;
+}
+#stressForm legend small {
+  display: inline;
+  margin-left: 6px;
+}
+.widths { grid-template-columns: repeat(4,1fr); }
+.scenes { grid-template-columns: repeat(2,1fr); }
+#stressForm fieldset > *:not(legend) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #c0c9e0;
+  border-radius: 12px;
+}
+#stressForm .widths > label { justify-content: center; }
+#stressForm fieldset > :has(:checked) {
+  border-color: #7d8add;
+  background: #edf1ff;
+  color: #25388b;
+}
+#stressForm input[type="checkbox"] { flex: none; margin: 0; }
+.fontScene label { flex: 1; gap: 8px; align-self: stretch; cursor: pointer; }
+#fontScale { padding: 6px; font-size: .875rem; }
+#fontScale:disabled { opacity: .6; }
+#stressMatrix {
+  overflow: auto;
+  font-variant-numeric: tabular-nums;
+  background: #f8faffcf;
+  border-radius: 20px;
+}
+#stressMatrix table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  table-layout: fixed;
+  text-align: left;
+  font-size: .9375rem;
+}
+#stressMatrix th {
+  padding: 14px 16px;
+  font-weight: 620;
+  background: #eef3ff;
+}
+#stressMatrix thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #e5edff;
+  color: #344481;
+}
+#stressMatrix tr > th:first-child { width: clamp(155px, 16vw, 236px); }
+#stressMatrix td, #stressMatrix tbody th {
+  border-top: 1px solid var(--line);
+  height: 1px;
+}
+#stressMatrix td { border-left: 1px solid var(--line); padding: 0; }
+#stressMatrix button {
+  width: 100%;
+  height: 100%;
+  display: block;
+  text-align: left;
+  padding: clamp(10px,1.8vh,22px) 14px;
+  border-radius: 0;
+  min-height: 82px;
+  font-size: inherit;
+  font-weight: 610;
+  outline-offset: -4px;
+}
+#stressMatrix button:hover, #stressMatrix button:focus-visible { background: white; color: var(--accent); }
+#stressMatrix button > span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  justify-content: space-between;
+}
+#stressMatrix b {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 7px;
+  font-size: .75rem;
+  color: #923c16;
+  background: #ffe9d8;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+#stressMatrix button > span > span { font-size: var(--small); color: var(--muted); }
+#stressMatrix td small { text-wrap: pretty; }
+#stressMatrix td small:has(b) { color: #273769; }
+#stressMatrix tr[data-scenario="images"] td small { font-size: .8rem; }
+#stressMatrix tr[data-scenario="images"] td small b { padding-inline: 5px; }
+#stressView { margin-left: auto; }
+#stressMatrix small:empty { display: none; }
+@media (max-width: 1150px) {
+  #stressMatrix button, #stressMatrix th { font-size: .875rem; padding: 10px; }
+}
+@media (max-width: 850px) {
+  #stressMatrix table, #stressMatrix tbody { display: block; }
+  #stressMatrix thead { display: none; }
+  #stressMatrix tbody tr { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(238px,100%),1fr)); }
+  #stressMatrix tr > th:first-child { grid-column: 1/-1; width: 100%; height: auto; }
+  #stressMatrix th small { display: inline; margin-left: 8px; }
+  #stressMatrix td { height: auto; }
+  #stressMatrix button:before {
+    content: attr(data-width) " px";
+    display: block;
+    color: var(--accent);
+    font-size: .8125rem;
+    margin-bottom: 3px;
+  }
+}
+@media (max-width: 600px) {
+  #creation:has(#stressForm:not([hidden])) .picker svg { display: none; }
+  #creation:has(#stressForm:not([hidden])) .picker button { font-size: .8125rem; }
+  #stressForm { gap: 10px; }
+  .widths { grid-template-columns: repeat(2,1fr); }
+  .scenes { grid-template-columns: 1fr; }
+  #stressForm .spread { flex-direction: column; align-items: stretch; }
+  #stressForm .flex { gap: 2px; flex-wrap: wrap; }
+  #stressForm button[type="button"] { padding-inline: 4px; }
+  #stressTotal { margin: 4px 0 8px; }
+  .batch:has(#stressMatrix:not([hidden])) .boardhead .sep { display: none; }
+  .batch:has(#stressMatrix:not([hidden])) #count { width: 100%; font-size: .8125rem; }
+  #stressForm > .spread {
+    position: sticky;
+    bottom: -16px;
+    padding-block: 6px 12px;
+    background: #f5f7ff;
+    border-top: 1px solid var(--line);
   }
 }

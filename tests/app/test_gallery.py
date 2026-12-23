@@ -1,10 +1,14 @@
 """Regression checks for the bundled, independent gallery and its reference evidence."""
 
 from pathlib import Path
+from unittest.mock import patch
+
+import pytest
 
 from PIL import Image, ImageChops
 
 from app.cases import CaseRegistry, read_evidence
+from app.errors import AppError
 from app.mock_engine import MockAuditEngine
 
 CASES = Path(__file__).resolve().parents[2] / "agent-a" / "demo" / "cases"
@@ -51,3 +55,17 @@ def test_reject_replay_for_modified_input(tmp_path: Path) -> None:
     path = tmp_path / "input.png"
     path.write_bytes(b"replaced image")
     assert read_evidence(path, "case-checkout-mobile") == {}
+
+
+def test_guide_rejects_invalid_measurement_or_unbound_screenshot():
+    registry = CaseRegistry(CASES)
+    cid = "case-checkout-mobile"
+    data = read_evidence(registry.get_asset_path(cid, "image"), cid)
+    with patch("app.cases.read_evidence", return_value=data):
+        data["measurements"]["low_contrast"]["metrics"]["wcagContrastRatio"] = 7
+        with pytest.raises(AppError, match="实测数据"):
+            registry.guided_case(cid)
+        data["measurements"]["low_contrast"]["metrics"]["wcagContrastRatio"] = 2
+        del data["inputSha256"]
+        with pytest.raises(AppError, match="实测数据"):
+            registry.guided_case(cid)

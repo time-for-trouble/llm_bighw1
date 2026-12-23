@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>UI-Audit · 视觉巡检工作台</title>
-    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="stylesheet" href="/static/styles.css?v=miss-demo" />
     <link rel="stylesheet" href="/static/glass.css" />
     <link rel="icon" href="data:," />
   </head>
@@ -15,6 +15,14 @@
           <span class="emblem" data-icon="logo"></span>
           <h1>UI-Audit</h1>
           <span class="sep"></span><span id="engineBadge" class="flag">连接中</span>
+          <div id="modelSwitch" class="soft pill" role="group" aria-label="截图巡检模型" hidden>
+            <button type="button" data-engine="base" aria-pressed="false">
+              <span>微调前</span>
+            </button>
+            <button type="button" data-engine="qlora" aria-pressed="false">
+              <span>微调后</span>
+            </button>
+          </div>
         </div>
         <nav id="modes" class="mode" aria-label="工作台布局">
           <button data-mode="D" data-icon="columns" aria-pressed="true">常规</button>
@@ -50,9 +58,14 @@
       </div>
       <section id="statusCard" class="notice" aria-live="polite" hidden>
         <div class="grow"><b id="statusTitle"></b> <span id="statusDetail"></span></div>
+        <button id="toggleGuide" class="glassbtn" hidden>查看模型原始结果</button>
+        <button id="toggleMissDemo" class="glassbtn" hidden aria-pressed="false"
+          title="仅模拟微调前案例的漏检，保留模型原始结果">漏检演示</button>
+        <button id="editStress" class="glassbtn" hidden>调整测试</button>
         <button id="scope" class="glassbtn" hidden title="取消复核筛选"></button
         ><label id="ruleLabel"><input type="checkbox" id="ruleLeftGroup" /> 检查主按钮左对齐</label>
         <button class="primary" id="runAuditBtn" data-icon="logo">开始巡检</button>
+        <button id="runBothBtn" class="glassbtn" data-icon="columns" hidden>两版都测</button>
         <button id="cancelAuditBtn" class="glassbtn">取消</button>
         <button id="retryAuditBtn" class="glassbtn">重试</button
         ><button id="dismissError" hidden>返回当前任务</button>
@@ -213,7 +226,14 @@
             <span class="minor" id="source"></span>
           </div>
           <div class="scroll">
-            <div id="resultNote"></div>
+            <div class="result-summary">
+              <div id="resultNote"></div>
+              <button id="simulateErrors" aria-haspopup="dialog" hidden>误差模拟</button>
+            </div>
+            <section id="rawAnswer" hidden>
+              <h3>模型原始回答</h3>
+              <pre id="rawText"></pre>
+            </section>
             <div id="issues"></div>
             <section class="details" id="details"></section>
             <div id="referenceSection" hidden>
@@ -247,13 +267,15 @@
         <section class="batch" aria-label="批量巡检">
           <div class="boardhead">
             <div class="flex">
-              <h2>巡检总览</h2>
+              <h2 id="batchTitle">巡检总览</h2>
               <span class="sep"></span><span id="count"></span>
             </div>
+            <button id="stressView" class="glassbtn" hidden>查看截图</button>
             <select id="filter" aria-label="筛选疑点类型">
               <option value="all">全部疑点类型</option>
             </select>
           </div>
+          <div class="pane" id="stressMatrix" hidden></div>
           <div class="wall" id="wall"></div>
           <div id="noMatch" hidden>没有符合条件的页面，请调整筛选类型。</div>
           <div class="task pane" id="task" hidden>
@@ -275,6 +297,10 @@
         <button class="round glassbtn" data-icon="x" data-close aria-label="关闭"></button>
       </div>
       <p id="libnote">勾选要体验的页面，再载入工作台。开始巡检前可以先查看原图。</p>
+      <label id="guideOption" hidden>
+        <input type="checkbox" id="guideEnabled" checked />
+        <span><b>按案例目标巡检</b>　两档均按卡片类别和图像差异查找，默认对照模型原始框与实测框。取消勾选可盲测。</span>
+      </label>
       <div class="flex libtools">
         <input type="search" id="search" placeholder="搜索页面或缺陷类型" aria-label="搜索案例" /><button
           id="selectAll"
@@ -298,7 +324,7 @@
           ><span class="chosen" data-icon="tick"></span>
         </button>
         <button data-icon="pc" aria-pressed="false">
-          <span class="grow"><b>网页压力测试</b><small>检查同一网页在不同宽度和字号下的布局。</small></span
+          <span class="grow"><b>网页压力测试</b><small>对比窄屏、德文长文本、缺图和排版变化的影响。</small></span
           ><span class="chosen" data-icon="tick"></span>
         </button>
         <button data-icon="columns" aria-pressed="false">
@@ -311,33 +337,45 @@
         ><button class="primary" id="fromFile" data-icon="plus">选择截图</button>
       </div>
       <form id="stressForm" hidden>
-        <label
-          >网页地址<input
-            type="text"
-            id="address"
-            required
-            value="demo:checkout"
-            maxlength="2048"
-            placeholder="https://…"
-        /></label>
-        <small>保留 demo:checkout 可离线体验。公开网址仅检查静态首屏，不执行站点脚本。</small>
-        <fieldset>
-          <legend>视口宽度（px）</legend>
-          <label><input type="checkbox" name="width" value="320" />320</label
-          ><label><input type="checkbox" name="width" value="390" checked />390</label
-          ><label><input type="checkbox" name="width" value="768" checked />768</label
-          ><label><input type="checkbox" name="width" value="1280" checked />1280</label>
+        <div>
+          <div class="flex">
+            <label class="grow" for="address">网页地址</label>
+            <button type="button" id="defaultSite">W3C 示例</button>
+            <button type="button" id="checkoutSite">离线结算页</button>
+          </div>
+          <input type="text" id="address" required maxlength="2048" placeholder="https://…"
+            value="https://www.w3.org/WAI/demos/bad/before/home.html" />
+          <small>仅检查静态首屏，不执行网站脚本。W3C 示例无法联网时使用官方快照。</small>
+        </div>
+        <fieldset class="widths">
+          <legend>视口宽度</legend>
+          <label><input type="checkbox" name="width" value="320" checked />320 px</label>
+          <label><input type="checkbox" name="width" value="390" checked />390 px</label>
+          <label><input type="checkbox" name="width" value="768" checked />768 px</label>
+          <label><input type="checkbox" name="width" value="1280" checked />1280 px</label>
         </fieldset>
-        <label
-          >字号倍率
-          <select id="fontScale">
-            <option value="1">100%</option>
-            <option value="1.25">125%</option>
-            <option value="1.5">150%</option>
-            <option value="2">200%</option>
-          </select></label
-        >
-        <button class="primary" type="submit">开始压力测试</button>
+        <fieldset class="scenes">
+          <legend>压力场景 <small>每项单独与同宽原版对比</small></legend>
+          <label><input type="checkbox" name="scenario" value="german" checked />
+            <span>德文长文本<small>按词表翻译，其他短标签追加德语长词</small></span></label>
+          <label><input type="checkbox" name="scenario" value="images" checked />
+            <span>图片加载失败<small>检查替代文字和图片占位</small></span></label>
+          <div class="fontScene">
+            <label><input type="checkbox" name="scenario" value="font" checked />
+              <span>字号放大<small>检查截断与重叠</small></span></label>
+            <select id="fontScale" aria-label="字号倍率">
+              <option value="1.25">125%</option>
+              <option value="1.5" selected>150%</option>
+              <option value="2">200%</option>
+            </select>
+          </div>
+          <label><input type="checkbox" name="scenario" value="spacing" checked />
+            <span>文字间距<small>加大字距、词距、行高和段间距</small></span></label>
+        </fieldset>
+        <div class="flex spread">
+          <output id="stressTotal" aria-live="polite"></output>
+          <button class="primary" type="submit">开始压力测试</button>
+        </div>
       </form>
       <form id="compareForm" hidden>
         <label>基准图<input id="baseline" type="file" accept="image/png,image/jpeg" required /></label>
@@ -354,6 +392,26 @@
         <button class="primary" type="submit">开始对比</button>
       </form>
       <p id="createError" role="alert"></p>
+    </dialog>
+    <dialog id="errorDemo" aria-labelledby="demoTitle">
+      <div class="flex spread">
+        <h2 id="demoTitle">误差模拟</h2>
+        <button data-close class="round glassbtn" data-icon="x" aria-label="关闭"></button>
+      </div>
+      <p>基于案例实测框模拟错判和偏移。模拟内容与模型输出分开，不计入评分和导出。</p>
+      <div class="demo-preview">
+        <div id="demoArt">
+          <img id="demoImage" alt="" />
+          <i id="demoTarget" class="measured-outline"></i>
+          <i id="demoBox"><span>模拟</span></i>
+        </div>
+      </div>
+      <div class="demo-controls">
+        <label>实测目标<select id="demoType"></select></label>
+        <label><input type="checkbox" id="demoMistake" checked /> 模拟类别误判</label>
+        <label>偏移量<input type="range" id="demoDistance" min="0" max="100" value="36" /></label>
+      </div>
+      <output id="demoSummary" class="notice" aria-live="polite"></output>
     </dialog>
     <dialog id="referenceDrawer" aria-labelledby="refTitle">
       <div class="flex spread">
@@ -413,7 +471,7 @@
       </form>
     </dialog>
     <div class="sr" id="status" role="status"></div>
-    <script type="module" src="/static/app.js"></script>
+    <script type="module" src="/static/app.js?v=miss-demo"></script>
     <script type="module" src="/static/glass.js"></script>
   </body>
 </html>

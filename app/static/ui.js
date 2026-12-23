@@ -52,8 +52,17 @@ export const types = {
   image_distortion: "图片拉伸",
   element_misalignment: "元素错位",
   horizontal_overflow: "横向越界",
+  text_overflow: "文字越界",
+  image_collapse: "图片占位塌陷",
+  image_missing_alt: "缺少替代文字",
   visual_change: "画面变化",
 };
+export function scenarioName({ scenario, font_scale }) {
+  return {
+    baseline: "原版", german: "德文长文本", images: "图片加载失败",
+    font: "字号放大 " + Math.round(font_scale * 100) + "%", spacing: "文字间距",
+  }[scenario] || "原版";
+}
 export const sourceName = (engine) =>
   ({ mock: "MOCK · 模拟", qlora: "QLoRA", base: "基础模型", pixel_diff: "像素对比", dom: "DOM 实测" })[
     engine

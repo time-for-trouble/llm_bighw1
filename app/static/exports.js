@@ -15,6 +15,16 @@ function json(data, name) {
     "ui-audit-" + name + ".json",
   );
 }
+function reviews(p, defects) {
+  return defects.map((d, i) => ({
+    index: i + 1,
+    type: d.type,
+    original_bbox: d.bbox,
+    corrected_bbox: d.correction || null,
+    decision: d.decision || "pending",
+    label: reviewLabels(p)[d.decision] || "未复核",
+  }));
+}
 function record(p) {
   return {
     name: p.name,
@@ -23,14 +33,20 @@ function record(p) {
     warnings: p.warnings,
     error: p.error || (!p.result ? "未巡检" : undefined),
     original: p.result,
-    reviews: p.defects.map((d, i) => ({
-      index: i + 1,
-      type: d.type,
-      original_bbox: d.bbox,
-      corrected_bbox: d.correction || null,
-      decision: d.decision || "pending",
-      label: reviewLabels(p)[d.decision] || "未复核",
-    })),
+    model: p.model?.name,
+    model_id: p.model?.id,
+    revision: p.model?.revision,
+    adapter_sha256: p.model?.adapter_sha256,
+    adapter_epoch: p.model?.adapter_epoch,
+    recovery: p.recovery?.kind,
+    raw_text: p.recovery?.raw_text ?? p.rawText,
+    rule: p.rule,
+    reviews: reviews(p, p.modelDefects || p.defects),
+    gallery_guidance: p.guide && {
+      ...p.guide,
+      active_view: p.defects === p.measuredDefects ? "measured" : "prediction",
+      measured_reviews: reviews(p, p.measuredDefects),
+    },
   };
 }
 async function png(p) {
@@ -64,6 +80,11 @@ async function png(p) {
     badge(i + 1 + " " + (reviewLabels(p)[d.decision] || ""), x, y >= 25 ? y - 25 : b + 2, color);
   });
   if (p.result.engine === "mock") badge("MOCK · 模拟数据", 0, p.height - 23, "#8c4300");
+  if (p.recovery?.kind === "partial") badge("回答截断 · 仅显示完整条目", 0, p.height - 23, "#8c4300");
+  if (p.guide) {
+    const label = p.guide.reference_only ? "Qwen · 模型原始框" : "目标引导 · 模型原始框";
+    badge(p.defects === p.measuredDefects ? "案例实测校准" : label, 0, p.height - (p.recovery?.kind === "partial" ? 46 : 23), "#303e72");
+  }
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
   if (!blob) throw new Error("无法生成标注图。");
   download(blob, "ui-audit-" + p.result.engine + "-annotated.png");
@@ -74,8 +95,8 @@ export function setupExport(s, current) {
     const all = pages.flatMap((p) => p.defects);
     const done = all.filter((d) => d.decision).length;
     $("totalLabel").textContent =
-      "已巡检 " +
-      pages.filter((p) => p.result).length +
+      "已返回 " +
+      pages.filter((p) => p.result || p.rawText).length +
       " / " +
       pages.length +
       " 页，已复核 " +
@@ -85,6 +106,8 @@ export function setupExport(s, current) {
       " 处。当前页为「" +
       current().name +
       "」。";
+    if (pages.some((p) => p.guide))
+      $("totalLabel").textContent += "复核记录区分模型原始结果和实测校准，原始 JSON 仅含模型输出。";
     $("counts").innerHTML =
       Object.entries(reviewLabels(current()))
         .map(
@@ -106,7 +129,11 @@ export function setupExport(s, current) {
   click("reviewJson", () =>
     json({ version: "review-v1", task: s.type, pages: s.pages.map(record) }, "reviews"),
   );
-  click("exportJsonBtn", () => json(current().result, "result"));
+  click("exportJsonBtn", () => {
+    const p = current();
+    if (p.recovery?.kind === "partial") json({ prediction: p.result, recovery: p.recovery }, "partial");
+    else json(p.result, "result");
+  });
   click("exportPngBtn", () =>
     png(current()).catch(() => ($("totalLabel").textContent = "导出失败，请重试或下载 JSON。")),
   );

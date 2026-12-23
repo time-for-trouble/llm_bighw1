@@ -12,7 +12,7 @@ from PIL import Image
 
 from app.errors import AppError, app_error_handler
 from app.stress import StressRequest, capture, router
-from app.stress_fetch import StaticSource, fetch, parse_url, public_address, resolve
+from app.stress_fetch import CITYLIGHTS, StaticSource, fetch, parse_url, public_address, resolve
 from contracts.validator import validate_bbox
 
 api = FastAPI()
@@ -33,6 +33,8 @@ DEMO = {"url": "demo:checkout", "widths": [320, 390, 1280]}
     {"widths": []}, {"widths": [320, 320]}, {"widths": [319]}, {"widths": [1921]},
     {"widths": [320, 390, 512, 768, 1024]}, {"font_scale": 0.5}, {"font_scale": 2.1},
     {"script": "arbitrary"}, {"font_scale": True},
+    {"scenarios": ["german", "german"]}, {"scenarios": ["script"]},
+    {"scenarios": ["baseline"]}, {"scenarios": "font"},
 ])
 def test_parameter_boundaries(bad):
     assert client.post(ENDPOINT, json={**DEMO, **bad}).status_code == 422
@@ -102,6 +104,45 @@ def test_demo_responsive_and_font_stress():
     assert "text_clipping" in {d["type"] for d in scaled.json()["pages"][0]["defects"]}
 
 
+def test_citylights_offline_scenarios_share_only_same_width_reference(monkeypatch):
+    async def blocked(url):
+        raise AppError(422, "INVALID_PARAMETER", "offline")
+
+    monkeypatch.setattr("app.stress_fetch.resolve", blocked)
+    scenarios = ["german", "images", "font", "spacing"]
+    response = client.post(ENDPOINT, json={
+        "url": CITYLIGHTS, "widths": [390, 1280], "font_scale": 1.5, "scenarios": scenarios,
+    })
+    assert response.status_code == 200, response.text[:240]
+    data = response.json()
+    assert data["source"] == "citylights_snapshot" and data["warnings"]
+    pages = {(p["width"], p["scenario"]): p for p in data["pages"]}
+    assert len(pages) == len(data["pages"]) == 10
+    for (width, scenario), p in pages.items():
+        base = pages[width, "baseline"]
+        metrics = p["metrics"]
+        assert p["font_scale"] == (1.5 if scenario == "font" else 1)
+        assert metrics["overflow_delta_px"] == metrics["overflow_px"] - base["metrics"]["overflow_px"]
+        assert (metrics["failed_images"] > 0) == (scenario == "images")
+        assert (metrics["changed_texts"] > 0) == (scenario == "german")
+        assert p["new_count"] == sum(d.get("new", False) for d in p["defects"])
+        for d in p["defects"]:
+            assert not validate_bbox(d["bbox"], width, p["height"])
+            assert "key" not in d
+            if scenario != "baseline" and d["type"] == "horizontal_overflow" and width == 390:
+                assert not d["new"]
+    assert pages[390, "baseline"]["metrics"]["overflow_px"] >= 410
+    assert pages[1280, "baseline"]["metrics"]["overflow_px"] == 0
+    assert pages[390, "font"]["metrics"]["overflow_delta_px"] > 0
+    for scenario in ["german", "spacing"]:
+        assert any(d["type"] == "text_overflow" and d["new"] for d in pages[1280, scenario]["defects"])
+    assert {"image_missing_alt", "image_collapse"} <= {
+        d["type"] for d in pages[390, "images"]["defects"] if d["new"]
+    }
+    # Fallback is strictly limited to the official demonstration URL.
+    assert client.post(ENDPOINT, json={**DEMO, "url": CITYLIGHTS + "?other"}).status_code == 422
+
+
 def test_browser_is_offline_and_ignores_page_scripts(monkeypatch):
     requests = []
     html = b"""<!doctype html><html><head>
@@ -110,6 +151,7 @@ def test_browser_is_offline_and_ignores_page_scripts(monkeypatch):
       <script src="/app.js"></script></head>
       <body><h1>Heading</h1><p>Overlapping text</p>
       <img src="http://127.0.0.1/no"><img src="/test.png">
+      <img src="/test.png" alt="named">
       <script>document.body.remove()</script></body></html>"""
     css = b"""h1,p{position:absolute;top:50px;left:60px;margin:0;color:#aaa}
              img{width:40px;height:100px;}"""
@@ -130,7 +172,7 @@ def test_browser_is_offline_and_ignores_page_scripts(monkeypatch):
 
     async def run():
         monkeypatch.setattr("app.stress_fetch.resolve", pinned)
-        spec = StressRequest(url="https://example.org/", widths=[390, 1280])
+        spec = StressRequest(url="https://example.org/", widths=[390, 1280], scenarios=["images", "spacing"])
         async with httpx.AsyncClient(transport=httpx.MockTransport(handle)) as transport:
             source = StaticSource(transport)
             await source.load(spec.url)
@@ -140,6 +182,10 @@ def test_browser_is_offline_and_ignores_page_scripts(monkeypatch):
     assert sorted(requests) == ["https://93.184.216.34/", "https://93.184.216.34/styles.css",
                                 "https://93.184.216.34/test.png"]
     for page in payload["pages"]:
+        if page["scenario"] == "images":
+            assert page["metrics"]["failed_images"] == 2
+            assert [d["type"] for d in page["defects"] if d["new"]].count("image_missing_alt") == 1
+            continue
         assert {"low_contrast", "text_overlap", "image_distortion"} <= {
             d["type"] for d in page["defects"]
         }

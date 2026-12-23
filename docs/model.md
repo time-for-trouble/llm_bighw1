@@ -1,6 +1,6 @@
 # Agent B｜模型微调、推理与评测操作说明
 
-当前 B 的代码提供两条可通过配置切换的真实模型路径。现阶段 OpenRouter Demo 使用 Gemma 与 DeepSeek，后续训练使用固定 revision 的 Qwen2.5-VL-3B-Instruct 与 QLoRA。图文实验结果见 [微调前后效果对比](../reports/model/微调前后效果对比.md)。
+工作台默认通过 SSH 调用服务器上固定版本的 Qwen2.5-VL-3B-Instruct。微调前禁用适配器，微调后启用项目训练的 QLoRA 最佳权重。图文实验结果见 [微调前后效果对比](../reports/model/微调前后效果对比.md)。
 
 ## 1. 文件入口
 
@@ -9,8 +9,9 @@
 | `model/prepare_data.py` | 校验 A 的图片、标签与划分，执行真实 Qwen CPU 预处理 |
 | `model/qwen_io.py` | 共享图像网格、坐标映射、提示词、assistant-only 标签和严格解析 |
 | `model/train.py` | NF4 底座、语言注意力 LoRA、梯度训练、验证选型及保存复载 |
-| `model/local_runtime.py` | 后续加载同一 Qwen 底座或本项目训练 adapter |
-| `model/runtime.py` | 当前 OpenRouter 真实 Demo |
+| `model/local_runtime.py` | 在同一 Qwen 底座上启用或禁用项目训练的适配器 |
+| `app/ssh_qwen.py` | 校验两档模型身份并通过 SSH 隧道请求推理 |
+| `model/runtime.py` | 复现旧版 OpenRouter 对照实验 |
 | `configs/model/qlora.yaml` | 底座 revision、分辨率、优化器、LoRA 与训练超参数 |
 | `eval/compare.py` | 两组逐图首次推理、配对指标、原始回答存档与离线复算 |
 | `eval/plot_report.py` | 依据实际预测、真值与预处理记录重建图表 |
@@ -28,7 +29,7 @@ python -m pytest tests/model tests/app -q
 
 如果浏览器测试环境已经安装系统 Chrome，Windows PowerShell 可以先设置 `$env:UI_AUDIT_CHROME_PATH="C:/Program Files/Google/Chrome/Application/chrome.exe"`，其他平台可以用 Playwright 安装 Chromium。
 
-API 对照需在根目录 `.env` 填写 `OPENROUTER_API_KEY`。目前两个 ID 已提供默认值。
+以下命令仅用于复现历史跨模型实验。运行时截图会发送至 OpenRouter，需配置 `OPENROUTER_API_KEY`。Qwen 工作台无需此配置。
 
 ```env
 UI_AUDIT_PROVIDER=openrouter
@@ -144,7 +145,7 @@ python -m eval.plot_report --run runs/compare-test --output runs/compare-test/fi
 
 ## 6. 在现有 UI 切换本地模型
 
-当前 Demo 继续通过 `model.runtime` 读取 OpenRouter 配置。真实微调完成后，在具备 CUDA 的服务环境把模型模块切换为 `model.local_runtime`。
+macOS 使用[服务器微调对比启动器](../启动微调对比.command)，具体配置见 [README](../README.md)。只需启动一次即可选择「微调前」「微调后」或「两版都测」。如直接在 CUDA 主机运行工作台，可使用以下命令。
 
 Windows PowerShell 的 Base 启动方式。
 

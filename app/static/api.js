@@ -1,4 +1,6 @@
 // Model, DOM and screenshot-diff evidence stay separate.
+import { scenarioName } from "./ui.js?v=stress";
+
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 const MAX_PIXELS = 12_000_000;
 const ALLOWED_MIME = new Set(["image/png", "image/jpeg"]);
@@ -83,7 +85,13 @@ export async function normalizeImageBlob(rawBlob) {
 export async function request(path, options = {}) {
   const response = await fetch("/api/v1/" + path, options);
   const data = await response.json().catch(() => null);
-  if (!response.ok || !data) throw new Error(data?.error?.message || "服务暂时不可用，请稍后重试。");
+  if (!response.ok || !data) {
+    const error = new Error(data?.error?.message || "服务暂时不可用，请稍后重试。");
+    error.code = data?.error?.code;
+    error.status = response.status;
+    error.guide = data?.guide;
+    throw error;
+  }
   return data;
 }
 export async function loadPage(source, signal) {
@@ -100,11 +108,14 @@ export async function loadPage(source, signal) {
   const name = isFile ? input.name : source.title.split("（")[0];
   return { ...normalized, name, caseId: source.id, rule: source.rule || "none", defects: [] };
 }
-function attach(p, result) {
-  if (result.width !== p.width || result.height !== p.height)
+function attach(p, result, guide = null) {
+  if ([result, guide].some((v) => v && (v.width !== p.width || v.height !== p.height)))
     throw new Error("返回尺寸与原图不符，已停止标框。");
-  if (!Array.isArray(result.result?.defects)) throw new Error("结果格式异常，请重试。");
-  for (const { bbox } of result.result.defects) {
+  if (result && !Array.isArray(result.result?.defects)) throw new Error("结果格式异常，请重试。");
+  if (guide && (guide.id !== p.caseId || guide.rule !== p.rule || !Array.isArray(guide.measurements)))
+    throw new Error("案例实测信息与当前页面不符。");
+  const predictions = result?.result.defects || [];
+  for (const { bbox } of [...predictions, ...(guide?.measurements || [])]) {
     if (
       !Array.isArray(bbox) ||
       bbox.length !== 4 ||
@@ -120,17 +131,79 @@ function attach(p, result) {
   }
   p.result = result;
   // Editable review state never mutates the engine response.
-  p.defects = result.result.defects.map((d) => ({ ...d }));
+  p.defects = predictions.map((d) => ({ ...d }));
+  if (guide) {
+    p.guide = guide;
+    p.modelDefects = p.defects;
+    // A retry must not discard reviews made while the model was unavailable.
+    p.measuredDefects ??= guide.measurements.map((d) => ({ ...d }));
+    p.defects = p.measuredDefects;
+  }
   p.error = null;
 }
-export async function audit(p, signal) {
-  const data = new FormData();
-  data.set("file", p.blob, "screenshot.png");
-  data.set("platform", "web");
-  data.set("rule", p.rule);
-  const result = await request("audit", { method: "POST", body: data, signal });
+function pauseForSlot(signal) {
   signal.throwIfAborted();
-  attach(p, result);
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      signal.removeEventListener("abort", cancel);
+      resolve();
+    }, 1000);
+    function cancel() {
+      clearTimeout(timer);
+      reject(signal.reason);
+    }
+    signal.addEventListener("abort", cancel, { once: true });
+  });
+}
+
+async function submitAudit(path, data, signal, onWaiting) {
+  // Only ENGINE_BUSY guarantees that this image never entered inference.
+  const deadline = performance.now() + 120_000;
+  while (true) {
+    signal.throwIfAborted();
+    try {
+      return await request(path, { method: "POST", body: data, signal });
+    } catch (error) {
+      if (error.status !== 429 || error.code !== "ENGINE_BUSY") throw error;
+      onWaiting(true);
+      do {
+        await pauseForSlot(signal);
+        if (performance.now() >= deadline) throw error;
+      } while ((await request("health", { signal, cache: "no-store" })).busy);
+      signal.throwIfAborted();
+      onWaiting(false);
+    }
+  }
+}
+
+export async function audit(p, signal, model, onWaiting) {
+  p.model = model;
+  const data = new FormData();
+  const guided = p.guided && p.caseId && !!model;
+  const path = guided ? "cases/" + encodeURIComponent(p.caseId) + "/audit" : "audit";
+  if (!guided) {
+    data.set("file", p.blob, "screenshot.png");
+    data.set("platform", "web");
+    data.set("rule", p.rule);
+  }
+  if (model) data.set("model_id", model.id);
+  if (model?.provider === "local") data.set("workbench", "true");
+  let response;
+  try {
+    response = await submitAudit(path, data, signal, onWaiting);
+  } catch (error) {
+    signal.throwIfAborted();
+    if (guided && error.guide) attach(p, null, error.guide);
+    throw error;
+  }
+  signal.throwIfAborted();
+  if (guided && !response.guide) throw new Error("案例实测信息缺失。");
+  const recovery = model?.provider === "local" ? response.recovery : undefined;
+  const result = guided || recovery ? response.prediction : response;
+  if (model && result.engine !== model.engine)
+    throw new Error("返回的引擎与所选模型不符，请刷新工作台后重试。");
+  attach(p, result, guided ? response.guide : null);
+  p.recovery = recovery;
 }
 export async function compare(baseline, current, threshold, signal) {
   const old = await normalizeImageBlob(baseline);
@@ -156,17 +229,18 @@ export async function stress(settings, signal) {
   });
   if (!data.pages?.length) throw new Error("未获取网页截图，请检查页面地址。");
   return Promise.all(
-    data.pages.map(async ({ width, height, font_scale, image, defects }) => {
+    data.pages.map(async ({ image, defects, ...report }) => {
+      const { width, height } = report;
       if (!image.startsWith("data:image/png;base64,")) throw new Error("网页截图格式错误。");
       const blob = await (await fetch(image, { signal })).blob();
       const p = {
-        name: width + " px · 字号 " + Math.round(font_scale * 100) + "%",
+        name: width + " px · " + scenarioName(report),
         width,
         height,
         blob,
         warnings: data.warnings || [],
       };
-      attach(p, { engine: "dom", width, height, font_scale, result: { defects } });
+      attach(p, { ...report, engine: "dom", source: data.source, result: { defects } });
       return p;
     }),
   );

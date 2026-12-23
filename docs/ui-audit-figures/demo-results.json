@@ -1,0 +1,137 @@
+{
+  "100%": {
+    "390": [
+      {
+        "type": "text_clipping",
+        "bbox": [
+          37,
+          541,
+          161,
+          592
+        ],
+        "explanation": "文字超出容器，水平方向 64 px 的内容被裁切。",
+        "repair_advice": "允许文字换行，并根据内容调整容器尺寸。",
+        "css_hint": "white-space: normal; height: auto; overflow-wrap: anywhere;"
+      },
+      {
+        "type": "low_contrast",
+        "bbox": [
+          37,
+          605,
+          353,
+          627
+        ],
+        "explanation": "纯色文字与背景的计算对比度约为 2.24∶1，低于当前字号的 4.5∶1 阈值。",
+        "repair_advice": "增加文字与底色的明暗差异，再检查实际可读性。",
+        "css_hint": null
+      }
+    ],
+    "768": [],
+    "1280": [],
+    "320": [
+      {
+        "type": "horizontal_overflow",
+        "bbox": [
+          18,
+          132,
+          320,
+          341
+        ],
+        "explanation": "页面横向超出视口 62 px，部分内容需要横向滚动。",
+        "repair_advice": "检查固定宽度和最小宽度，确保容器能随视口收缩。",
+        "css_hint": "max-width: 100%; min-width: 0;"
+      },
+      {
+        "type": "text_clipping",
+        "bbox": [
+          37,
+          541,
+          161,
+          592
+        ],
+        "explanation": "文字超出容器，水平方向 64 px 的内容被裁切。",
+        "repair_advice": "允许文字换行，并根据内容调整容器尺寸。",
+        "css_hint": "white-space: normal; height: auto; overflow-wrap: anywhere;"
+      },
+      {
+        "type": "low_contrast",
+        "bbox": [
+          37,
+          605,
+          283,
+          649
+        ],
+        "explanation": "纯色文字与背景的计算对比度约为 2.24∶1，低于当前字号的 4.5∶1 阈值。",
+        "repair_advice": "增加文字与底色的明暗差异，再检查实际可读性。",
+        "css_hint": null
+      }
+    ]
+  },
+  "diff": {
+    "width": 1280,
+    "height": 800,
+    "engine": "pixel_diff",
+    "threshold": 12,
+    "changed_pixels": 27690,
+    "region_count": 2,
+    "elapsed_ms": 17,
+    "result": {
+      "defects": [
+        {
+          "type": "visual_change",
+          "bbox": [
+            847,
+            173,
+            1132,
+            338
+          ],
+          "changed_pixels": 23145,
+          "explanation": "此区域有 23,145 个像素的颜色变化超过阈值 12。",
+          "repair_advice": "对照基准图核对文字、间距和配色。若属于预期改动，请标为预期变化。",
+          "css_hint": null
+        },
+        {
+          "type": "visual_change",
+          "bbox": [
+            794,
+            469,
+            950,
+            508
+          ],
+          "changed_pixels": 4545,
+          "explanation": "此区域有 4,545 个像素的颜色变化超过阈值 12。",
+          "repair_advice": "对照基准图核对文字、间距和配色。若属于预期改动，请标为预期变化。",
+          "css_hint": null
+        }
+      ]
+    }
+  },
+  "150%": {
+    "1280": [
+      {
+        "type": "text_clipping",
+        "bbox": [
+          732,
+          503,
+          953,
+          566
+        ],
+        "explanation": "文字超出容器，水平方向 40 px 的内容被裁切。",
+        "repair_advice": "允许文字换行，并根据内容调整容器尺寸。",
+        "css_hint": "white-space: normal; height: auto; overflow-wrap: anywhere;"
+      }
+    ]
+  },
+  "fixed": {
+    "width": 1280,
+    "height": 800,
+    "engine": "pixel_diff",
+    "threshold": 0,
+    "changed_pixels": 0,
+    "region_count": 0,
+    "elapsed_ms": 2,
+    "result": {
+      "defects": []
+    }
+  }
+}
