@@ -179,7 +179,7 @@ async function submitAudit(path, data, signal, onWaiting) {
 export async function audit(p, signal, model, onWaiting) {
   p.model = model;
   const data = new FormData();
-  const guided = p.guided && p.caseId && model?.provider === "openrouter";
+  const guided = p.guided && p.caseId && !!model;
   const path = guided ? "cases/" + encodeURIComponent(p.caseId) + "/audit" : "audit";
   if (!guided) {
     data.set("file", p.blob, "screenshot.png");

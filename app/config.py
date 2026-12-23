@@ -88,6 +88,8 @@ class AppConfig:
     version: str = CONTRACT_VERSION
     model_provider: str = "local"
     offer_openrouter: bool = False
+    qwen_socket: str | None = None
+    inference_only: bool = False
 
     @classmethod
     def from_env(cls) -> AppConfig:
@@ -103,7 +105,9 @@ class AppConfig:
         replay_raw = os.environ.get("UI_AUDIT_REPLAY_DIR", "").strip()
         replay_dir = Path(replay_raw) if replay_raw else resolve_default_replay_dir()
 
-        model_module = os.environ.get("UI_AUDIT_MODEL_MODULE", "model.runtime").strip() or "model.runtime"
+        provider = os.environ.get("UI_AUDIT_PROVIDER", "local").strip().lower()
+        default_module = "model.runtime" if provider == "openrouter" else "model.local_runtime"
+        model_module = os.environ.get("UI_AUDIT_MODEL_MODULE", "").strip() or default_module
 
         return cls(
             engine_mode=engine_mode,
@@ -115,6 +119,8 @@ class AppConfig:
             replay_dir=replay_dir,
             model_module=model_module,
             mock_delay_ms=_parse_int_env("UI_AUDIT_MOCK_DELAY_MS", 0, minimum=0),
-            model_provider=os.environ.get("UI_AUDIT_PROVIDER", "local").strip().lower(),
+            model_provider=provider,
             offer_openrouter=os.environ.get("UI_AUDIT_OFFER_OPENROUTER") == "1",
+            qwen_socket=os.environ.get("UI_AUDIT_QWEN_SOCKET") or None,
+            inference_only=os.environ.get("UI_AUDIT_INFERENCE_ONLY") == "1",
         )

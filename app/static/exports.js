@@ -81,7 +81,10 @@ async function png(p) {
   });
   if (p.result.engine === "mock") badge("MOCK · 模拟数据", 0, p.height - 23, "#8c4300");
   if (p.recovery?.kind === "partial") badge("回答截断 · 仅显示完整条目", 0, p.height - 23, "#8c4300");
-  if (p.guide) badge(p.defects === p.measuredDefects ? "案例实测校准" : "目标引导 · 模型原始框", 0, p.height - 23, "#303e72");
+  if (p.guide) {
+    const label = p.guide.reference_only ? "Qwen · 模型原始框" : "目标引导 · 模型原始框";
+    badge(p.defects === p.measuredDefects ? "案例实测校准" : label, 0, p.height - (p.recovery?.kind === "partial" ? 46 : 23), "#303e72");
+  }
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
   if (!blob) throw new Error("无法生成标注图。");
   download(blob, "ui-audit-" + p.result.engine + "-annotated.png");
@@ -104,7 +107,7 @@ export function setupExport(s, current) {
       current().name +
       "」。";
     if (pages.some((p) => p.guide))
-      $("totalLabel").textContent += "复核记录区分模型原始结果和实测校准，原始 JSON 仅含引导后的模型输出。";
+      $("totalLabel").textContent += "复核记录区分模型原始结果和实测校准，原始 JSON 仅含模型输出。";
     $("counts").innerHTML =
       Object.entries(reviewLabels(current()))
         .map(

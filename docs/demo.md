@@ -2,7 +2,9 @@
 
 ## 演示前
 
-在项目根目录按 [README](../README.md) 安装依赖。网页压力测试需 Chromium，macOS 可直接使用已安装的 Chrome。其他系统可运行 `python -m playwright install chromium`。
+在项目根目录按 [README](../README.md) 安装依赖。训练服务器开机后双击[启动微调对比.command](../启动微调对比.command)，登录 SSH。载入同一张截图，点「两版都测」即可依次运行 Qwen 底座和 QLoRA。网页压力测试需 Chromium，macOS 可直接使用已安装的 Chrome。其他系统可运行 `python -m playwright install chromium`。
+
+如需离线预演交互，单独使用下方模拟模式。
 
 ```bash
 UI_AUDIT_ENGINE=mock python -m uvicorn app.main:app --host 127.0.0.1 --port 8000

@@ -29,7 +29,6 @@ from app.errors import (
     validation_error_handler,
 )
 from app.image_utils import load_and_normalize_image
-from app.stress import router as stress_router
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 logger = logging.getLogger("ui_audit.api")
@@ -43,18 +42,27 @@ if not logger.handlers:
 def create_app(config: AppConfig | None = None, engine_override: Any = None) -> FastAPI:
     """Create and configure a FastAPI app instance with a single resident engine slot."""
     cfg = config or AppConfig.from_env()
-    manager = EngineManager(cfg, engine_override=engine_override)
+    server = None
+    if cfg.model_provider == "ssh" and cfg.engine_mode != "mock":
+        from app.ssh_qwen import ServerQwen
+
+        server = ServerQwen(cfg)
+    manager = EngineManager(cfg, engine_override=engine_override) if server is None else None
     cases = CaseRegistry(cfg.cases_dir, replay_dir=cfg.replay_dir)
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
-        manager.startup()
+        if manager is not None:
+            manager.startup()
         yield
 
     application = FastAPI(title="UI-Audit", version=cfg.version, lifespan=lifespan)
-    application.include_router(stress_router)
+    if not cfg.inference_only:
+        from app.stress import router as stress_router
+
+        application.include_router(stress_router)
     application.state.config = cfg
-    application.state.engine_manager = manager
+    application.state.engine_manager = server if server is not None else manager
     application.state.case_registry = cases
 
     application.add_exception_handler(AppError, app_error_handler)
@@ -88,6 +96,8 @@ def create_app(config: AppConfig | None = None, engine_override: Any = None) -> 
 
     @application.get("/api/v1/health")
     def get_health() -> dict[str, Any]:
+        if server is not None:
+            return {**server.health(), "gallery_reference": bool(cases.list_cases())}
         provider = {"model.runtime": "openrouter", "model.local_runtime": "local", "model.mlx_runtime": "local"}.get(
             cfg.model_module, cfg.model_provider
         )
@@ -96,7 +106,7 @@ def create_app(config: AppConfig | None = None, engine_override: Any = None) -> 
             health["gallery_guidance"] = True
         return health
 
-    def read_image(file: UploadFile) -> Image.Image:
+    def read_upload(file: UploadFile) -> bytes:
         chunks: list[bytes] = []
         total = 0
         limit = cfg.max_upload_bytes
@@ -116,9 +126,11 @@ def create_app(config: AppConfig | None = None, engine_override: Any = None) -> 
         finally:
             file.file.close()
 
-        raw_bytes = b"".join(chunks)
+        return b"".join(chunks)
+
+    def read_image(file: UploadFile) -> Image.Image:
         return load_and_normalize_image(
-            raw_bytes,
+            read_upload(file),
             max_upload_bytes=cfg.max_upload_bytes,
             max_pixels=cfg.max_pixels,
         )
@@ -148,6 +160,9 @@ def create_app(config: AppConfig | None = None, engine_override: Any = None) -> 
         if rule not in ("none", "left_group"):
             raise AppError(422, "INVALID_PARAMETER", "rule 必须为 none 或 left_group。")
 
+        if server is not None:
+            request.state.model_id = server.resolve_model(model_id)
+            return server.audit(read_upload(file), platform=platform, rule=rule, model_id=model_id, workbench=workbench)
         rgb = read_image(file)
         request.state.audit_image_size = f"{rgb.width}x{rgb.height}"
         request.state.model_id = manager.model_for_log(model_id)
@@ -158,8 +173,18 @@ def create_app(config: AppConfig | None = None, engine_override: Any = None) -> 
         return JSONResponse(content={"cases": cases.list_cases()})
 
     @application.post("/api/v1/cases/{case_id}/audit")
-    def guided_audit(request: Request, case_id: str, model_id: str = Form(...)) -> JSONResponse:
+    def guided_audit(request: Request, case_id: str, model_id: str = Form(...),
+                     workbench: bool = Form(False)) -> JSONResponse:
         image, guide = cases.guided_case(case_id)
+        if server is not None:
+            # Keep reference measurements on the Mac. Both models see the same unlabelled input.
+            request.state.model_id = server.resolve_model(model_id)
+            result = server.audit(image, platform="web", rule=guide["rule"], model_id=model_id, workbench=workbench)
+            envelope = result if "prediction" in result else {"prediction": result}
+            prediction = envelope["prediction"]
+            if (prediction["width"], prediction["height"]) != (guide["width"], guide["height"]):
+                raise AppError(409, "INVALID_CASE_EVIDENCE", "案例实测尺寸与截图不符。")
+            return JSONResponse({**envelope, "guide": {**guide, "reference_only": True}})
         rgb = load_and_normalize_image(image, max_upload_bytes=cfg.max_upload_bytes, max_pixels=cfg.max_pixels)
         if rgb.size != (guide["width"], guide["height"]):
             raise AppError(409, "INVALID_CASE_EVIDENCE", "案例实测尺寸与截图不符。")

@@ -128,7 +128,7 @@ function summarize() {
     return;
   }
   if (s.type === "compare") detail += "像素差异仅说明画面有变化，请按预期设计复核。";
-  else if (s.pages.some((p) => p.guide)) detail += sum + " ms · ";
+  else if (s.pages.some((p) => p.guide)) detail += sum + " ms";
   else
     detail +=
       sum +
@@ -167,7 +167,7 @@ function summarize() {
     const missed = rows.filter((m) => !m.prediction).length;
     const note = (targets ? "原始框定位匹配 " + hits + " / " + targets + " · 偏移 " +
       (targets - hits - missed) + " · 漏检 " + missed : "正常对照") + " · 多报 " + (rows.length - targets);
-    status(n ? "defects" : "empty", title + " · " + n + " 处", detail + note);
+    status(n ? "defects" : "empty", title + " · " + n + " 处", detail + " · " + note);
     return;
   }
   status(
@@ -186,7 +186,7 @@ function runSummary(pages) {
   const raw = pages.filter((p) => p.rawText).length;
   const failed = pages.filter((p) => p.error && !p.rawText).length;
   const summary = [];
-  if (pages.some((p) => p.result)) summary.push(pages.reduce((n, p) => n + p.defects.length, 0) + " 处疑点");
+  if (pages.some((p) => p.result)) summary.push(pages.reduce((n, p) => n + (p.result?.result.defects.length || 0), 0) + " 处疑点");
   if (pages.some((p) => p.recovery?.kind === "partial")) summary.push("含截断回答");
   if (raw) summary.push(raw + " 页仅返回原始回答");
   if (failed) summary.push(failed + " 页失败");
@@ -443,7 +443,12 @@ async function gallery(pages = false) {
   $("search").value = "";
   $("libname").textContent = pages ? "切换巡检页面" : "案例库";
   $("openCase").textContent = pages ? "切换页面" : "载入工作台";
-  const canGuide = health?.gallery_guidance && selectedModel?.provider === "openrouter";
+  const referenceOnly = health?.gallery_reference && selectedModel?.provider === "local";
+  const canGuide = referenceOnly || (health?.gallery_guidance && selectedModel?.provider === "openrouter");
+  if (referenceOnly) {
+    $("guideOption").querySelector("span").textContent =
+      "对照案例实测框　两版 Qwen 只接收截图和巡检规则，实测框仅用于查看结果时核对位置。";
+  }
   hide("libnote", pages || canGuide);
   hide("guideOption", pages || !canGuide);
   document.querySelector(".libtools").hidden = pages;
