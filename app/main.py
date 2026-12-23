@@ -23,6 +23,7 @@ from app.engine import EngineManager
 from app.errors import (
     AppError,
     app_error_handler,
+    error_payload,
     http_exception_handler,
     unhandled_error_handler,
     validation_error_handler,
@@ -90,7 +91,10 @@ def create_app(config: AppConfig | None = None, engine_override: Any = None) -> 
         provider = {"model.runtime": "openrouter", "model.local_runtime": "local", "model.mlx_runtime": "local"}.get(
             cfg.model_module, cfg.model_provider
         )
-        return {**manager.health_snapshot(), "provider": "mock" if cfg.engine_mode == "mock" else provider}
+        health = {**manager.health_snapshot(), "provider": "mock" if cfg.engine_mode == "mock" else provider}
+        if health["provider"] == "openrouter" and cfg.model_module == "model.runtime" and cases.list_cases():
+            health["gallery_guidance"] = True
+        return health
 
     def read_image(file: UploadFile) -> Image.Image:
         chunks: list[bytes] = []
@@ -137,6 +141,7 @@ def create_app(config: AppConfig | None = None, engine_override: Any = None) -> 
         platform: str = Form("web"),
         rule: str = Form("none"),
         model_id: str | None = Form(None),
+        workbench: bool = Form(False),
     ) -> dict[str, Any]:
         if platform not in ("web", "app"):
             raise AppError(422, "INVALID_PARAMETER", "platform 必须为 web 或 app。")
@@ -146,11 +151,38 @@ def create_app(config: AppConfig | None = None, engine_override: Any = None) -> 
         rgb = read_image(file)
         request.state.audit_image_size = f"{rgb.width}x{rgb.height}"
         request.state.model_id = manager.model_for_log(model_id)
-        return manager.audit(rgb, platform=platform, rule=rule, model_id=model_id)
+        return manager.audit(rgb, platform=platform, rule=rule, model_id=model_id, workbench=workbench)
 
     @application.get("/api/v1/cases")
     def get_cases() -> JSONResponse:
         return JSONResponse(content={"cases": cases.list_cases()})
+
+    @application.post("/api/v1/cases/{case_id}/audit")
+    def guided_audit(request: Request, case_id: str, model_id: str = Form(...)) -> JSONResponse:
+        image, guide = cases.guided_case(case_id)
+        rgb = load_and_normalize_image(image, max_upload_bytes=cfg.max_upload_bytes, max_pixels=cfg.max_pixels)
+        if rgb.size != (guide["width"], guide["height"]):
+            raise AppError(409, "INVALID_CASE_EVIDENCE", "案例实测尺寸与截图不符。")
+        request.state.audit_image_size = f"{rgb.width}x{rgb.height}"
+        request.state.model_id = manager.model_for_log(model_id)
+        normal = cases.get_asset_path(case_id, "normal").read_bytes()
+        with load_and_normalize_image(normal, max_upload_bytes=cfg.max_upload_bytes, max_pixels=cfg.max_pixels) as base:
+            diff = compare_images(base, rgb, threshold=0)
+        if diff["changed_pixels"] != guide["changed_pixels"]:
+            raise AppError(409, "INVALID_CASE_EVIDENCE", "案例正常图与实测记录不符。")
+        # Pixel differences locate search areas, not the target element boundaries.
+        # Ignore small antialiasing artifacts. Never send the measured DOM boxes.
+        regions = [d["bbox"] for d in diff["result"]["defects"] if d["changed_pixels"] >= 64]
+        guide["search_regions"] = regions
+        try:
+            prediction = manager.audit(rgb, platform="web", rule=guide["rule"], model_id=model_id,
+                                       targets=tuple(guide["targets"]), regions=regions)
+        except AppError as exc:
+            if exc.status_code not in (502, 503, 504):
+                raise
+            # Keep the failure and its HTTP status visible, with no synthetic prediction.
+            return JSONResponse({**error_payload(exc.code, exc.message), "guide": guide}, status_code=exc.status_code)
+        return JSONResponse({"prediction": prediction, "guide": guide})
 
     @application.get("/api/v1/cases/{case_id}/reference")
     def get_case_reference(

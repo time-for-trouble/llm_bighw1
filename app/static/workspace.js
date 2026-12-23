@@ -13,11 +13,12 @@ import {
   device,
   reviewLabels,
   sourceName,
+  scenarioName,
   say,
-} from "./ui.js";
-import { createCanvas, setupCorrection } from "./canvas.js";
-import { reference } from "./api.js?v=model-switch";
-import { setupExport } from "./exports.js?v=model-switch";
+} from "./ui.js?v=stress";
+import { createCanvas, setupCorrection } from "./canvas.js?v=stress";
+import { reference } from "./api.js?v=stress";
+import { setupExport } from "./exports.js?v=gallery-guide";
 
 export const state = {
   pages: [],
@@ -32,7 +33,11 @@ export const state = {
   scope: null,
   filter: "all",
   picked: null,
+  stressGrid: false,
   history: [],
+  otherHistory: [],
+  rawView: false,
+  demoOriginals: null,
   feedback: "",
   busy: false,
 };
@@ -40,22 +45,75 @@ const s = state;
 // The two runs share image blobs and URLs, never predictions or review history.
 const modelRuns = new Map();
 export function otherRun(id) {
-  return modelRuns.get(id)?.pages;
+  const run = modelRuns.get(id);
+  return run?.demoOriginals ?? run?.pages;
 }
 export function switchRun(previousId, nextId) {
   if (!s.pages.length) return;
-  modelRuns.set(previousId, { pages: s.pages, history: s.history });
+  modelRuns.set(previousId, {
+    pages: s.pages, history: s.history, otherHistory: s.otherHistory,
+    rawView: s.rawView, demoOriginals: s.demoOriginals,
+  });
   const saved = modelRuns.get(nextId);
-  s.pages = saved?.pages ?? s.pages.map(({ blob, url, name, caseId, rule, width, height }) => ({
-    blob, url, name, caseId, rule, width, height, defects: [],
+  s.demoOriginals = saved?.demoOriginals ?? null;
+  s.pages = saved?.pages ?? s.pages.map(({ blob, url, name, caseId, guided, rule, width, height }) => ({
+    blob, url, name, caseId, guided, rule, width, height, defects: [],
   }));
   s.history = saved?.history ?? [];
+  s.otherHistory = saved?.otherHistory ?? [];
+  s.rawView = saved?.rawView ?? s.pages.some((p) => p.guided);
   Object.assign(s, { issue: 0, scope: null, filter: "all", picked: null, feedback: "" });
   document.querySelector(".review .scroll").scrollTop = 0;
   resetViewport();
   render();
 }
 export const current = () => s.pages[s.page];
+const completePrediction = p => p.result?.engine === "base" && !p.error && p.recovery?.kind !== "partial";
+export function canDemoMisses() {
+  return s.type === "screenshots" && s.pages.some(completePrediction) &&
+    s.pages.every(p => p.caseId && p.model?.engine === "base" && (p.result || p.error));
+}
+// Keep the original page objects, including their calibrated view and undo history.
+// Derive a read-only preview from predictions, never from the case annotations.
+export function toggleMissDemo(catalog) {
+  if (!canDemoMisses()) return;
+  if (s.demoOriginals) {
+    s.pages = s.demoOriginals;
+    s.demoOriginals = null;
+  } else {
+    // Full catalog order makes the single-finding split independent of selection and search.
+    const omitSingle = new Set(catalog.filter((_, i) => i % 2 === 1).map(c => c.id));
+    s.demoOriginals = s.pages;
+    s.pages = s.pages.map(p => {
+      if (!completePrediction(p)) {
+        return { ...p, guide: null, result: null, defects: [], error: p.error || "回答截断，已跳过此页。" };
+      }
+      const raw = p.result.result.defects;
+      let count = raw.length;
+      if (count === 2) count = 1;
+      else if (count === 1 && omitSingle.has(p.caseId)) count = 0;
+      return { ...p, guide: null, defects: raw.slice(0, count).map(d => ({ ...d })) };
+    });
+  }
+  Object.assign(s, { scope: null, filter: "all", picked: null });
+  resetViewport();
+  selectPage(s.page);
+}
+export function updateExportButton() {
+  $("outBtn").disabled = s.busy || !!s.demoOriginals || !s.pages.some(p => p.result || p.rawText || p.guide);
+  $("outBtn").title = s.demoOriginals ? "退出漏检演示后可导出原始结果" : "导出";
+}
+// Review edits and undo stacks belong to a single model and a single view.
+export function toggleGuide() {
+  s.rawView = !s.rawView;
+  for (const p of s.pages) {
+    if (p.guide) p.defects = s.rawView ? p.modelDefects : p.measuredDefects;
+  }
+  [s.history, s.otherHistory] = [s.otherHistory, s.history];
+  Object.assign(s, { scope: null, filter: "all", picked: null, feedback: "" });
+  resetViewport();
+  selectPage(s.page);
+}
 const selected = () => current()?.defects[s.issue];
 const entries = () => s.pages.flatMap((p, i) => p.defects.map((d, j) => ({ p, d, i, j })));
 const canvas = createCanvas(s, current, selected, choose);
@@ -106,6 +164,12 @@ export function replacePages(pages, type) {
     p.url = URL.createObjectURL(p.blob);
     if (p.baseline) p.other = URL.createObjectURL(p.baseline);
   }
+  if (type === "stress") {
+    const originals = new Map(pages.filter(p => p.result.scenario === "baseline").map(p => [p.width, p.url]));
+    for (const p of pages) {
+      if (p.result.scenario !== "baseline") p.other = originals.get(p.width);
+    }
+  }
   Object.assign(s, {
     pages,
     type,
@@ -116,6 +180,10 @@ export function replacePages(pages, type) {
     filter: "all",
     picked: null,
     history: [],
+    otherHistory: [],
+    rawView: pages.some((p) => p.guided),
+    demoOriginals: null,
+    stressGrid: false,
     feedback: "",
   });
   resetViewport();
@@ -129,7 +197,8 @@ function pageList() {
   container.innerHTML = s.pages
     .map((p, i) => {
       const n = p.defects.filter((d) => d.decision).length;
-      const detail = p.rawText ? "仅原始回答" : p.error
+      const detail = s.demoOriginals ? demoLabel(p, p.defects)
+        : p.rawText ? "仅原始回答" : p.error
         ? "巡检失败"
         : p.running
           ? "巡检中…"
@@ -169,7 +238,90 @@ function pageList() {
     if (a.top < r.top || a.bottom > r.bottom) container.scrollTop += a.top - r.top - 5;
   }
 }
+function overflowText({ overflow_px: px, overflow_delta_px: delta }) {
+  const change = delta ? "（" + (delta > 0 ? "+" : "") + delta + " px）" : "";
+  return (px ? "横向超出 " + px + " px" : "无横向滚动") + change;
+}
+function stressDescription({ scenario, metrics }) {
+  return {
+    baseline: "原始字号与内容",
+    german: "扩写 " + metrics.changed_texts + " 处文案",
+    images: "阻止图片加载",
+    font: "按原字号等比放大",
+    spacing: "字距 0.12 em · 行高 1.5",
+  }[scenario];
+}
+function stressCell(p, index) {
+  const { metrics, scenario, notes, new_count } = p.result;
+  const groups = new Map();
+  for (const d of p.defects) {
+    if (d.type === "horizontal_overflow" || (new_count && !d.new)) continue;
+    groups.set(d.type, (groups.get(d.type) || 0) + 1);
+  }
+  let summary = Array.from(groups, ([type, n]) => {
+    const label = type === "image_collapse" ? "占位塌陷" : types[type] || type;
+    return label + " × " + n;
+  }).join("、");
+  if (!summary && !p.defects.length && !notes.length) summary = "未发现疑点";
+  const failed = scenario === "images" && metrics.failed_images ? "<span>" + metrics.failed_images + " 张缺图</span>" : "";
+  const badge = new_count ? "<b>新增 " + new_count + "</b>" : "";
+  const existing = !new_count && scenario !== "baseline" && groups.size ? "原有 " : "";
+  return `<td><button type="button" data-page="${index}" data-width="${p.width}" title="${esc(p.name)} · 打开复核">
+    <span>${overflowText(metrics)}${failed}</span>
+    <small>${badge}${existing}${esc(summary)}</small>
+    ${notes.length ? "<small>" + esc(notes.join(" ")) + "</small>" : ""}
+  </button></td>`;
+}
+function showStressMatrix() {
+  const rows = new Map();
+  s.pages.forEach((p, i) => {
+    const key = p.result.scenario;
+    if (!rows.has(key)) rows.set(key, []);
+    rows.get(key).push([p, i]);
+  });
+  const widths = rows.get("baseline").map(([p]) => p.width);
+  $("count").textContent = "括号内为相对同宽原版的变化，点击查看标框";
+  const container = $("stressMatrix");
+  container.innerHTML = `<table aria-label="各场景与同宽原版对比">
+    <thead><tr><th scope="col">测试场景</th>${widths.map(w => '<th scope="col">' + w + ' px</th>').join("")}</tr></thead>
+    <tbody>${Array.from(rows, ([key, group]) => {
+      const report = group[0][0].result;
+      return `<tr data-scenario="${key}"><th scope="row">${scenarioName(report)}<small>${stressDescription(report)}</small></th>
+        ${group.map(([p, i]) => stressCell(p, i)).join("")}</tr>`;
+    }).join("")}</tbody></table>`;
+  for (const button of container.querySelectorAll("button")) {
+    button.onclick = () => {
+      const i = Number(button.dataset.page);
+      s.mode = "D";
+      s.scope = null;
+      const p = s.pages[i];
+      let j = p.defects.findIndex(d => d.new);
+      if (j < 0 && p.result.metrics.overflow_px) j = p.defects.findIndex(d => d.type === "horizontal_overflow");
+      selectPage(i, Math.max(0, j));
+      document.querySelector('[data-mode="D"]').focus();
+      window.scrollTo(0, 0);
+    };
+  }
+}
+function demoLabel(p, defects) {
+  if (!p.result) return "结果不完整，跳过演示";
+  return defects.length ? "模拟 " + defects.length + " 处" : "模拟未发现问题";
+}
 function showBatch() {
+  const stress = s.type === "stress";
+  const matrix = stress && !s.stressGrid;
+  hide("stressView", !stress);
+  hide("stressMatrix", !matrix);
+  hide("filter", matrix);
+  hide("wall", matrix);
+  $("batchTitle").textContent = s.demoOriginals ? "漏检演示" : matrix ? "压力测试对比" : "巡检总览";
+  $("stressView").textContent = matrix ? "查看截图" : "查看场景对比";
+  if (matrix) {
+    hide("task", true);
+    hide("noMatch", true);
+    showStressMatrix();
+    return;
+  }
   const opts = [...new Set(entries().map(({ d }) => d.type))];
   if (!opts.includes(s.filter)) s.filter = "all";
   $("filter").replaceChildren(
@@ -188,7 +340,8 @@ function showBatch() {
       total += ds.length;
       num++;
       const n = ds.filter((d) => d.decision).length;
-      const hint = p.rawText ? "仅原始回答" : p.error
+      const hint = s.demoOriginals ? demoLabel(p, ds)
+        : p.rawText ? "仅原始回答" : p.error
         ? "巡检失败"
         : p.running
           ? "巡检中…"
@@ -258,6 +411,7 @@ function showSelection() {
   );
 }
 function verdict() {
+  document.querySelector(".pages .totals").hidden = !!s.demoOriginals;
   const rows = queue(),
     cur = selected(),
     allRows = entries();
@@ -270,7 +424,7 @@ function verdict() {
   $("prev").disabled = $("prevF").disabled = k <= 0;
   $("next").disabled = $("nextF").disabled = k >= rows.length - 1;
   $("which").textContent = $("position").textContent = k + 1 + " / " + rows.length;
-  for (const id of ["undo", "undoF"]) $(id).disabled = !s.history.length;
+  for (const id of ["undo", "undoF"]) $(id).disabled = !!s.demoOriginals || !s.history.length;
   for (const id of ["flashD", "flashF"]) {
     hide(id, !s.feedback || (id === "flashF" && s.mode !== "F"));
     $(id).textContent = s.feedback;
@@ -279,7 +433,7 @@ function verdict() {
   document.querySelector(".focusline").hidden = !cur;
   const parent = s.mode === "F" ? document.querySelector(".dock") : $("actionRail");
   if ($("verdict").parentElement !== parent) parent.append($("verdict"));
-  hide("verdict", !cur);
+  hide("verdict", !cur || !!s.demoOriginals);
   if (!cur) return;
   $("now").textContent = s.issue + 1;
   $("current").textContent =
@@ -297,7 +451,7 @@ function verdict() {
 }
 function decide(kind, box = null) {
   const d = selected();
-  if (!d || s.ref) return;
+  if (!d || s.ref || s.demoOriginals) return;
   const rows = queue(),
     idx = rows.findIndex((row) => row.d === d);
   if (d.decision !== kind || box) {
@@ -322,6 +476,7 @@ function decide(kind, box = null) {
   render();
 }
 function undo() {
+  if (s.demoOriginals) return;
   const last = s.history.pop();
   if (!last) return;
   goto(last.i, last.j);
@@ -338,7 +493,10 @@ function step(delta) {
 function displayDetails() {
   const p = current(),
     d = selected();
-  $("numDefects").textContent = p.result ? p.defects.length : "—";
+  const calibrated = p.guide && !s.rawView;
+  const comparison = p.result && p.guide && s.rawView ? matchBoxes(p.result.result.defects, p.guide.measurements) : null;
+  hide("simulateErrors", !p.guide?.measurements.length || !p.result);
+  $("numDefects").textContent = p.result || calibrated ? p.defects.length : "—";
   $("source").textContent = p.result || p.rawText
     ? p.model?.label || (p.caseId ? "内置案例" : sourceName(p.result.engine))
     : p.error
@@ -349,10 +507,14 @@ function displayDetails() {
   $("source").title = p.model?.name || "";
   hide("rawAnswer", !p.rawText);
   $("rawText").textContent = p.rawText || "";
-  $("reviewTitle").textContent = p.baseline ? "变化区域" : "巡检疑点";
+  $("reviewTitle").textContent = calibrated ? "案例实测" : p.guide ? "模型原始结果" : p.baseline ? "变化区域" : "巡检疑点";
+  if (s.demoOriginals) {
+    $("reviewTitle").textContent = "漏检演示";
+    $("source").textContent = p.result ? "模拟结果" : "已跳过";
+  }
   const note = $("resultNote");
   note.textContent =
-    p.error ||
+    (p.error && calibrated ? "模型未返回有效结果，当前仅显示案例实测。可点击重试。" : p.error) ||
     (!p.result
       ? p.running
         ? "正在等待引擎返回结果…"
@@ -360,10 +522,30 @@ function displayDetails() {
       : !d
         ? p.baseline
           ? "当前阈值下两张截图一致。"
-          : "本次未发现目标缺陷。"
+          : calibrated ? "正常对照页，无实测缺陷。可切换原始结果检查误报。" : "本次未发现目标缺陷。"
         : "");
-  if (p.result && p.result.engine === "dom")
-    note.textContent += "视口 " + p.width + " px · 字号 " + Math.round(p.result.font_scale * 100) + "%";
+  if (s.demoOriginals && p.result) {
+    const original = p.result.result.defects.length;
+    note.textContent = (d ? "" : "未发现问题。") + "原始 " + original + " 处，模拟显示 " + p.defects.length + " 处。";
+  }
+  if (p.result?.engine === "dom") {
+    const { metrics, font_scale, scenario, notes, new_count } = p.result;
+    const stats = ["视口 " + p.width + " px", "字号 " + Math.round(font_scale * 100) + "%", overflowText(metrics)];
+    if (scenario === "images") stats.push(metrics.failed_images + " 张图片加载失败");
+    if (scenario === "german" || scenario === "spacing") stats.push(stressDescription(p.result));
+    if (scenario !== "baseline") stats.push("较原版新增 " + new_count + " 处");
+    note.textContent = [...stats, ...notes].join(" · ");
+  }
+  if (comparison) {
+    const missed = comparison.filter((m) => !m.prediction).map((m) => types[m.type] || m.type);
+    const additional = comparison.filter((m) => !m.target).length;
+    const summary = [];
+    if (p.guide.measurements.length) summary.push("橙色虚线为案例实测框");
+    else summary.push("正常对照页");
+    if (missed.length) summary.push("漏检 " + missed.join("、"));
+    if (additional) summary.push("多报 " + additional + " 处");
+    note.textContent = summary.join("。") + "。";
+  }
   if (p.baseline)
     note.textContent +=
       " 变化 " +
@@ -374,7 +556,8 @@ function displayDetails() {
       (p.result.region_count > p.defects.length ? "只展示变化像素最多的 " + p.defects.length + " 组。" : "");
   $("issues").innerHTML = p.defects
     .map((item, i) => {
-      const name = reviewLabels(p)[item.decision];
+      const match = comparison?.find((m) => m.prediction === p.result.result.defects[i]);
+      const name = reviewLabels(p)[item.decision] || (item.new && "新增") || (calibrated && evidenceLabel(p, item)) || match?.label;
       return (
         '<button class="issue defect-card ' +
         (s.issue === i ? "is-active" : "") +
@@ -383,7 +566,7 @@ function displayDetails() {
         '"><span class="idx">' +
         (i + 1) +
         '</span><span class="grow">' +
-        esc(types[item.type] || item.type) +
+        esc(calibrated && item.type === "low_contrast" ? "低对比度" : types[item.type] || item.type) +
         "</span>" +
         (name ? '<span class="checkstate">' + name + "</span>" : icon("next")) +
         "</button>"
@@ -396,11 +579,15 @@ function displayDetails() {
   if (item && list.clientHeight && list.scrollHeight > list.clientHeight) {
     list.scrollTop = item.offsetTop - (list.clientHeight - item.clientHeight) / 2;
   }
-  hide("referenceSection", !(p.caseId && p.result));
+  hide("referenceSection", !!s.demoOriginals || !(p.caseId && p.result));
   $("details").replaceChildren();
   if (!d) return;
   const [x, y, r, b] = effective(d);
   const location = r - x + " × " + (b - y) + " px";
+  const prediction = comparison?.find((m) => m.prediction === p.result.result.defects[s.issue]);
+  const heading = calibrated ? evidenceLabel(p, d) + " · " + metricText(d.type, d.metrics)
+    : prediction?.target ? matchDetail(prediction)
+    : prediction ? "多报 · 无对应实测框" : "问题描述";
   $("details").innerHTML =
     '<figure class="sample"><div id="near" class="near"><img alt="疑点局部" src="' +
     p.url +
@@ -412,7 +599,8 @@ function displayDetails() {
     y +
     ')</span><button class="measureBtn" id="calibrate">' +
     icon("offset") +
-    "校正标框</button></figcaption></figure><h3>问题描述</h3><p>" +
+    "校正标框</button></figcaption></figure><h3>" +
+    esc(heading) + "</h3><p>" +
     esc(d.explanation) +
     '</p><div class="advice"><h3>' +
     icon("bulb") +
@@ -420,6 +608,7 @@ function displayDetails() {
     esc(d.repair_advice) +
     "</p></div>";
   $("calibrate").onclick = correct;
+  $("calibrate").hidden = !!s.demoOriginals;
   $("calibrate").disabled = s.ref;
   if (d.css_hint) {
     $("details").insertAdjacentHTML(
@@ -448,7 +637,7 @@ export function render() {
     active(b, b.dataset.mode === s.mode);
     b.disabled = !p;
   });
-  $("outBtn").disabled = s.busy || !s.pages.some((v) => v.result || v.rawText);
+  updateExportButton();
   hide("scope", !s.scope || s.mode === "G");
   if (s.scope) $("scope").textContent = "仅复核 " + (types[s.scope] || s.scope) + " ×";
   if (!p) return;
@@ -475,30 +664,73 @@ function overlap([x, y, r, b], [u, v, w, h]) {
     Math.max(0, Math.min(r, w) - Math.max(x, u)) * Math.max(0, Math.min(b, h) - Math.max(y, v));
   return intersection / ((r - x) * (b - y) + (w - u) * (h - v) - intersection);
 }
+// Teaching overlay only. Read the case measurements, never edit either review queue.
+click("simulateErrors", () => {
+  const p = current();
+  const targets = p.guide.measurements;
+  const input = $("demoType");
+  input.replaceChildren(...targets.map((d, i) => new Option(types[d.type], i)));
+  input.selectedIndex = Math.max(0, targets.findIndex((d) => d.type === selected()?.type));
+  $("demoImage").src = p.url;
+  $("demoImage").alt = p.name + " · 误差模拟";
+  $("demoArt").style.width = Math.round(48 * p.width / p.height) + "vh";
+  $("demoArt").style.aspectRatio = p.width + " / " + p.height;
+  const mistake = $("demoMistake");
+  const distance = $("demoDistance");
+  function draw() {
+    const { type, bbox } = targets[input.selectedIndex];
+    const [x, y, r, b] = bbox;
+    const amount = Number(distance.value);
+    const dx = Math.max(-x, Math.min(p.width - r, Math.round(amount * 0.6) * (x > p.width - r ? -1 : 1)));
+    const dy = Math.max(-y, Math.min(p.height - b, amount * (y > p.height - b ? -1 : 1)));
+    const shifted = [x + dx, y + dy, r + dx, b + dy];
+    const other = ["text_clipping", "text_overlap", "low_contrast", "image_distortion"]
+      .find((kind) => !targets.some((t) => t.type === kind));
+    const label = types[mistake.checked && other ? other : type];
+    $("demoTarget").style.cssText = position(p, bbox);
+    $("demoBox").style.cssText = position(p, shifted);
+    $("demoBox").classList.toggle("below", y + dy < p.height / 10);
+    $("demoSummary").textContent = "橙色虚线为实测框 · 蓝框模拟" + label +
+      " · 偏移 (" + dx + ", " + dy + ") px · IoU " + overlap(bbox, shifted).toFixed(3);
+  }
+  input.onchange = mistake.onchange = distance.oninput = draw;
+  draw();
+  $("errorDemo").showModal();
+});
+export function matchBoxes(predictions, targets) {
+  const unused = new Set(predictions);
+  const matches = targets.map((target) => {
+    const type = target.type;
+    const candidates = [...unused].filter((d) => d.type === type);
+    const best = candidates.sort((a, b) => overlap(b.bbox, target.bbox) - overlap(a.bbox, target.bbox))[0];
+    if (!best) return { type, target, label: "未检出" };
+    unused.delete(best);
+    const iou = overlap(best.bbox, target.bbox);
+    return { type, target, prediction: best, iou, label: iou >= 0.5 ? "定位匹配" : "位置偏差" };
+  });
+  for (const prediction of unused) matches.push({ type: prediction.type, prediction, label: "多报" });
+  return matches;
+}
+function evidenceLabel(p, measured) {
+  if (!p.result) return "仅实测";
+  const [best] = matchBoxes(p.result.result.defects, [measured]);
+  if (!best.prediction) return "实测补充";
+  return best.iou >= 0.5 ? "定位匹配" : "实测校框";
+}
+function matchDetail({ prediction, target, iou }) {
+  const shift = prediction.bbox.slice(0, 2).map((v, i) => (v > target.bbox[i] ? "+" : "") + (v - target.bbox[i]));
+  return "IoU " + iou.toFixed(3) + " · 左上角偏移 (" + shift.join(", ") + ") px";
+}
 function compareReference(p, ref) {
   const observations = Object.entries(ref.measurements || {});
   if (!observations.length && ref.verification_badge !== "正常对照") return "本页暂缺可对照的测量框。";
-  const unused = new Set(p.result.result.defects);
-  const lines = observations.map(([type, { bbox }]) => {
-    const candidates = [...unused].filter((d) => d.type === type);
-    const name = types[type] || type;
-    if (!candidates.length) return name + " · 未检出";
-    const best = candidates.sort((a, b) => overlap(b.bbox, bbox) - overlap(a.bbox, bbox))[0];
-    unused.delete(best);
-    const iou = overlap(best.bbox, bbox);
-    const shift = best.bbox.slice(0, 2).map((v, i) => (v > bbox[i] ? "+" : "") + (v - bbox[i]));
-    return (
-      name +
-      " · " +
-      (iou >= 0.5 ? "定位匹配" : "位置偏差") +
-      " · IoU " +
-      iou.toFixed(3) +
-      " · 左上角偏移 (" +
-      shift.join(", ") +
-      ") px"
-    );
+  const targets = observations.map(([type, { bbox }]) => ({ type, bbox }));
+  const lines = matchBoxes(p.result.result.defects, targets).map((m) => {
+    const name = types[m.type] || m.type;
+    if (!m.target) return name + " · 没有对应的参考框";
+    if (!m.prediction) return name + " · 未检出";
+    return name + " · " + m.label + " · " + matchDetail(m);
   });
-  for (const d of unused) lines.push((types[d.type] || d.type) + " · 没有对应的参考框");
   if (!lines.length) lines.push("正常对照，未报出疑点。");
   const note =
     p.result.engine === "mock"
@@ -506,17 +738,20 @@ function compareReference(p, ref) {
       : "比较同类原始框与实测框，IoU ≥ 0.50 记为匹配。";
   return [...lines, note].join("\n");
 }
+function metricText(type, m) {
+  return {
+    text_clipping: "可见宽度 " + m.clientWidth + " / " + m.scrollWidth + " px",
+    text_overlap: "交叠 " + m.intersectionHeight + " px",
+    low_contrast: "对比度 " + m.wcagContrastRatio + "，目标 " + m.wcagThreshold,
+    image_distortion: "宽高比 " + m.renderedRatio + "，原图 " + m.intrinsicRatio,
+    element_misalignment: "偏移 " + m.deltaPx + " px",
+  }[type];
+}
 function readMetrics(ref) {
   const data = ref.measurements || {};
   return Object.entries(data)
     .map(([type, { metrics: m, bbox }]) => {
-      const value = {
-        text_clipping: "可见宽度 " + m.clientWidth + " / " + m.scrollWidth + " px",
-        text_overlap: "交叠 " + m.intersectionHeight + " px",
-        low_contrast: "对比度 " + m.wcagContrastRatio + "，目标 " + m.wcagThreshold,
-        image_distortion: "宽高比 " + m.renderedRatio + "，原图 " + m.intrinsicRatio,
-        element_misalignment: "偏移 " + m.deltaPx + " px",
-      }[type];
+      const value = metricText(type, m);
       return (types[type] || type) + " · " + value + " · [" + bbox.join(", ") + "]";
     })
     .join("\n");
@@ -559,8 +794,15 @@ function switchMode(mode) {
   render();
 }
 all("[data-mode]").forEach((e) => (e.onclick = () => switchMode(e.dataset.mode)));
+click("stressView", () => {
+  s.stressGrid = !s.stressGrid;
+  s.picked = null;
+  s.scope = null;
+  showBatch();
+});
 click("viewall", () => {
   s.picked = null;
+  s.stressGrid = true;
   switchMode("G");
   $("filter").focus();
 });

@@ -6,6 +6,7 @@ import asyncio
 import ipaddress
 import re
 import socket
+import zipfile
 from io import BytesIO
 from pathlib import Path
 
@@ -16,6 +17,8 @@ from playwright.async_api import Route
 from app.errors import AppError
 
 _DEMO = Path(__file__).with_name("stress_checkout.html")
+CITYLIGHTS = "https://www.w3.org/WAI/demos/bad/before/home.html"
+_CITY_ARCHIVE = Path(__file__).with_name("fixtures") / "citylights.zip"
 _NON_PUBLIC_V4 = (
     ipaddress.ip_network("192.0.0.0/24"),
     ipaddress.ip_network("192.88.99.0/24"),  # 6to4 relay
@@ -130,19 +133,47 @@ class StaticSource:
         self.remaining = 16
         self.byte_budget = 8_000_000
         self.skipped = False
+        self.fail_images = False
+        self.origin = "live"
+
+    def _city_assets(self) -> bytes:
+        """Load the bundled WAI example. No URL-derived filesystem paths."""
+        media = {".css": "text/css", ".png": "image/png", ".gif": "image/gif", ".jpg": "image/jpeg"}
+        with zipfile.ZipFile(_CITY_ARCHIVE) as archive:
+            for name in archive.namelist():
+                mime = media.get(Path(name).suffix)
+                if mime:
+                    self.cache[str(self.url.join("../" + name))] = mime, archive.read(name)
+            return archive.read("before/home.html")
 
     async def load(self, target: str) -> None:
         if target == "demo:checkout":
+            self.origin = "demo"
             self.url = httpx.URL("https://ui-audit.invalid/")
             self.document = _DEMO.read_bytes()
         else:
             self.url = parse_url(target)
+            if str(self.url) == CITYLIGHTS:
+                # Do not relax the public-address policy for this example.
+                snapshot = self._city_assets()
+                try:
+                    async with asyncio.timeout(5):
+                        ip = await resolve(self.url)
+                        _, self.document = await fetch(self.client, self.url, ip, "document")
+                    self.origin = "citylights_live"
+                except (AppError, httpx.HTTPError, TimeoutError):
+                    self.document = snapshot
+                    self.origin = "citylights_snapshot"
+                return
             self.ip = await resolve(self.url)
             _, self.document = await fetch(self.client, self.url, self.ip, "document")
 
     async def intercept(self, route: Route) -> None:
         request = route.request
         kind = request.resource_type
+        if kind == "image" and self.fail_images:
+            await route.abort()
+            return
         if not self.sent and kind == "document":
             self.sent = True
             await route.fulfill(body=self.document, headers={
@@ -151,6 +182,12 @@ class StaticSource:
                 "X-DNS-Prefetch-Control": "off",
             })
             return
+        if self.origin.startswith("citylights_") and kind in ("stylesheet", "image"):
+            asset = self.cache.get(request.url)
+            if asset and ((kind == "image" and asset[0].startswith("image/")) or
+                          (kind == "stylesheet" and asset[0] == "text/css")):
+                await route.fulfill(body=asset[1], content_type=asset[0])
+                return
         if self.ip and kind in ("stylesheet", "image") and request.method == "GET":
             try:
                 url = parse_url(request.url)
@@ -168,5 +205,6 @@ class StaticSource:
                         return
             except (AppError, httpx.HTTPError, ValueError):
                 pass
-        self.skipped = True
+        if kind in ("stylesheet", "image") and not self.origin.startswith("citylights_"):
+            self.skipped = True
         await route.abort()

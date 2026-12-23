@@ -233,7 +233,9 @@ class EngineManager:
         return type(exc).__name__ == "ModelUnavailableError"
 
     def audit(self, rgb_image: Image.Image, *, platform: str, rule: str,
-              model_id: str | None = None) -> dict[str, Any]:
+              workbench: bool = False,
+              model_id: str | None = None, targets: tuple[str, ...] | None = None,
+              regions: list[list[int]] | None = None) -> dict[str, Any]:
         """Run one exclusive inference call, validate Contract v1, and return full HTTP envelope."""
         if platform not in ALLOWED_PLATFORMS:
             raise AppError(422, "INVALID_PARAMETER", "platform 必须为 web 或 app。")
@@ -250,6 +252,8 @@ class EngineManager:
         choice = self._models.get(self.default_id if model_id is None else model_id)
         if choice is None:
             raise AppError(422, "INVALID_PARAMETER", "所选模型不可用，请刷新页面后重新选择。")
+        if targets is not None and choice.provider != "openrouter":
+            raise AppError(422, "INVALID_PARAMETER", "案例目标引导仅适用于 OpenRouter。")
         engine = choice.engine
         if not self._slot_lock.acquire(blocking=False):
             raise AppError(429, "ENGINE_BUSY", "推理队列正忙，请等待当前截图处理完成后重试。")
@@ -260,16 +264,17 @@ class EngineManager:
 
         def _worker() -> None:
             try:
-                if hasattr(engine, "predict_mode"):
+                if targets is not None:
+                    outcome["result"] = engine.predict(rgb_image, rule=rule, targets=targets, regions=regions)
+                elif hasattr(engine, "predict_mode"):
                     outcome["result"] = engine.predict_mode(rgb_image, rule=rule, mode=choice.mode)
                 else:
                     outcome["result"] = engine.predict(rgb_image, rule=rule)
             except BaseException as exc:  # noqa: BLE001
                 outcome["error"] = exc
                 if model_id and choice.provider == "local" and self._is_invalid_output_exc(exc):
-                    trace = getattr(engine, "last_trace", {})
-                    outcome["raw"] = trace.get("raw_text")
-                    outcome["truncated"] = trace.get("failure_reason") == "truncated"
+                    # Snapshot while holding the slot. The next request replaces last_trace.
+                    outcome["trace"] = dict(getattr(engine, "last_trace", {}))
             finally:
                 # Notify callers only after the adapter is restored and the slot is free.
                 self._slot_lock.release()
@@ -283,11 +288,22 @@ class EngineManager:
             raise AppError(504, "INFERENCE_TIMEOUT", "模型推理超时，请稍后重试。")
 
         exc = outcome["error"]
+        recovery = None
+        trace = outcome.get("trace", {})
+        if trace.get("raw_text"):
+            from app.local_output import recover_local_output
+
+            parsed = recover_local_output(trace, rgb_image.size, rule, allow_partial=workbench)
+            truncated = trace.get("failure_reason") == "truncated"
+            raw = trace["raw_text"][:4096]
+            if parsed is None:
+                why = "回答达到长度上限" if truncated else "回答未通过格式校验"
+                raise AppError(502, "INVALID_OUTPUT", f"{why}，无法生成标框。\n{raw}")
+            outcome["result"] = parsed
+            recovery = {"kind": "partial" if truncated else "normalized", "raw_text": raw}
+            exc = None
         if exc is not None:
             if self._is_invalid_output_exc(exc) or isinstance(exc, ContractValidationError):
-                if outcome.get("raw"):
-                    why = "回答达到长度上限" if outcome.get("truncated") else "回答未通过格式校验"
-                    raise AppError(502, "INVALID_OUTPUT", f"{why}，无法生成标框。\n{outcome['raw'][:4096]}")
                 raise AppError(502, "INVALID_OUTPUT", "模型结果格式异常，请重试。")
             if self._is_unavailable_exc(exc):
                 raise AppError(503, "MODEL_UNAVAILABLE", "模型服务暂不可用，请稍后重试。")
@@ -325,4 +341,6 @@ class EngineManager:
             validate_response(response)
         except ContractValidationError as exc:
             raise AppError(502, "INVALID_OUTPUT", "模型结果格式异常，请重试。") from exc
+        if workbench and recovery:
+            return {"prediction": response, "recovery": recovery}
         return response

@@ -73,8 +73,9 @@ export function createCanvas(s, current, selected, choose) {
   }
   function update() {
     const p = current();
-    const before = p.baseline ? "基准图" : "修复参考";
-    $("captionMark").textContent = $("original").textContent = p.baseline ? "新版图" : "原图";
+    const stress = p.result?.engine === "dom" && p.other;
+    const before = stress ? "同宽原版" : p.baseline ? "基准图" : "修复参考";
+    $("captionMark").textContent = $("original").textContent = stress ? "测试版" : p.baseline ? "新版图" : "原图";
     $("counterTitle").textContent = $("fixed").textContent = before;
     hide("pair", !p.other);
     hide("fixed", !p.other);
@@ -110,6 +111,15 @@ export function createCanvas(s, current, selected, choose) {
       )
       .join("");
     all("#bboxOverlay .mark").forEach((e, i) => (e.onclick = () => choose(i)));
+    if (s.rawView && p.guide && p.result) {
+      for (const { bbox } of p.guide.measurements) {
+        const target = document.createElement("i");
+        target.className = "measured-outline";
+        target.style.cssText = position(p, bbox);
+        target.setAttribute("aria-hidden", "true");
+        $("bboxOverlay").append(target);
+      }
+    }
     updateMarks();
     resize();
   }

@@ -89,7 +89,32 @@ x 是横向位置占整图宽度的千分比，y 是纵向位置占整图高度�
 不要输出 Markdown 代码围栏、额外说明、精确色比、真实选择器或“已验证修复”结论。"""
 
 
-def _response_schema(rule: str) -> dict[str, Any]:
+_GUIDED_CHECKS = {
+    "text_clipping": "文字截断。逐个检查按钮右端是否切掉字形、文案是否突然中断。框住该按钮可见边界。",
+    "text_overlap": "文字重叠。看标题和正文的字形是否压在一起。只框两行相交的部分。",
+    "low_contrast": "低对比度。寻找几乎融入浅色背景的浅灰提示、小字、说明或脚注。排除禁用控件。紧框整段淡色文字。",
+    "image_distortion": "图片拉伸。检查图表、插图、封面中的圆是否变椭圆，比例是否异常。框住图片内容区。",
+    "element_misalignment": "元素错位。逐卡比较同组标题、正文、主按钮的左边缘。主按钮明显缩进时，只框该按钮。",
+}
+
+
+def _guided_prompt(width: int, height: int, targets: tuple[str, ...], regions: list[list[int]]) -> str:
+    checks = "\n".join(f"- {kind}：{_GUIDED_CHECKS[kind]}" for kind in targets)
+    areas = [[round(v * COORDINATE_SCALE / (height if i % 2 else width)) for i, v in enumerate(box)]
+             for box in regions]
+    return f"""你是 UI 截图检查员。图片原尺寸 {width} × {height}。按以下候选类型逐项从上到下检查。
+{checks}
+与正常版本逐像素比较，变化集中在以下区域（千分坐标）：{areas}。
+逐区检查并匹配上面的类型。差异包含原位置、消失的内容或留白，需根据截图重新框住当前可见的元素。
+这些是检查方向。只报告有可见证据的问题，每类选证据最明确的一处。无证据时返回 {{"defects":[]}}。
+以完整截图为坐标系，框紧贴问题区域，勿框整页或整张卡片。
+bbox 是 [x1,y1,x2,y2]，均为 0 到 1000 的整数。横坐标为距左边距离除以图宽乘以 1000，
+纵坐标为距顶部距离除以图高乘以 1000。左上角 [0,0]，右下角 [1000,1000]。x1<x2，y1<y2。
+仅返回 JSON 对象，唯一顶层字段是 defects 数组。每项包含 type、bbox、explanation、repair_advice、css_hint。
+用简短中文说明具体位置、现象和修复方法，不编造精确数值。css_hint 一律填 JSON 空值 null，不要引号。"""
+
+
+def _response_schema(rule: str, targets: tuple[str, ...] | None = None) -> dict[str, Any]:
     schema = json.loads((CONTRACTS_DIR / "result.schema.json").read_text(encoding="utf-8"))
     for key in ("$schema", "$id", "title"):
         schema.pop(key, None)
@@ -99,6 +124,10 @@ def _response_schema(rule: str) -> dict[str, Any]:
     properties["bbox"]["items"]["maximum"] = COORDINATE_SCALE
     properties["bbox"]["description"] = "Four integers in order x1,y1,x2,y2, normalized to 0..1000, not pixel coordinates."
     properties["css_hint"]["description"] = "Complete selector-free CSS declarations or null. A bare property name is invalid."
+    if targets:
+        properties["type"]["enum"] = list(targets)
+    if targets is not None:
+        properties["css_hint"] = {"type": "null"}
     return schema
 
 
@@ -130,32 +159,43 @@ class OpenRouterAuditEngine:
         if not self.api_key:
             raise ModelUnavailableError("未设置 OPENROUTER_API_KEY。请在项目根目录 .env 中填写 key。")
 
-    def predict(self, image: Image.Image, rule: str = "none") -> dict[str, Any]:
+    def predict(self, image: Image.Image, rule: str = "none", *,
+                targets: tuple[str, ...] | None = None, regions: list[list[int]] | None = None) -> dict[str, Any]:
         self.last_trace = {"raw_text": None}
         rgb = image.convert("RGB")
         buffer = BytesIO()
         rgb.save(buffer, format="PNG", optimize=True)
         image_data = base64.b64encode(buffer.getvalue()).decode("ascii")
+        # Screen controls without disclosing a clean label.
+        prompt = (_guided_prompt(rgb.width, rgb.height, targets, regions or []) if targets
+                  else _prompt(rgb.width, rgb.height, rule))
+        if targets == ():
+            prompt += "\n本次仅检查视觉问题，css_hint 一律填 JSON 空值 null。"
+        instruction = ("重点依据像素差异和给定规则复核各处可见异常。结合每处差异的上下文，检查文字、图形比例和位置，返回 JSON。"
+                       if targets else "请检查这张截图并返回 JSON。")
         payload = {
             "model": self.model_name,
             "temperature": 0,
-            "max_tokens": 1200,
+            "max_tokens": 4096 if targets is not None else 1200,
             "response_format": {
                 "type": "json_schema",
-                "json_schema": {"name": "ui_audit", "strict": True, "schema": _response_schema(rule)},
+                "json_schema": {"name": "ui_audit", "strict": True, "schema": _response_schema(rule, targets)},
             },
             "provider": {"require_parameters": True},
             "messages": [
-                {"role": "system", "content": _prompt(rgb.width, rgb.height, rule)},
+                {"role": "system", "content": prompt},
                 {
                     "role": "user",
                     "content": [
-                        {"type": "text", "text": "请检查这张截图并返回 JSON。"},
+                        {"type": "text", "text": instruction},
                         {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{image_data}"}},
                     ],
                 },
             ],
         }
+        if targets is not None and self.model_name.startswith("deepseek/deepseek-v4-flash-vision"):
+            # Reserve the response budget for the structured answer in interactive demos.
+            payload["reasoning"] = {"enabled": False}
         headers = {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json",

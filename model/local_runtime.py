@@ -159,11 +159,14 @@ class LocalQwenEngine:
                 self.last_trace["failure_reason"] = "out_of_memory"
             raise ModelUnavailableError("本地模型生成失败。") from exc
 
+        special_ids = set(self.processor.tokenizer.all_special_ids)
+        if any(token in special_ids for token in answer):
+            self.last_trace["has_special_tokens"] = True
         if len(generated) >= self.settings.max_new_tokens and generated[-1] not in eos_ids:
             self.last_trace.update({"finish_reason": "length", "failure_reason": "truncated"})
             raise InvalidOutputError("本地模型回答达到输出长度上限。")
         self.last_trace["finish_reason"] = "stop" if generated and generated[-1] in eos_ids else "other"
-        if any(token in self.processor.tokenizer.all_special_ids for token in answer):
+        if self.last_trace.get("has_special_tokens"):
             self.last_trace["failure_reason"] = "invalid_structure"
             raise InvalidOutputError("本地模型回答包含额外的特殊 token。")
         try:
